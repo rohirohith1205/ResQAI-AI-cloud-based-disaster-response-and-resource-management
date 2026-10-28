@@ -1,0 +1,6068 @@
+[
+  {
+    "id": 1,
+    "name": "Demo Rescue Team 01 - Lucknow",
+    "cityId": 1,
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "latitude": 26.881288,
+    "longitude": 80.977667,
+    "teamType": "Flood Rescue",
+    "teamSize": 52,
+    "availableMembers": 41,
+    "equipment": [
+      "Water Pumps",
+      "Floodlights",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 2,
+    "name": "Demo Rescue Team 02 - Lucknow",
+    "cityId": 1,
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "latitude": 26.861978,
+    "longitude": 80.928886,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 59,
+    "availableMembers": 13,
+    "equipment": [
+      "Stretchers",
+      "Search Cameras",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 3,
+    "name": "Demo Rescue Team 03 - Lucknow",
+    "cityId": 1,
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "latitude": 26.80468,
+    "longitude": 80.960208,
+    "teamType": "Medical Response",
+    "teamSize": 43,
+    "availableMembers": 21,
+    "equipment": [
+      "Stretchers",
+      "Triage Tags",
+      "Oxygen Cylinders",
+      "Trauma Kits",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 4,
+    "name": "Demo Rescue Team 01 - Kanpur",
+    "cityId": 2,
+    "city": "Kanpur",
+    "state": "Uttar Pradesh",
+    "latitude": 26.422494,
+    "longitude": 80.369831,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 29,
+    "availableMembers": 15,
+    "equipment": [
+      "Stretchers",
+      "Hydraulic Cutters",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 5,
+    "name": "Demo Rescue Team 02 - Kanpur",
+    "cityId": 2,
+    "city": "Kanpur",
+    "state": "Uttar Pradesh",
+    "latitude": 26.416523,
+    "longitude": 80.334594,
+    "teamType": "Medical Response",
+    "teamSize": 37,
+    "availableMembers": 18,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Triage Tags",
+      "Portable Defibrillator",
+      "Trauma Kits",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 6,
+    "name": "Demo Rescue Team 03 - Kanpur",
+    "cityId": 2,
+    "city": "Kanpur",
+    "state": "Uttar Pradesh",
+    "latitude": 26.483024,
+    "longitude": 80.321387,
+    "teamType": "Flood Rescue",
+    "teamSize": 42,
+    "availableMembers": 34,
+    "equipment": [
+      "Throw Ropes",
+      "Life Jackets",
+      "Water Pumps"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 7,
+    "name": "Demo Rescue Team 01 - Agra",
+    "cityId": 3,
+    "city": "Agra",
+    "state": "Uttar Pradesh",
+    "latitude": 27.185983,
+    "longitude": 78.015009,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 42,
+    "availableMembers": 41,
+    "equipment": [
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Stretchers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 8,
+    "name": "Demo Rescue Team 02 - Agra",
+    "cityId": 3,
+    "city": "Agra",
+    "state": "Uttar Pradesh",
+    "latitude": 27.187888,
+    "longitude": 78.029778,
+    "teamType": "Medical Response",
+    "teamSize": 31,
+    "availableMembers": 18,
+    "equipment": [
+      "Portable Defibrillator",
+      "Stretchers",
+      "Oxygen Cylinders",
+      "Triage Tags",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 9,
+    "name": "Demo Rescue Team 01 - Varanasi",
+    "cityId": 4,
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "latitude": 25.346288,
+    "longitude": 82.972133,
+    "teamType": "Flood Rescue",
+    "teamSize": 44,
+    "availableMembers": 0,
+    "equipment": [
+      "Floodlights",
+      "Life Jackets",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 10,
+    "name": "Demo Rescue Team 02 - Varanasi",
+    "cityId": 4,
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "latitude": 25.34466,
+    "longitude": 82.957851,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 45,
+    "availableMembers": 33,
+    "equipment": [
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 11,
+    "name": "Demo Rescue Team 01 - Prayagraj",
+    "cityId": 5,
+    "city": "Prayagraj",
+    "state": "Uttar Pradesh",
+    "latitude": 25.42468,
+    "longitude": 81.824985,
+    "teamType": "Flood Rescue",
+    "teamSize": 41,
+    "availableMembers": 25,
+    "equipment": [
+      "Inflatable Boats",
+      "Floodlights",
+      "Life Jackets"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 12,
+    "name": "Demo Rescue Team 02 - Prayagraj",
+    "cityId": 5,
+    "city": "Prayagraj",
+    "state": "Uttar Pradesh",
+    "latitude": 25.437728,
+    "longitude": 81.85227,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 20,
+    "availableMembers": 13,
+    "equipment": [
+      "Concrete Breakers",
+      "Hydraulic Cutters",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 13,
+    "name": "Demo Rescue Team 01 - Meerut",
+    "cityId": 6,
+    "city": "Meerut",
+    "state": "Uttar Pradesh",
+    "latitude": 28.994947,
+    "longitude": 77.69661,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 18,
+    "availableMembers": 14,
+    "equipment": [
+      "Search Cameras",
+      "Concrete Breakers",
+      "Stretchers",
+      "Thermal Camera",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 14,
+    "name": "Demo Rescue Team 02 - Meerut",
+    "cityId": 6,
+    "city": "Meerut",
+    "state": "Uttar Pradesh",
+    "latitude": 28.955131,
+    "longitude": 77.709935,
+    "teamType": "Medical Response",
+    "teamSize": 19,
+    "availableMembers": 11,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Portable Defibrillator",
+      "Stretchers",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 15,
+    "name": "Demo Rescue Team 01 - Ghaziabad",
+    "cityId": 7,
+    "city": "Ghaziabad",
+    "state": "Uttar Pradesh",
+    "latitude": 28.669738,
+    "longitude": 77.455736,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 41,
+    "availableMembers": 41,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 16,
+    "name": "Demo Rescue Team 02 - Ghaziabad",
+    "cityId": 7,
+    "city": "Ghaziabad",
+    "state": "Uttar Pradesh",
+    "latitude": 28.660805,
+    "longitude": 77.428484,
+    "teamType": "Medical Response",
+    "teamSize": 33,
+    "availableMembers": 26,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Portable Defibrillator",
+      "Stretchers",
+      "Triage Tags",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 17,
+    "name": "Demo Rescue Team 01 - Noida",
+    "cityId": 8,
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "latitude": 28.540661,
+    "longitude": 77.403279,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 19,
+    "availableMembers": 0,
+    "equipment": [
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 18,
+    "name": "Demo Rescue Team 02 - Noida",
+    "cityId": 8,
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "latitude": 28.545304,
+    "longitude": 77.372966,
+    "teamType": "Medical Response",
+    "teamSize": 45,
+    "availableMembers": 35,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Triage Tags",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 19,
+    "name": "Demo Rescue Team 01 - Aligarh",
+    "cityId": 9,
+    "city": "Aligarh",
+    "state": "Uttar Pradesh",
+    "latitude": 27.872233,
+    "longitude": 78.060512,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 44,
+    "availableMembers": 1,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 20,
+    "name": "Demo Rescue Team 02 - Aligarh",
+    "cityId": 9,
+    "city": "Aligarh",
+    "state": "Uttar Pradesh",
+    "latitude": 27.92129,
+    "longitude": 78.066059,
+    "teamType": "Medical Response",
+    "teamSize": 35,
+    "availableMembers": 0,
+    "equipment": [
+      "Stretchers",
+      "Trauma Kits",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 21,
+    "name": "Demo Rescue Team 01 - Bareilly",
+    "cityId": 10,
+    "city": "Bareilly",
+    "state": "Uttar Pradesh",
+    "latitude": 28.382106,
+    "longitude": 79.41054,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 24,
+    "availableMembers": 0,
+    "equipment": [
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 22,
+    "name": "Demo Rescue Team 02 - Bareilly",
+    "cityId": 10,
+    "city": "Bareilly",
+    "state": "Uttar Pradesh",
+    "latitude": 28.385184,
+    "longitude": 79.43414,
+    "teamType": "Medical Response",
+    "teamSize": 19,
+    "availableMembers": 6,
+    "equipment": [
+      "Triage Tags",
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 23,
+    "name": "Demo Rescue Team 01 - Gurugram",
+    "cityId": 11,
+    "city": "Gurugram",
+    "state": "Haryana",
+    "latitude": 28.449817,
+    "longitude": 77.053156,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 38,
+    "availableMembers": 37,
+    "equipment": [
+      "Stretchers",
+      "Hydraulic Cutters",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 24,
+    "name": "Demo Rescue Team 02 - Gurugram",
+    "cityId": 11,
+    "city": "Gurugram",
+    "state": "Haryana",
+    "latitude": 28.48216,
+    "longitude": 77.053203,
+    "teamType": "Medical Response",
+    "teamSize": 26,
+    "availableMembers": 7,
+    "equipment": [
+      "Triage Tags",
+      "Oxygen Cylinders",
+      "Stretchers",
+      "Trauma Kits",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 25,
+    "name": "Demo Rescue Team 01 - Faridabad",
+    "cityId": 12,
+    "city": "Faridabad",
+    "state": "Haryana",
+    "latitude": 28.411193,
+    "longitude": 77.310482,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 35,
+    "availableMembers": 34,
+    "equipment": [
+      "Thermal Camera",
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 26,
+    "name": "Demo Rescue Team 02 - Faridabad",
+    "cityId": 12,
+    "city": "Faridabad",
+    "state": "Haryana",
+    "latitude": 28.396918,
+    "longitude": 77.338664,
+    "teamType": "Medical Response",
+    "teamSize": 34,
+    "availableMembers": 23,
+    "equipment": [
+      "Triage Tags",
+      "Oxygen Cylinders",
+      "Stretchers",
+      "Portable Defibrillator",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 27,
+    "name": "Demo Rescue Team 01 - Panipat",
+    "cityId": 13,
+    "city": "Panipat",
+    "state": "Haryana",
+    "latitude": 29.385732,
+    "longitude": 76.972119,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 39,
+    "availableMembers": 11,
+    "equipment": [
+      "Stretchers",
+      "Search Cameras",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 28,
+    "name": "Demo Rescue Team 02 - Panipat",
+    "cityId": 13,
+    "city": "Panipat",
+    "state": "Haryana",
+    "latitude": 29.381686,
+    "longitude": 76.942464,
+    "teamType": "Medical Response",
+    "teamSize": 37,
+    "availableMembers": 2,
+    "equipment": [
+      "Trauma Kits",
+      "Stretchers",
+      "Triage Tags",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 29,
+    "name": "Demo Rescue Team 01 - Ambala",
+    "cityId": 14,
+    "city": "Ambala",
+    "state": "Haryana",
+    "latitude": 30.355567,
+    "longitude": 76.766886,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 40,
+    "availableMembers": 40,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 30,
+    "name": "Demo Rescue Team 02 - Ambala",
+    "cityId": 14,
+    "city": "Ambala",
+    "state": "Haryana",
+    "latitude": 30.39354,
+    "longitude": 76.773873,
+    "teamType": "Medical Response",
+    "teamSize": 29,
+    "availableMembers": 27,
+    "equipment": [
+      "Triage Tags",
+      "Stretchers",
+      "Oxygen Cylinders",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 31,
+    "name": "Demo Rescue Team 01 - Hisar",
+    "cityId": 15,
+    "city": "Hisar",
+    "state": "Haryana",
+    "latitude": 29.123311,
+    "longitude": 75.74964,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 37,
+    "availableMembers": 19,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Thermal Camera",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 32,
+    "name": "Demo Rescue Team 02 - Hisar",
+    "cityId": 15,
+    "city": "Hisar",
+    "state": "Haryana",
+    "latitude": 29.165896,
+    "longitude": 75.697372,
+    "teamType": "Medical Response",
+    "teamSize": 43,
+    "availableMembers": 0,
+    "equipment": [
+      "Stretchers",
+      "Oxygen Cylinders",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 33,
+    "name": "Demo Rescue Team 01 - Amritsar",
+    "cityId": 16,
+    "city": "Amritsar",
+    "state": "Punjab",
+    "latitude": 31.662058,
+    "longitude": 74.891626,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 24,
+    "availableMembers": 16,
+    "equipment": [
+      "Search Cameras",
+      "Thermal Camera",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 34,
+    "name": "Demo Rescue Team 02 - Amritsar",
+    "cityId": 16,
+    "city": "Amritsar",
+    "state": "Punjab",
+    "latitude": 31.659558,
+    "longitude": 74.859765,
+    "teamType": "Medical Response",
+    "teamSize": 27,
+    "availableMembers": 1,
+    "equipment": [
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Portable Defibrillator",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 35,
+    "name": "Demo Rescue Team 01 - Ludhiana",
+    "cityId": 17,
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "latitude": 30.919872,
+    "longitude": 75.86937,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 29,
+    "availableMembers": 3,
+    "equipment": [
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Stretchers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 36,
+    "name": "Demo Rescue Team 02 - Ludhiana",
+    "cityId": 17,
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "latitude": 30.883056,
+    "longitude": 75.851092,
+    "teamType": "Medical Response",
+    "teamSize": 31,
+    "availableMembers": 28,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Stretchers",
+      "Triage Tags",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 37,
+    "name": "Demo Rescue Team 01 - Jalandhar",
+    "cityId": 18,
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "latitude": 31.320232,
+    "longitude": 75.579716,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 30,
+    "availableMembers": 26,
+    "equipment": [
+      "Stretchers",
+      "Hydraulic Cutters",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 38,
+    "name": "Demo Rescue Team 02 - Jalandhar",
+    "cityId": 18,
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "latitude": 31.333578,
+    "longitude": 75.584283,
+    "teamType": "Medical Response",
+    "teamSize": 19,
+    "availableMembers": 9,
+    "equipment": [
+      "Trauma Kits",
+      "Stretchers",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 39,
+    "name": "Demo Rescue Team 01 - Patiala",
+    "cityId": 19,
+    "city": "Patiala",
+    "state": "Punjab",
+    "latitude": 30.361536,
+    "longitude": 76.383855,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 43,
+    "availableMembers": 10,
+    "equipment": [
+      "Thermal Camera",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 40,
+    "name": "Demo Rescue Team 02 - Patiala",
+    "cityId": 19,
+    "city": "Patiala",
+    "state": "Punjab",
+    "latitude": 30.34694,
+    "longitude": 76.369127,
+    "teamType": "Medical Response",
+    "teamSize": 41,
+    "availableMembers": 12,
+    "equipment": [
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Triage Tags",
+      "Stretchers",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 41,
+    "name": "Demo Rescue Team 01 - Bathinda",
+    "cityId": 20,
+    "city": "Bathinda",
+    "state": "Punjab",
+    "latitude": 30.212294,
+    "longitude": 74.972191,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 27,
+    "availableMembers": 3,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Stretchers",
+      "Concrete Breakers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 42,
+    "name": "Demo Rescue Team 02 - Bathinda",
+    "cityId": 20,
+    "city": "Bathinda",
+    "state": "Punjab",
+    "latitude": 30.216277,
+    "longitude": 74.948791,
+    "teamType": "Medical Response",
+    "teamSize": 38,
+    "availableMembers": 9,
+    "equipment": [
+      "Portable Defibrillator",
+      "Trauma Kits",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 43,
+    "name": "Demo Rescue Team 01 - Shimla",
+    "cityId": 21,
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "latitude": 31.084943,
+    "longitude": 77.197844,
+    "teamType": "Mountain Rescue",
+    "teamSize": 20,
+    "availableMembers": 11,
+    "equipment": [
+      "Stretchers",
+      "Avalanche Probes",
+      "Thermal Blankets",
+      "Satellite Radio"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 44,
+    "name": "Demo Rescue Team 02 - Shimla",
+    "cityId": 21,
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "latitude": 31.09683,
+    "longitude": 77.179071,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 20,
+    "availableMembers": 18,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 45,
+    "name": "Demo Rescue Team 01 - Dharamshala",
+    "cityId": 22,
+    "city": "Dharamshala",
+    "state": "Himachal Pradesh",
+    "latitude": 32.231316,
+    "longitude": 76.330249,
+    "teamType": "Mountain Rescue",
+    "teamSize": 44,
+    "availableMembers": 42,
+    "equipment": [
+      "Satellite Radio",
+      "Thermal Blankets",
+      "Stretchers",
+      "Avalanche Probes",
+      "Climbing Ropes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 46,
+    "name": "Demo Rescue Team 02 - Dharamshala",
+    "cityId": 22,
+    "city": "Dharamshala",
+    "state": "Himachal Pradesh",
+    "latitude": 32.238806,
+    "longitude": 76.348632,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 30,
+    "availableMembers": 0,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Stretchers"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 47,
+    "name": "Demo Rescue Team 01 - Solan",
+    "cityId": 23,
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "latitude": 30.906922,
+    "longitude": 77.097682,
+    "teamType": "Mountain Rescue",
+    "teamSize": 15,
+    "availableMembers": 7,
+    "equipment": [
+      "Satellite Radio",
+      "Thermal Blankets",
+      "Climbing Ropes",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 48,
+    "name": "Demo Rescue Team 02 - Solan",
+    "cityId": 23,
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "latitude": 30.912852,
+    "longitude": 77.097229,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 12,
+    "availableMembers": 1,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 49,
+    "name": "Demo Rescue Team 01 - Mandi",
+    "cityId": 24,
+    "city": "Mandi",
+    "state": "Himachal Pradesh",
+    "latitude": 31.723115,
+    "longitude": 76.921991,
+    "teamType": "Mountain Rescue",
+    "teamSize": 23,
+    "availableMembers": 13,
+    "equipment": [
+      "Stretchers",
+      "Avalanche Probes",
+      "Climbing Ropes"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 50,
+    "name": "Demo Rescue Team 02 - Mandi",
+    "cityId": 24,
+    "city": "Mandi",
+    "state": "Himachal Pradesh",
+    "latitude": 31.716102,
+    "longitude": 76.931665,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 15,
+    "availableMembers": 11,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 51,
+    "name": "Demo Rescue Team 01 - Kullu",
+    "cityId": 25,
+    "city": "Kullu",
+    "state": "Himachal Pradesh",
+    "latitude": 31.946311,
+    "longitude": 77.097341,
+    "teamType": "Mountain Rescue",
+    "teamSize": 12,
+    "availableMembers": 6,
+    "equipment": [
+      "Thermal Blankets",
+      "Avalanche Probes",
+      "Stretchers",
+      "Satellite Radio",
+      "Climbing Ropes"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 52,
+    "name": "Demo Rescue Team 02 - Kullu",
+    "cityId": 25,
+    "city": "Kullu",
+    "state": "Himachal Pradesh",
+    "latitude": 31.97232,
+    "longitude": 77.104355,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 12,
+    "availableMembers": 8,
+    "equipment": [
+      "Concrete Breakers",
+      "Stretchers",
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 53,
+    "name": "Demo Rescue Team 01 - Srinagar",
+    "cityId": 26,
+    "city": "Srinagar",
+    "state": "Jammu and Kashmir",
+    "latitude": 34.06316,
+    "longitude": 74.806213,
+    "teamType": "Mountain Rescue",
+    "teamSize": 31,
+    "availableMembers": 24,
+    "equipment": [
+      "Avalanche Probes",
+      "Climbing Ropes",
+      "Thermal Blankets",
+      "Stretchers",
+      "Satellite Radio"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 54,
+    "name": "Demo Rescue Team 02 - Srinagar",
+    "cityId": 26,
+    "city": "Srinagar",
+    "state": "Jammu and Kashmir",
+    "latitude": 34.090423,
+    "longitude": 74.821962,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 25,
+    "availableMembers": 0,
+    "equipment": [
+      "Concrete Breakers",
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 55,
+    "name": "Demo Rescue Team 01 - Jammu",
+    "cityId": 27,
+    "city": "Jammu",
+    "state": "Jammu and Kashmir",
+    "latitude": 32.750044,
+    "longitude": 74.854951,
+    "teamType": "Mountain Rescue",
+    "teamSize": 18,
+    "availableMembers": 14,
+    "equipment": [
+      "Satellite Radio",
+      "Climbing Ropes",
+      "Stretchers",
+      "Thermal Blankets",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 56,
+    "name": "Demo Rescue Team 02 - Jammu",
+    "cityId": 27,
+    "city": "Jammu",
+    "state": "Jammu and Kashmir",
+    "latitude": 32.731818,
+    "longitude": 74.851156,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 34,
+    "availableMembers": 10,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 57,
+    "name": "Demo Rescue Team 01 - Anantnag",
+    "cityId": 28,
+    "city": "Anantnag",
+    "state": "Jammu and Kashmir",
+    "latitude": 33.742266,
+    "longitude": 75.142116,
+    "teamType": "Mountain Rescue",
+    "teamSize": 14,
+    "availableMembers": 14,
+    "equipment": [
+      "Thermal Blankets",
+      "Stretchers",
+      "Satellite Radio"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 58,
+    "name": "Demo Rescue Team 02 - Anantnag",
+    "cityId": 28,
+    "city": "Anantnag",
+    "state": "Jammu and Kashmir",
+    "latitude": 33.731068,
+    "longitude": 75.149131,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 13,
+    "availableMembers": 2,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 59,
+    "name": "Demo Rescue Team 01 - Baramulla",
+    "cityId": 29,
+    "city": "Baramulla",
+    "state": "Jammu and Kashmir",
+    "latitude": 34.212724,
+    "longitude": 74.357875,
+    "teamType": "Mountain Rescue",
+    "teamSize": 22,
+    "availableMembers": 7,
+    "equipment": [
+      "Stretchers",
+      "Thermal Blankets",
+      "Satellite Radio",
+      "Climbing Ropes",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 60,
+    "name": "Demo Rescue Team 02 - Baramulla",
+    "cityId": 29,
+    "city": "Baramulla",
+    "state": "Jammu and Kashmir",
+    "latitude": 34.223881,
+    "longitude": 74.338726,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 25,
+    "availableMembers": 12,
+    "equipment": [
+      "Search Cameras",
+      "Thermal Camera",
+      "Stretchers",
+      "Concrete Breakers",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 61,
+    "name": "Demo Rescue Team 01 - Udhampur",
+    "cityId": 30,
+    "city": "Udhampur",
+    "state": "Jammu and Kashmir",
+    "latitude": 32.923074,
+    "longitude": 75.152231,
+    "teamType": "Mountain Rescue",
+    "teamSize": 21,
+    "availableMembers": 13,
+    "equipment": [
+      "Avalanche Probes",
+      "Climbing Ropes",
+      "Stretchers",
+      "Satellite Radio",
+      "Thermal Blankets"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 62,
+    "name": "Demo Rescue Team 02 - Udhampur",
+    "cityId": 30,
+    "city": "Udhampur",
+    "state": "Jammu and Kashmir",
+    "latitude": 32.906719,
+    "longitude": 75.143272,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 23,
+    "availableMembers": 0,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 63,
+    "name": "Demo Rescue Team 01 - Dehradun",
+    "cityId": 31,
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "latitude": 30.32616,
+    "longitude": 78.050524,
+    "teamType": "Mountain Rescue",
+    "teamSize": 33,
+    "availableMembers": 27,
+    "equipment": [
+      "Climbing Ropes",
+      "Thermal Blankets",
+      "Satellite Radio",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 64,
+    "name": "Demo Rescue Team 02 - Dehradun",
+    "cityId": 31,
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "latitude": 30.318869,
+    "longitude": 78.036773,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 34,
+    "availableMembers": 28,
+    "equipment": [
+      "Stretchers",
+      "Concrete Breakers",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 65,
+    "name": "Demo Rescue Team 01 - Haridwar",
+    "cityId": 32,
+    "city": "Haridwar",
+    "state": "Uttarakhand",
+    "latitude": 29.973397,
+    "longitude": 78.181089,
+    "teamType": "Mountain Rescue",
+    "teamSize": 39,
+    "availableMembers": 19,
+    "equipment": [
+      "Satellite Radio",
+      "Climbing Ropes",
+      "Thermal Blankets",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 66,
+    "name": "Demo Rescue Team 02 - Haridwar",
+    "cityId": 32,
+    "city": "Haridwar",
+    "state": "Uttarakhand",
+    "latitude": 29.928365,
+    "longitude": 78.162784,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 21,
+    "availableMembers": 13,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 67,
+    "name": "Demo Rescue Team 01 - Rishikesh",
+    "cityId": 33,
+    "city": "Rishikesh",
+    "state": "Uttarakhand",
+    "latitude": 30.090448,
+    "longitude": 78.270513,
+    "teamType": "Mountain Rescue",
+    "teamSize": 26,
+    "availableMembers": 13,
+    "equipment": [
+      "Satellite Radio",
+      "Avalanche Probes",
+      "Stretchers",
+      "Thermal Blankets",
+      "Climbing Ropes"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 68,
+    "name": "Demo Rescue Team 02 - Rishikesh",
+    "cityId": 33,
+    "city": "Rishikesh",
+    "state": "Uttarakhand",
+    "latitude": 30.073249,
+    "longitude": 78.265988,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 14,
+    "availableMembers": 7,
+    "equipment": [
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 69,
+    "name": "Demo Rescue Team 01 - Haldwani",
+    "cityId": 34,
+    "city": "Haldwani",
+    "state": "Uttarakhand",
+    "latitude": 29.24723,
+    "longitude": 79.503555,
+    "teamType": "Mountain Rescue",
+    "teamSize": 28,
+    "availableMembers": 3,
+    "equipment": [
+      "Thermal Blankets",
+      "Stretchers",
+      "Satellite Radio"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 70,
+    "name": "Demo Rescue Team 02 - Haldwani",
+    "cityId": 34,
+    "city": "Haldwani",
+    "state": "Uttarakhand",
+    "latitude": 29.214604,
+    "longitude": 79.531873,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 20,
+    "availableMembers": 19,
+    "equipment": [
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 71,
+    "name": "Demo Rescue Team 01 - Nainital",
+    "cityId": 35,
+    "city": "Nainital",
+    "state": "Uttarakhand",
+    "latitude": 29.377993,
+    "longitude": 79.447223,
+    "teamType": "Mountain Rescue",
+    "teamSize": 30,
+    "availableMembers": 20,
+    "equipment": [
+      "Stretchers",
+      "Climbing Ropes",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 72,
+    "name": "Demo Rescue Team 02 - Nainital",
+    "cityId": 35,
+    "city": "Nainital",
+    "state": "Uttarakhand",
+    "latitude": 29.384783,
+    "longitude": 79.462093,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 13,
+    "availableMembers": 7,
+    "equipment": [
+      "Concrete Breakers",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 73,
+    "name": "Demo Rescue Team 01 - Delhi",
+    "cityId": 36,
+    "city": "Delhi",
+    "state": "Delhi",
+    "latitude": 28.637037,
+    "longitude": 77.217253,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 46,
+    "availableMembers": 41,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Stretchers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 74,
+    "name": "Demo Rescue Team 02 - Delhi",
+    "cityId": 36,
+    "city": "Delhi",
+    "state": "Delhi",
+    "latitude": 28.647802,
+    "longitude": 77.173163,
+    "teamType": "Medical Response",
+    "teamSize": 46,
+    "availableMembers": 26,
+    "equipment": [
+      "Trauma Kits",
+      "Stretchers",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 75,
+    "name": "Demo Rescue Team 03 - Delhi",
+    "cityId": 36,
+    "city": "Delhi",
+    "state": "Delhi",
+    "latitude": 28.625939,
+    "longitude": 77.187711,
+    "teamType": "Flood Rescue",
+    "teamSize": 56,
+    "availableMembers": 45,
+    "equipment": [
+      "Throw Ropes",
+      "Water Pumps",
+      "Life Jackets"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 76,
+    "name": "Demo Rescue Team 01 - Jaipur",
+    "cityId": 37,
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "latitude": 26.877622,
+    "longitude": 75.804352,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 25,
+    "availableMembers": 22,
+    "equipment": [
+      "Stretchers",
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 77,
+    "name": "Demo Rescue Team 02 - Jaipur",
+    "cityId": 37,
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "latitude": 26.878547,
+    "longitude": 75.784443,
+    "teamType": "Medical Response",
+    "teamSize": 53,
+    "availableMembers": 16,
+    "equipment": [
+      "Portable Defibrillator",
+      "Triage Tags",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 78,
+    "name": "Demo Rescue Team 03 - Jaipur",
+    "cityId": 37,
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "latitude": 26.892397,
+    "longitude": 75.755038,
+    "teamType": "Flood Rescue",
+    "teamSize": 43,
+    "availableMembers": 22,
+    "equipment": [
+      "Life Jackets",
+      "Inflatable Boats",
+      "Water Pumps",
+      "Throw Ropes",
+      "Floodlights"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 79,
+    "name": "Demo Rescue Team 01 - Udaipur (Rajasthan)",
+    "cityId": 38,
+    "city": "Udaipur",
+    "state": "Rajasthan",
+    "latitude": 24.559912,
+    "longitude": 73.693786,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 26,
+    "availableMembers": 24,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Concrete Breakers",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 80,
+    "name": "Demo Rescue Team 02 - Udaipur (Rajasthan)",
+    "cityId": 38,
+    "city": "Udaipur",
+    "state": "Rajasthan",
+    "latitude": 24.594275,
+    "longitude": 73.714198,
+    "teamType": "Medical Response",
+    "teamSize": 23,
+    "availableMembers": 5,
+    "equipment": [
+      "Stretchers",
+      "Trauma Kits",
+      "Triage Tags",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 81,
+    "name": "Demo Rescue Team 01 - Jodhpur",
+    "cityId": 39,
+    "city": "Jodhpur",
+    "state": "Rajasthan",
+    "latitude": 26.223039,
+    "longitude": 73.02328,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 30,
+    "availableMembers": 17,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 82,
+    "name": "Demo Rescue Team 02 - Jodhpur",
+    "cityId": 39,
+    "city": "Jodhpur",
+    "state": "Rajasthan",
+    "latitude": 26.24171,
+    "longitude": 73.010379,
+    "teamType": "Medical Response",
+    "teamSize": 23,
+    "availableMembers": 1,
+    "equipment": [
+      "Portable Defibrillator",
+      "Triage Tags",
+      "Stretchers",
+      "Trauma Kits",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 83,
+    "name": "Demo Rescue Team 01 - Kota",
+    "cityId": 40,
+    "city": "Kota",
+    "state": "Rajasthan",
+    "latitude": 25.238797,
+    "longitude": 75.878515,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 34,
+    "availableMembers": 29,
+    "equipment": [
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 84,
+    "name": "Demo Rescue Team 02 - Kota",
+    "cityId": 40,
+    "city": "Kota",
+    "state": "Rajasthan",
+    "latitude": 25.217554,
+    "longitude": 75.849689,
+    "teamType": "Medical Response",
+    "teamSize": 29,
+    "availableMembers": 5,
+    "equipment": [
+      "Stretchers",
+      "Oxygen Cylinders",
+      "Triage Tags",
+      "Portable Defibrillator",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 85,
+    "name": "Demo Rescue Team 01 - Ajmer",
+    "cityId": 41,
+    "city": "Ajmer",
+    "state": "Rajasthan",
+    "latitude": 26.441498,
+    "longitude": 74.653991,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 21,
+    "availableMembers": 14,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Stretchers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 86,
+    "name": "Demo Rescue Team 02 - Ajmer",
+    "cityId": 41,
+    "city": "Ajmer",
+    "state": "Rajasthan",
+    "latitude": 26.424773,
+    "longitude": 74.621108,
+    "teamType": "Medical Response",
+    "teamSize": 22,
+    "availableMembers": 15,
+    "equipment": [
+      "Stretchers",
+      "Portable Defibrillator",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 87,
+    "name": "Demo Rescue Team 01 - Ahmedabad",
+    "cityId": 42,
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "latitude": 23.058791,
+    "longitude": 72.608874,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 32,
+    "availableMembers": 24,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 88,
+    "name": "Demo Rescue Team 02 - Ahmedabad",
+    "cityId": 42,
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "latitude": 23.001843,
+    "longitude": 72.599275,
+    "teamType": "Medical Response",
+    "teamSize": 48,
+    "availableMembers": 38,
+    "equipment": [
+      "Triage Tags",
+      "Trauma Kits",
+      "Stretchers",
+      "Portable Defibrillator",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 89,
+    "name": "Demo Rescue Team 03 - Ahmedabad",
+    "cityId": 42,
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "latitude": 22.998007,
+    "longitude": 72.598605,
+    "teamType": "Flood Rescue",
+    "teamSize": 28,
+    "availableMembers": 22,
+    "equipment": [
+      "Inflatable Boats",
+      "Life Jackets",
+      "Throw Ropes",
+      "Floodlights",
+      "Water Pumps"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 90,
+    "name": "Demo Rescue Team 01 - Surat",
+    "cityId": 43,
+    "city": "Surat",
+    "state": "Gujarat",
+    "latitude": 21.190063,
+    "longitude": 72.84233,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 36,
+    "availableMembers": 29,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 91,
+    "name": "Demo Rescue Team 02 - Surat",
+    "cityId": 43,
+    "city": "Surat",
+    "state": "Gujarat",
+    "latitude": 21.206683,
+    "longitude": 72.872222,
+    "teamType": "Water Rescue",
+    "teamSize": 30,
+    "availableMembers": 18,
+    "equipment": [
+      "Throw Ropes",
+      "Life Jackets",
+      "Diving Kits",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 92,
+    "name": "Demo Rescue Team 03 - Surat",
+    "cityId": 43,
+    "city": "Surat",
+    "state": "Gujarat",
+    "latitude": 21.211606,
+    "longitude": 72.861605,
+    "teamType": "Flood Rescue",
+    "teamSize": 59,
+    "availableMembers": 0,
+    "equipment": [
+      "Life Jackets",
+      "Floodlights",
+      "Inflatable Boats"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 93,
+    "name": "Demo Rescue Team 01 - Vadodara",
+    "cityId": 44,
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "latitude": 22.324212,
+    "longitude": 73.181674,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 38,
+    "availableMembers": 10,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 94,
+    "name": "Demo Rescue Team 02 - Vadodara",
+    "cityId": 44,
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "latitude": 22.277959,
+    "longitude": 73.176922,
+    "teamType": "Medical Response",
+    "teamSize": 20,
+    "availableMembers": 12,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Stretchers",
+      "Triage Tags",
+      "Portable Defibrillator",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 95,
+    "name": "Demo Rescue Team 01 - Rajkot",
+    "cityId": 45,
+    "city": "Rajkot",
+    "state": "Gujarat",
+    "latitude": 22.323301,
+    "longitude": 70.795158,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 28,
+    "availableMembers": 0,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 96,
+    "name": "Demo Rescue Team 02 - Rajkot",
+    "cityId": 45,
+    "city": "Rajkot",
+    "state": "Gujarat",
+    "latitude": 22.279951,
+    "longitude": 70.82201,
+    "teamType": "Medical Response",
+    "teamSize": 41,
+    "availableMembers": 29,
+    "equipment": [
+      "Portable Defibrillator",
+      "Trauma Kits",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 97,
+    "name": "Demo Rescue Team 01 - Bhavnagar",
+    "cityId": 46,
+    "city": "Bhavnagar",
+    "state": "Gujarat",
+    "latitude": 21.736151,
+    "longitude": 72.125004,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 27,
+    "availableMembers": 24,
+    "equipment": [
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 98,
+    "name": "Demo Rescue Team 02 - Bhavnagar",
+    "cityId": 46,
+    "city": "Bhavnagar",
+    "state": "Gujarat",
+    "latitude": 21.735373,
+    "longitude": 72.150238,
+    "teamType": "Water Rescue",
+    "teamSize": 33,
+    "availableMembers": 21,
+    "equipment": [
+      "Rescue Boats",
+      "Throw Ropes",
+      "Diving Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 99,
+    "name": "Demo Rescue Team 01 - Mumbai",
+    "cityId": 47,
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "latitude": 19.101848,
+    "longitude": 72.891528,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 44,
+    "availableMembers": 37,
+    "equipment": [
+      "Stretchers",
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 100,
+    "name": "Demo Rescue Team 02 - Mumbai",
+    "cityId": 47,
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "latitude": 19.093076,
+    "longitude": 72.897541,
+    "teamType": "Water Rescue",
+    "teamSize": 46,
+    "availableMembers": 39,
+    "equipment": [
+      "Rescue Boats",
+      "Throw Ropes",
+      "Life Jackets"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 101,
+    "name": "Demo Rescue Team 03 - Mumbai",
+    "cityId": 47,
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "latitude": 19.041497,
+    "longitude": 72.874453,
+    "teamType": "Flood Rescue",
+    "teamSize": 39,
+    "availableMembers": 34,
+    "equipment": [
+      "Throw Ropes",
+      "Life Jackets",
+      "Water Pumps",
+      "Floodlights",
+      "Inflatable Boats"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 102,
+    "name": "Demo Rescue Team 01 - Pune",
+    "cityId": 48,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "latitude": 18.478114,
+    "longitude": 73.87509,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 34,
+    "availableMembers": 25,
+    "equipment": [
+      "Concrete Breakers",
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 103,
+    "name": "Demo Rescue Team 02 - Pune",
+    "cityId": 48,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "latitude": 18.505413,
+    "longitude": 73.86159,
+    "teamType": "Medical Response",
+    "teamSize": 43,
+    "availableMembers": 29,
+    "equipment": [
+      "Portable Defibrillator",
+      "Trauma Kits",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 104,
+    "name": "Demo Rescue Team 03 - Pune",
+    "cityId": 48,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "latitude": 18.479516,
+    "longitude": 73.890376,
+    "teamType": "Flood Rescue",
+    "teamSize": 43,
+    "availableMembers": 0,
+    "equipment": [
+      "Water Pumps",
+      "Life Jackets",
+      "Floodlights"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 105,
+    "name": "Demo Rescue Team 01 - Nagpur",
+    "cityId": 49,
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "latitude": 21.127839,
+    "longitude": 79.099781,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 59,
+    "availableMembers": 14,
+    "equipment": [
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Search Cameras",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 106,
+    "name": "Demo Rescue Team 02 - Nagpur",
+    "cityId": 49,
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "latitude": 21.13204,
+    "longitude": 79.09095,
+    "teamType": "Medical Response",
+    "teamSize": 36,
+    "availableMembers": 36,
+    "equipment": [
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Stretchers",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 107,
+    "name": "Demo Rescue Team 03 - Nagpur",
+    "cityId": 49,
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "latitude": 21.124298,
+    "longitude": 79.101585,
+    "teamType": "Flood Rescue",
+    "teamSize": 44,
+    "availableMembers": 3,
+    "equipment": [
+      "Throw Ropes",
+      "Water Pumps",
+      "Life Jackets",
+      "Inflatable Boats"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 108,
+    "name": "Demo Rescue Team 01 - Nashik",
+    "cityId": 50,
+    "city": "Nashik",
+    "state": "Maharashtra",
+    "latitude": 19.9942,
+    "longitude": 73.798499,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 22,
+    "availableMembers": 0,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Search Cameras",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 109,
+    "name": "Demo Rescue Team 02 - Nashik",
+    "cityId": 50,
+    "city": "Nashik",
+    "state": "Maharashtra",
+    "latitude": 19.97678,
+    "longitude": 73.794858,
+    "teamType": "Medical Response",
+    "teamSize": 43,
+    "availableMembers": 0,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Portable Defibrillator",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 110,
+    "name": "Demo Rescue Team 01 - Thane",
+    "cityId": 51,
+    "city": "Thane",
+    "state": "Maharashtra",
+    "latitude": 19.203357,
+    "longitude": 72.974778,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 44,
+    "availableMembers": 8,
+    "equipment": [
+      "Search Cameras",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 111,
+    "name": "Demo Rescue Team 02 - Thane",
+    "cityId": 51,
+    "city": "Thane",
+    "state": "Maharashtra",
+    "latitude": 19.223511,
+    "longitude": 72.96066,
+    "teamType": "Water Rescue",
+    "teamSize": 45,
+    "availableMembers": 28,
+    "equipment": [
+      "Life Jackets",
+      "Rescue Boats",
+      "Diving Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 112,
+    "name": "Demo Rescue Team 01 - Panaji",
+    "cityId": 52,
+    "city": "Panaji",
+    "state": "Goa",
+    "latitude": 15.490611,
+    "longitude": 73.839816,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 34,
+    "availableMembers": 0,
+    "equipment": [
+      "Stretchers",
+      "Search Cameras",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 113,
+    "name": "Demo Rescue Team 02 - Panaji",
+    "cityId": 52,
+    "city": "Panaji",
+    "state": "Goa",
+    "latitude": 15.472651,
+    "longitude": 73.847628,
+    "teamType": "Water Rescue",
+    "teamSize": 26,
+    "availableMembers": 19,
+    "equipment": [
+      "Life Jackets",
+      "Diving Kits",
+      "Throw Ropes",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 114,
+    "name": "Demo Rescue Team 01 - Margao",
+    "cityId": 53,
+    "city": "Margao",
+    "state": "Goa",
+    "latitude": 15.26151,
+    "longitude": 73.980035,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 33,
+    "availableMembers": 5,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 115,
+    "name": "Demo Rescue Team 02 - Margao",
+    "cityId": 53,
+    "city": "Margao",
+    "state": "Goa",
+    "latitude": 15.275296,
+    "longitude": 73.958397,
+    "teamType": "Water Rescue",
+    "teamSize": 23,
+    "availableMembers": 22,
+    "equipment": [
+      "Diving Kits",
+      "Throw Ropes",
+      "Life Jackets"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 116,
+    "name": "Demo Rescue Team 01 - Vasco da Gama",
+    "cityId": 54,
+    "city": "Vasco da Gama",
+    "state": "Goa",
+    "latitude": 15.382151,
+    "longitude": 73.818769,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 24,
+    "availableMembers": 14,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 117,
+    "name": "Demo Rescue Team 02 - Vasco da Gama",
+    "cityId": 54,
+    "city": "Vasco da Gama",
+    "state": "Goa",
+    "latitude": 15.427564,
+    "longitude": 73.813731,
+    "teamType": "Water Rescue",
+    "teamSize": 45,
+    "availableMembers": 1,
+    "equipment": [
+      "Diving Kits",
+      "Rescue Boats",
+      "Throw Ropes",
+      "Life Jackets"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 118,
+    "name": "Demo Rescue Team 01 - Bengaluru",
+    "cityId": 55,
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "latitude": 12.995078,
+    "longitude": 77.572295,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 45,
+    "availableMembers": 24,
+    "equipment": [
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Search Cameras",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 119,
+    "name": "Demo Rescue Team 02 - Bengaluru",
+    "cityId": 55,
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "latitude": 12.967425,
+    "longitude": 77.58907,
+    "teamType": "Medical Response",
+    "teamSize": 47,
+    "availableMembers": 35,
+    "equipment": [
+      "Portable Defibrillator",
+      "Oxygen Cylinders",
+      "Triage Tags",
+      "Stretchers",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 120,
+    "name": "Demo Rescue Team 03 - Bengaluru",
+    "cityId": 55,
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "latitude": 13.003809,
+    "longitude": 77.609847,
+    "teamType": "Flood Rescue",
+    "teamSize": 38,
+    "availableMembers": 21,
+    "equipment": [
+      "Inflatable Boats",
+      "Floodlights",
+      "Throw Ropes",
+      "Life Jackets",
+      "Water Pumps"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 121,
+    "name": "Demo Rescue Team 01 - Mysuru",
+    "cityId": 56,
+    "city": "Mysuru",
+    "state": "Karnataka",
+    "latitude": 12.286089,
+    "longitude": 76.636617,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 42,
+    "availableMembers": 14,
+    "equipment": [
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 122,
+    "name": "Demo Rescue Team 02 - Mysuru",
+    "cityId": 56,
+    "city": "Mysuru",
+    "state": "Karnataka",
+    "latitude": 12.272323,
+    "longitude": 76.611931,
+    "teamType": "Medical Response",
+    "teamSize": 33,
+    "availableMembers": 8,
+    "equipment": [
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 123,
+    "name": "Demo Rescue Team 01 - Mangaluru",
+    "cityId": 57,
+    "city": "Mangaluru",
+    "state": "Karnataka",
+    "latitude": 12.9191,
+    "longitude": 74.864962,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 44,
+    "availableMembers": 6,
+    "equipment": [
+      "Stretchers",
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Search Cameras",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 124,
+    "name": "Demo Rescue Team 02 - Mangaluru",
+    "cityId": 57,
+    "city": "Mangaluru",
+    "state": "Karnataka",
+    "latitude": 12.902111,
+    "longitude": 74.857065,
+    "teamType": "Water Rescue",
+    "teamSize": 23,
+    "availableMembers": 14,
+    "equipment": [
+      "Rescue Boats",
+      "Throw Ropes",
+      "Life Jackets"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 125,
+    "name": "Demo Rescue Team 01 - Hubballi",
+    "cityId": 58,
+    "city": "Hubballi",
+    "state": "Karnataka",
+    "latitude": 15.346478,
+    "longitude": 75.118673,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 36,
+    "availableMembers": 21,
+    "equipment": [
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Concrete Breakers",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 126,
+    "name": "Demo Rescue Team 02 - Hubballi",
+    "cityId": 58,
+    "city": "Hubballi",
+    "state": "Karnataka",
+    "latitude": 15.372899,
+    "longitude": 75.111465,
+    "teamType": "Medical Response",
+    "teamSize": 42,
+    "availableMembers": 0,
+    "equipment": [
+      "Trauma Kits",
+      "Triage Tags",
+      "Stretchers",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 127,
+    "name": "Demo Rescue Team 01 - Belagavi",
+    "cityId": 59,
+    "city": "Belagavi",
+    "state": "Karnataka",
+    "latitude": 15.835645,
+    "longitude": 74.496701,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 21,
+    "availableMembers": 20,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Stretchers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 128,
+    "name": "Demo Rescue Team 02 - Belagavi",
+    "cityId": 59,
+    "city": "Belagavi",
+    "state": "Karnataka",
+    "latitude": 15.826752,
+    "longitude": 74.488703,
+    "teamType": "Medical Response",
+    "teamSize": 40,
+    "availableMembers": 11,
+    "equipment": [
+      "Triage Tags",
+      "Stretchers",
+      "Trauma Kits",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 129,
+    "name": "Demo Rescue Team 01 - Chennai",
+    "cityId": 60,
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "latitude": 13.107571,
+    "longitude": 80.289152,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 29,
+    "availableMembers": 17,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 130,
+    "name": "Demo Rescue Team 02 - Chennai",
+    "cityId": 60,
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "latitude": 13.089966,
+    "longitude": 80.300825,
+    "teamType": "Water Rescue",
+    "teamSize": 53,
+    "availableMembers": 12,
+    "equipment": [
+      "Diving Kits",
+      "Rescue Boats",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 131,
+    "name": "Demo Rescue Team 03 - Chennai",
+    "cityId": 60,
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "latitude": 13.109878,
+    "longitude": 80.307234,
+    "teamType": "Flood Rescue",
+    "teamSize": 59,
+    "availableMembers": 0,
+    "equipment": [
+      "Water Pumps",
+      "Life Jackets",
+      "Inflatable Boats",
+      "Throw Ropes",
+      "Floodlights"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 132,
+    "name": "Demo Rescue Team 01 - Madurai",
+    "cityId": 61,
+    "city": "Madurai",
+    "state": "Tamil Nadu",
+    "latitude": 9.935876,
+    "longitude": 78.131648,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 20,
+    "availableMembers": 0,
+    "equipment": [
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Concrete Breakers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 133,
+    "name": "Demo Rescue Team 02 - Madurai",
+    "cityId": 61,
+    "city": "Madurai",
+    "state": "Tamil Nadu",
+    "latitude": 9.944396,
+    "longitude": 78.093425,
+    "teamType": "Medical Response",
+    "teamSize": 42,
+    "availableMembers": 23,
+    "equipment": [
+      "Triage Tags",
+      "Stretchers",
+      "Portable Defibrillator",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 134,
+    "name": "Demo Rescue Team 01 - Coimbatore",
+    "cityId": 62,
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "latitude": 10.988862,
+    "longitude": 76.972397,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 35,
+    "availableMembers": 33,
+    "equipment": [
+      "Thermal Camera",
+      "Stretchers",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 135,
+    "name": "Demo Rescue Team 02 - Coimbatore",
+    "cityId": 62,
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "latitude": 11.003115,
+    "longitude": 76.965037,
+    "teamType": "Medical Response",
+    "teamSize": 18,
+    "availableMembers": 13,
+    "equipment": [
+      "Portable Defibrillator",
+      "Trauma Kits",
+      "Stretchers",
+      "Triage Tags",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 136,
+    "name": "Demo Rescue Team 01 - Tiruchirappalli",
+    "cityId": 63,
+    "city": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "latitude": 10.773559,
+    "longitude": 78.71459,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 37,
+    "availableMembers": 32,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 137,
+    "name": "Demo Rescue Team 02 - Tiruchirappalli",
+    "cityId": 63,
+    "city": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "latitude": 10.813261,
+    "longitude": 78.714999,
+    "teamType": "Medical Response",
+    "teamSize": 31,
+    "availableMembers": 26,
+    "equipment": [
+      "Triage Tags",
+      "Stretchers",
+      "Oxygen Cylinders",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 138,
+    "name": "Demo Rescue Team 01 - Salem",
+    "cityId": 64,
+    "city": "Salem",
+    "state": "Tamil Nadu",
+    "latitude": 11.662641,
+    "longitude": 78.119839,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 19,
+    "availableMembers": 12,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Stretchers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 139,
+    "name": "Demo Rescue Team 02 - Salem",
+    "cityId": 64,
+    "city": "Salem",
+    "state": "Tamil Nadu",
+    "latitude": 11.670423,
+    "longitude": 78.142495,
+    "teamType": "Medical Response",
+    "teamSize": 34,
+    "availableMembers": 5,
+    "equipment": [
+      "Stretchers",
+      "Triage Tags",
+      "Oxygen Cylinders",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 140,
+    "name": "Demo Rescue Team 01 - Kochi",
+    "cityId": 65,
+    "city": "Kochi",
+    "state": "Kerala",
+    "latitude": 9.955204,
+    "longitude": 76.284763,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 40,
+    "availableMembers": 33,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Stretchers",
+      "Search Cameras",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 141,
+    "name": "Demo Rescue Team 02 - Kochi",
+    "cityId": 65,
+    "city": "Kochi",
+    "state": "Kerala",
+    "latitude": 9.936496,
+    "longitude": 76.253002,
+    "teamType": "Water Rescue",
+    "teamSize": 25,
+    "availableMembers": 0,
+    "equipment": [
+      "Diving Kits",
+      "Life Jackets",
+      "Throw Ropes",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 142,
+    "name": "Demo Rescue Team 01 - Thiruvananthapuram",
+    "cityId": 66,
+    "city": "Thiruvananthapuram",
+    "state": "Kerala",
+    "latitude": 8.520065,
+    "longitude": 76.912887,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 23,
+    "availableMembers": 0,
+    "equipment": [
+      "Stretchers",
+      "Concrete Breakers",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 143,
+    "name": "Demo Rescue Team 02 - Thiruvananthapuram",
+    "cityId": 66,
+    "city": "Thiruvananthapuram",
+    "state": "Kerala",
+    "latitude": 8.553219,
+    "longitude": 76.951296,
+    "teamType": "Water Rescue",
+    "teamSize": 28,
+    "availableMembers": 7,
+    "equipment": [
+      "Throw Ropes",
+      "Life Jackets",
+      "Diving Kits",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 144,
+    "name": "Demo Rescue Team 01 - Kozhikode",
+    "cityId": 67,
+    "city": "Kozhikode",
+    "state": "Kerala",
+    "latitude": 11.24082,
+    "longitude": 75.782031,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 29,
+    "availableMembers": 14,
+    "equipment": [
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 145,
+    "name": "Demo Rescue Team 02 - Kozhikode",
+    "cityId": 67,
+    "city": "Kozhikode",
+    "state": "Kerala",
+    "latitude": 11.282194,
+    "longitude": 75.763494,
+    "teamType": "Water Rescue",
+    "teamSize": 43,
+    "availableMembers": 30,
+    "equipment": [
+      "Life Jackets",
+      "Rescue Boats",
+      "Diving Kits",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 146,
+    "name": "Demo Rescue Team 01 - Kollam",
+    "cityId": 68,
+    "city": "Kollam",
+    "state": "Kerala",
+    "latitude": 8.902956,
+    "longitude": 76.584602,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 42,
+    "availableMembers": 25,
+    "equipment": [
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Search Cameras",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 147,
+    "name": "Demo Rescue Team 02 - Kollam",
+    "cityId": 68,
+    "city": "Kollam",
+    "state": "Kerala",
+    "latitude": 8.886434,
+    "longitude": 76.590555,
+    "teamType": "Water Rescue",
+    "teamSize": 29,
+    "availableMembers": 19,
+    "equipment": [
+      "Diving Kits",
+      "Life Jackets",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 148,
+    "name": "Demo Rescue Team 01 - Thrissur",
+    "cityId": 69,
+    "city": "Thrissur",
+    "state": "Kerala",
+    "latitude": 10.531266,
+    "longitude": 76.226709,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 43,
+    "availableMembers": 28,
+    "equipment": [
+      "Search Cameras",
+      "Concrete Breakers",
+      "Stretchers",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 149,
+    "name": "Demo Rescue Team 02 - Thrissur",
+    "cityId": 69,
+    "city": "Thrissur",
+    "state": "Kerala",
+    "latitude": 10.507513,
+    "longitude": 76.206247,
+    "teamType": "Medical Response",
+    "teamSize": 34,
+    "availableMembers": 31,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Portable Defibrillator",
+      "Stretchers",
+      "Trauma Kits",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 150,
+    "name": "Demo Rescue Team 01 - Visakhapatnam",
+    "cityId": 70,
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "latitude": 17.66235,
+    "longitude": 83.239449,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 36,
+    "availableMembers": 12,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 151,
+    "name": "Demo Rescue Team 02 - Visakhapatnam",
+    "cityId": 70,
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "latitude": 17.667953,
+    "longitude": 83.221457,
+    "teamType": "Water Rescue",
+    "teamSize": 38,
+    "availableMembers": 9,
+    "equipment": [
+      "Life Jackets",
+      "Throw Ropes",
+      "Diving Kits",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 152,
+    "name": "Demo Rescue Team 01 - Vijayawada",
+    "cityId": 71,
+    "city": "Vijayawada",
+    "state": "Andhra Pradesh",
+    "latitude": 16.500965,
+    "longitude": 80.673969,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 18,
+    "availableMembers": 15,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 153,
+    "name": "Demo Rescue Team 02 - Vijayawada",
+    "cityId": 71,
+    "city": "Vijayawada",
+    "state": "Andhra Pradesh",
+    "latitude": 16.520234,
+    "longitude": 80.65819,
+    "teamType": "Water Rescue",
+    "teamSize": 33,
+    "availableMembers": 22,
+    "equipment": [
+      "Diving Kits",
+      "Rescue Boats",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 154,
+    "name": "Demo Rescue Team 01 - Guntur",
+    "cityId": 72,
+    "city": "Guntur",
+    "state": "Andhra Pradesh",
+    "latitude": 16.320636,
+    "longitude": 80.457019,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 43,
+    "availableMembers": 35,
+    "equipment": [
+      "Concrete Breakers",
+      "Search Cameras",
+      "Stretchers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 155,
+    "name": "Demo Rescue Team 02 - Guntur",
+    "cityId": 72,
+    "city": "Guntur",
+    "state": "Andhra Pradesh",
+    "latitude": 16.306185,
+    "longitude": 80.464224,
+    "teamType": "Medical Response",
+    "teamSize": 21,
+    "availableMembers": 18,
+    "equipment": [
+      "Portable Defibrillator",
+      "Oxygen Cylinders",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 156,
+    "name": "Demo Rescue Team 01 - Tirupati",
+    "cityId": 73,
+    "city": "Tirupati",
+    "state": "Andhra Pradesh",
+    "latitude": 13.605324,
+    "longitude": 79.423292,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 41,
+    "availableMembers": 2,
+    "equipment": [
+      "Concrete Breakers",
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Search Cameras",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 157,
+    "name": "Demo Rescue Team 02 - Tirupati",
+    "cityId": 73,
+    "city": "Tirupati",
+    "state": "Andhra Pradesh",
+    "latitude": 13.63392,
+    "longitude": 79.410121,
+    "teamType": "Medical Response",
+    "teamSize": 36,
+    "availableMembers": 0,
+    "equipment": [
+      "Triage Tags",
+      "Trauma Kits",
+      "Stretchers",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 158,
+    "name": "Demo Rescue Team 01 - Kurnool",
+    "cityId": 74,
+    "city": "Kurnool",
+    "state": "Andhra Pradesh",
+    "latitude": 15.829702,
+    "longitude": 78.013849,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 26,
+    "availableMembers": 18,
+    "equipment": [
+      "Stretchers",
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 159,
+    "name": "Demo Rescue Team 02 - Kurnool",
+    "cityId": 74,
+    "city": "Kurnool",
+    "state": "Andhra Pradesh",
+    "latitude": 15.833235,
+    "longitude": 78.053295,
+    "teamType": "Medical Response",
+    "teamSize": 28,
+    "availableMembers": 20,
+    "equipment": [
+      "Portable Defibrillator",
+      "Triage Tags",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 160,
+    "name": "Demo Rescue Team 01 - Hyderabad",
+    "cityId": 75,
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "latitude": 17.39103,
+    "longitude": 78.459859,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 38,
+    "availableMembers": 28,
+    "equipment": [
+      "Search Cameras",
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Stretchers",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 161,
+    "name": "Demo Rescue Team 02 - Hyderabad",
+    "cityId": 75,
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "latitude": 17.384342,
+    "longitude": 78.504877,
+    "teamType": "Medical Response",
+    "teamSize": 32,
+    "availableMembers": 26,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Stretchers",
+      "Trauma Kits",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 162,
+    "name": "Demo Rescue Team 03 - Hyderabad",
+    "cityId": 75,
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "latitude": 17.408975,
+    "longitude": 78.529429,
+    "teamType": "Flood Rescue",
+    "teamSize": 32,
+    "availableMembers": 25,
+    "equipment": [
+      "Throw Ropes",
+      "Inflatable Boats",
+      "Life Jackets",
+      "Water Pumps",
+      "Floodlights"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 163,
+    "name": "Demo Rescue Team 01 - Warangal",
+    "cityId": 76,
+    "city": "Warangal",
+    "state": "Telangana",
+    "latitude": 17.988585,
+    "longitude": 79.622332,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 19,
+    "availableMembers": 12,
+    "equipment": [
+      "Search Cameras",
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 164,
+    "name": "Demo Rescue Team 02 - Warangal",
+    "cityId": 76,
+    "city": "Warangal",
+    "state": "Telangana",
+    "latitude": 17.960283,
+    "longitude": 79.597242,
+    "teamType": "Medical Response",
+    "teamSize": 35,
+    "availableMembers": 11,
+    "equipment": [
+      "Stretchers",
+      "Triage Tags",
+      "Trauma Kits",
+      "Portable Defibrillator",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 165,
+    "name": "Demo Rescue Team 01 - Nizamabad",
+    "cityId": 77,
+    "city": "Nizamabad",
+    "state": "Telangana",
+    "latitude": 18.663124,
+    "longitude": 78.115228,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 27,
+    "availableMembers": 16,
+    "equipment": [
+      "Search Cameras",
+      "Concrete Breakers",
+      "Stretchers",
+      "Thermal Camera",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 166,
+    "name": "Demo Rescue Team 02 - Nizamabad",
+    "cityId": 77,
+    "city": "Nizamabad",
+    "state": "Telangana",
+    "latitude": 18.692209,
+    "longitude": 78.120278,
+    "teamType": "Medical Response",
+    "teamSize": 22,
+    "availableMembers": 1,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Trauma Kits",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 167,
+    "name": "Demo Rescue Team 01 - Karimnagar",
+    "cityId": 78,
+    "city": "Karimnagar",
+    "state": "Telangana",
+    "latitude": 18.452012,
+    "longitude": 79.141575,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 32,
+    "availableMembers": 20,
+    "equipment": [
+      "Stretchers",
+      "Search Cameras",
+      "Thermal Camera",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 168,
+    "name": "Demo Rescue Team 02 - Karimnagar",
+    "cityId": 78,
+    "city": "Karimnagar",
+    "state": "Telangana",
+    "latitude": 18.437138,
+    "longitude": 79.149873,
+    "teamType": "Medical Response",
+    "teamSize": 45,
+    "availableMembers": 10,
+    "equipment": [
+      "Triage Tags",
+      "Trauma Kits",
+      "Stretchers",
+      "Oxygen Cylinders",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 169,
+    "name": "Demo Rescue Team 01 - Khammam",
+    "cityId": 79,
+    "city": "Khammam",
+    "state": "Telangana",
+    "latitude": 17.276282,
+    "longitude": 80.142242,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 26,
+    "availableMembers": 14,
+    "equipment": [
+      "Concrete Breakers",
+      "Stretchers",
+      "Thermal Camera",
+      "Search Cameras",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 170,
+    "name": "Demo Rescue Team 02 - Khammam",
+    "cityId": 79,
+    "city": "Khammam",
+    "state": "Telangana",
+    "latitude": 17.234747,
+    "longitude": 80.124677,
+    "teamType": "Medical Response",
+    "teamSize": 27,
+    "availableMembers": 24,
+    "equipment": [
+      "Portable Defibrillator",
+      "Trauma Kits",
+      "Triage Tags",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 171,
+    "name": "Demo Rescue Team 01 - Kolkata",
+    "cityId": 80,
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "latitude": 22.567398,
+    "longitude": 88.385226,
+    "teamType": "Flood Rescue",
+    "teamSize": 47,
+    "availableMembers": 37,
+    "equipment": [
+      "Inflatable Boats",
+      "Life Jackets",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 172,
+    "name": "Demo Rescue Team 02 - Kolkata",
+    "cityId": 80,
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "latitude": 22.542698,
+    "longitude": 88.34811,
+    "teamType": "Water Rescue",
+    "teamSize": 34,
+    "availableMembers": 32,
+    "equipment": [
+      "Throw Ropes",
+      "Diving Kits",
+      "Rescue Boats",
+      "Life Jackets"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 173,
+    "name": "Demo Rescue Team 03 - Kolkata",
+    "cityId": 80,
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "latitude": 22.607393,
+    "longitude": 88.334951,
+    "teamType": "Medical Response",
+    "teamSize": 37,
+    "availableMembers": 18,
+    "equipment": [
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Portable Defibrillator",
+      "Triage Tags",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 174,
+    "name": "Demo Rescue Team 01 - Howrah",
+    "cityId": 81,
+    "city": "Howrah",
+    "state": "West Bengal",
+    "latitude": 22.56793,
+    "longitude": 88.249517,
+    "teamType": "Flood Rescue",
+    "teamSize": 18,
+    "availableMembers": 9,
+    "equipment": [
+      "Inflatable Boats",
+      "Throw Ropes",
+      "Life Jackets",
+      "Water Pumps"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 175,
+    "name": "Demo Rescue Team 02 - Howrah",
+    "cityId": 81,
+    "city": "Howrah",
+    "state": "West Bengal",
+    "latitude": 22.571248,
+    "longitude": 88.291422,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 39,
+    "availableMembers": 21,
+    "equipment": [
+      "Concrete Breakers",
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Stretchers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 176,
+    "name": "Demo Rescue Team 01 - Durgapur",
+    "cityId": 82,
+    "city": "Durgapur",
+    "state": "West Bengal",
+    "latitude": 23.516029,
+    "longitude": 87.29631,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 39,
+    "availableMembers": 19,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 177,
+    "name": "Demo Rescue Team 02 - Durgapur",
+    "cityId": 82,
+    "city": "Durgapur",
+    "state": "West Bengal",
+    "latitude": 23.491516,
+    "longitude": 87.341876,
+    "teamType": "Medical Response",
+    "teamSize": 27,
+    "availableMembers": 17,
+    "equipment": [
+      "Trauma Kits",
+      "Stretchers",
+      "Oxygen Cylinders",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 178,
+    "name": "Demo Rescue Team 01 - Siliguri",
+    "cityId": 83,
+    "city": "Siliguri",
+    "state": "West Bengal",
+    "latitude": 26.742665,
+    "longitude": 88.41764,
+    "teamType": "Flood Rescue",
+    "teamSize": 19,
+    "availableMembers": 5,
+    "equipment": [
+      "Floodlights",
+      "Life Jackets",
+      "Throw Ropes",
+      "Inflatable Boats"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 179,
+    "name": "Demo Rescue Team 02 - Siliguri",
+    "cityId": 83,
+    "city": "Siliguri",
+    "state": "West Bengal",
+    "latitude": 26.748419,
+    "longitude": 88.373549,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 30,
+    "availableMembers": 8,
+    "equipment": [
+      "Stretchers",
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 180,
+    "name": "Demo Rescue Team 01 - Asansol",
+    "cityId": 84,
+    "city": "Asansol",
+    "state": "West Bengal",
+    "latitude": 23.701793,
+    "longitude": 86.972315,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 42,
+    "availableMembers": 22,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 181,
+    "name": "Demo Rescue Team 02 - Asansol",
+    "cityId": 84,
+    "city": "Asansol",
+    "state": "West Bengal",
+    "latitude": 23.695588,
+    "longitude": 86.946625,
+    "teamType": "Medical Response",
+    "teamSize": 24,
+    "availableMembers": 20,
+    "equipment": [
+      "Triage Tags",
+      "Oxygen Cylinders",
+      "Trauma Kits",
+      "Stretchers",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 182,
+    "name": "Demo Rescue Team 01 - Patna",
+    "cityId": 85,
+    "city": "Patna",
+    "state": "Bihar",
+    "latitude": 25.580354,
+    "longitude": 85.151932,
+    "teamType": "Flood Rescue",
+    "teamSize": 39,
+    "availableMembers": 6,
+    "equipment": [
+      "Floodlights",
+      "Throw Ropes",
+      "Water Pumps"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 183,
+    "name": "Demo Rescue Team 02 - Patna",
+    "cityId": 85,
+    "city": "Patna",
+    "state": "Bihar",
+    "latitude": 25.60611,
+    "longitude": 85.155938,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 30,
+    "availableMembers": 26,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 184,
+    "name": "Demo Rescue Team 03 - Patna",
+    "cityId": 85,
+    "city": "Patna",
+    "state": "Bihar",
+    "latitude": 25.635478,
+    "longitude": 85.148128,
+    "teamType": "Medical Response",
+    "teamSize": 29,
+    "availableMembers": 15,
+    "equipment": [
+      "Portable Defibrillator",
+      "Stretchers",
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 185,
+    "name": "Demo Rescue Team 01 - Gaya",
+    "cityId": 86,
+    "city": "Gaya",
+    "state": "Bihar",
+    "latitude": 24.808492,
+    "longitude": 85.02087,
+    "teamType": "Flood Rescue",
+    "teamSize": 30,
+    "availableMembers": 0,
+    "equipment": [
+      "Life Jackets",
+      "Water Pumps",
+      "Floodlights",
+      "Inflatable Boats",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 186,
+    "name": "Demo Rescue Team 02 - Gaya",
+    "cityId": 86,
+    "city": "Gaya",
+    "state": "Bihar",
+    "latitude": 24.804712,
+    "longitude": 85.001707,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 25,
+    "availableMembers": 15,
+    "equipment": [
+      "Thermal Camera",
+      "Stretchers",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 187,
+    "name": "Demo Rescue Team 01 - Bhagalpur",
+    "cityId": 87,
+    "city": "Bhagalpur",
+    "state": "Bihar",
+    "latitude": 25.263598,
+    "longitude": 87.005533,
+    "teamType": "Flood Rescue",
+    "teamSize": 21,
+    "availableMembers": 0,
+    "equipment": [
+      "Inflatable Boats",
+      "Life Jackets",
+      "Floodlights"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 188,
+    "name": "Demo Rescue Team 02 - Bhagalpur",
+    "cityId": 87,
+    "city": "Bhagalpur",
+    "state": "Bihar",
+    "latitude": 25.2426,
+    "longitude": 86.992186,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 34,
+    "availableMembers": 27,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 189,
+    "name": "Demo Rescue Team 01 - Muzaffarpur",
+    "cityId": 88,
+    "city": "Muzaffarpur",
+    "state": "Bihar",
+    "latitude": 26.136963,
+    "longitude": 85.337272,
+    "teamType": "Flood Rescue",
+    "teamSize": 44,
+    "availableMembers": 2,
+    "equipment": [
+      "Throw Ropes",
+      "Life Jackets",
+      "Water Pumps"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 190,
+    "name": "Demo Rescue Team 02 - Muzaffarpur",
+    "cityId": 88,
+    "city": "Muzaffarpur",
+    "state": "Bihar",
+    "latitude": 26.104439,
+    "longitude": 85.345355,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 24,
+    "availableMembers": 16,
+    "equipment": [
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 191,
+    "name": "Demo Rescue Team 01 - Purnia",
+    "cityId": 89,
+    "city": "Purnia",
+    "state": "Bihar",
+    "latitude": 25.793626,
+    "longitude": 87.457608,
+    "teamType": "Flood Rescue",
+    "teamSize": 27,
+    "availableMembers": 5,
+    "equipment": [
+      "Life Jackets",
+      "Water Pumps",
+      "Throw Ropes",
+      "Floodlights",
+      "Inflatable Boats"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 192,
+    "name": "Demo Rescue Team 02 - Purnia",
+    "cityId": 89,
+    "city": "Purnia",
+    "state": "Bihar",
+    "latitude": 25.754551,
+    "longitude": 87.489826,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 32,
+    "availableMembers": 10,
+    "equipment": [
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 193,
+    "name": "Demo Rescue Team 01 - Bhubaneswar",
+    "cityId": 90,
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "latitude": 20.292809,
+    "longitude": 85.822515,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 37,
+    "availableMembers": 22,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 194,
+    "name": "Demo Rescue Team 02 - Bhubaneswar",
+    "cityId": 90,
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "latitude": 20.319089,
+    "longitude": 85.83814,
+    "teamType": "Medical Response",
+    "teamSize": 33,
+    "availableMembers": 0,
+    "equipment": [
+      "Stretchers",
+      "Triage Tags",
+      "Oxygen Cylinders",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 195,
+    "name": "Demo Rescue Team 01 - Cuttack",
+    "cityId": 91,
+    "city": "Cuttack",
+    "state": "Odisha",
+    "latitude": 20.441345,
+    "longitude": 85.897654,
+    "teamType": "Flood Rescue",
+    "teamSize": 33,
+    "availableMembers": 17,
+    "equipment": [
+      "Life Jackets",
+      "Floodlights",
+      "Inflatable Boats",
+      "Water Pumps"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 196,
+    "name": "Demo Rescue Team 02 - Cuttack",
+    "cityId": 91,
+    "city": "Cuttack",
+    "state": "Odisha",
+    "latitude": 20.490002,
+    "longitude": 85.868936,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 40,
+    "availableMembers": 32,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 197,
+    "name": "Demo Rescue Team 01 - Rourkela",
+    "cityId": 92,
+    "city": "Rourkela",
+    "state": "Odisha",
+    "latitude": 22.233649,
+    "longitude": 84.881989,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 21,
+    "availableMembers": 5,
+    "equipment": [
+      "Search Cameras",
+      "Thermal Camera",
+      "Stretchers",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 198,
+    "name": "Demo Rescue Team 02 - Rourkela",
+    "cityId": 92,
+    "city": "Rourkela",
+    "state": "Odisha",
+    "latitude": 22.247234,
+    "longitude": 84.863021,
+    "teamType": "Medical Response",
+    "teamSize": 30,
+    "availableMembers": 26,
+    "equipment": [
+      "Trauma Kits",
+      "Stretchers",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 199,
+    "name": "Demo Rescue Team 01 - Puri",
+    "cityId": 93,
+    "city": "Puri",
+    "state": "Odisha",
+    "latitude": 19.824293,
+    "longitude": 85.827999,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 40,
+    "availableMembers": 27,
+    "equipment": [
+      "Search Cameras",
+      "Concrete Breakers",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 200,
+    "name": "Demo Rescue Team 02 - Puri",
+    "cityId": 93,
+    "city": "Puri",
+    "state": "Odisha",
+    "latitude": 19.812965,
+    "longitude": 85.837463,
+    "teamType": "Water Rescue",
+    "teamSize": 35,
+    "availableMembers": 33,
+    "equipment": [
+      "Throw Ropes",
+      "Rescue Boats",
+      "Diving Kits",
+      "Life Jackets"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 201,
+    "name": "Demo Rescue Team 01 - Sambalpur",
+    "cityId": 94,
+    "city": "Sambalpur",
+    "state": "Odisha",
+    "latitude": 21.453246,
+    "longitude": 83.983316,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 38,
+    "availableMembers": 20,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 202,
+    "name": "Demo Rescue Team 02 - Sambalpur",
+    "cityId": 94,
+    "city": "Sambalpur",
+    "state": "Odisha",
+    "latitude": 21.496143,
+    "longitude": 84.008677,
+    "teamType": "Medical Response",
+    "teamSize": 20,
+    "availableMembers": 16,
+    "equipment": [
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Portable Defibrillator",
+      "Triage Tags",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 203,
+    "name": "Demo Rescue Team 01 - Ranchi",
+    "cityId": 95,
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "latitude": 23.34387,
+    "longitude": 85.283232,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 23,
+    "availableMembers": 23,
+    "equipment": [
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 204,
+    "name": "Demo Rescue Team 02 - Ranchi",
+    "cityId": 95,
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "latitude": 23.354454,
+    "longitude": 85.292704,
+    "teamType": "Medical Response",
+    "teamSize": 41,
+    "availableMembers": 31,
+    "equipment": [
+      "Triage Tags",
+      "Portable Defibrillator",
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 205,
+    "name": "Demo Rescue Team 01 - Jamshedpur",
+    "cityId": 96,
+    "city": "Jamshedpur",
+    "state": "Jharkhand",
+    "latitude": 22.825065,
+    "longitude": 86.20222,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 45,
+    "availableMembers": 42,
+    "equipment": [
+      "Thermal Camera",
+      "Stretchers",
+      "Concrete Breakers",
+      "Search Cameras",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 206,
+    "name": "Demo Rescue Team 02 - Jamshedpur",
+    "cityId": 96,
+    "city": "Jamshedpur",
+    "state": "Jharkhand",
+    "latitude": 22.791665,
+    "longitude": 86.176868,
+    "teamType": "Medical Response",
+    "teamSize": 23,
+    "availableMembers": 21,
+    "equipment": [
+      "Triage Tags",
+      "Trauma Kits",
+      "Portable Defibrillator",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 207,
+    "name": "Demo Rescue Team 01 - Dhanbad",
+    "cityId": 97,
+    "city": "Dhanbad",
+    "state": "Jharkhand",
+    "latitude": 23.780106,
+    "longitude": 86.406063,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 34,
+    "availableMembers": 20,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 208,
+    "name": "Demo Rescue Team 02 - Dhanbad",
+    "cityId": 97,
+    "city": "Dhanbad",
+    "state": "Jharkhand",
+    "latitude": 23.802745,
+    "longitude": 86.434441,
+    "teamType": "Medical Response",
+    "teamSize": 40,
+    "availableMembers": 6,
+    "equipment": [
+      "Triage Tags",
+      "Oxygen Cylinders",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 209,
+    "name": "Demo Rescue Team 01 - Bokaro",
+    "cityId": 98,
+    "city": "Bokaro",
+    "state": "Jharkhand",
+    "latitude": 23.68446,
+    "longitude": 86.126141,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 19,
+    "availableMembers": 18,
+    "equipment": [
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Stretchers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 210,
+    "name": "Demo Rescue Team 02 - Bokaro",
+    "cityId": 98,
+    "city": "Bokaro",
+    "state": "Jharkhand",
+    "latitude": 23.652,
+    "longitude": 86.175949,
+    "teamType": "Medical Response",
+    "teamSize": 25,
+    "availableMembers": 0,
+    "equipment": [
+      "Portable Defibrillator",
+      "Oxygen Cylinders",
+      "Trauma Kits",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 211,
+    "name": "Demo Rescue Team 01 - Hazaribagh",
+    "cityId": 99,
+    "city": "Hazaribagh",
+    "state": "Jharkhand",
+    "latitude": 24.000645,
+    "longitude": 85.370179,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 19,
+    "availableMembers": 19,
+    "equipment": [
+      "Stretchers",
+      "Search Cameras",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 212,
+    "name": "Demo Rescue Team 02 - Hazaribagh",
+    "cityId": 99,
+    "city": "Hazaribagh",
+    "state": "Jharkhand",
+    "latitude": 23.998292,
+    "longitude": 85.333739,
+    "teamType": "Medical Response",
+    "teamSize": 25,
+    "availableMembers": 24,
+    "equipment": [
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Portable Defibrillator",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 213,
+    "name": "Demo Rescue Team 01 - Bhopal",
+    "cityId": 100,
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "latitude": 23.253225,
+    "longitude": 77.394798,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 30,
+    "availableMembers": 15,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Stretchers",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 214,
+    "name": "Demo Rescue Team 02 - Bhopal",
+    "cityId": 100,
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "latitude": 23.268947,
+    "longitude": 77.374671,
+    "teamType": "Medical Response",
+    "teamSize": 47,
+    "availableMembers": 25,
+    "equipment": [
+      "Portable Defibrillator",
+      "Stretchers",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 215,
+    "name": "Demo Rescue Team 03 - Bhopal",
+    "cityId": 100,
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "latitude": 23.219008,
+    "longitude": 77.388226,
+    "teamType": "Flood Rescue",
+    "teamSize": 59,
+    "availableMembers": 31,
+    "equipment": [
+      "Water Pumps",
+      "Inflatable Boats",
+      "Floodlights",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 216,
+    "name": "Demo Rescue Team 01 - Indore",
+    "cityId": 101,
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "latitude": 22.711857,
+    "longitude": 75.835365,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 59,
+    "availableMembers": 43,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Stretchers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 217,
+    "name": "Demo Rescue Team 02 - Indore",
+    "cityId": 101,
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "latitude": 22.711995,
+    "longitude": 75.868026,
+    "teamType": "Medical Response",
+    "teamSize": 30,
+    "availableMembers": 24,
+    "equipment": [
+      "Trauma Kits",
+      "Portable Defibrillator",
+      "Stretchers",
+      "Triage Tags",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 218,
+    "name": "Demo Rescue Team 03 - Indore",
+    "cityId": 101,
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "latitude": 22.738783,
+    "longitude": 75.857312,
+    "teamType": "Flood Rescue",
+    "teamSize": 55,
+    "availableMembers": 39,
+    "equipment": [
+      "Life Jackets",
+      "Floodlights",
+      "Throw Ropes",
+      "Water Pumps"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 219,
+    "name": "Demo Rescue Team 01 - Gwalior",
+    "cityId": 102,
+    "city": "Gwalior",
+    "state": "Madhya Pradesh",
+    "latitude": 26.207252,
+    "longitude": 78.212541,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 38,
+    "availableMembers": 29,
+    "equipment": [
+      "Concrete Breakers",
+      "Stretchers",
+      "Search Cameras",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 220,
+    "name": "Demo Rescue Team 02 - Gwalior",
+    "cityId": 102,
+    "city": "Gwalior",
+    "state": "Madhya Pradesh",
+    "latitude": 26.218721,
+    "longitude": 78.197222,
+    "teamType": "Medical Response",
+    "teamSize": 38,
+    "availableMembers": 32,
+    "equipment": [
+      "Stretchers",
+      "Trauma Kits",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 221,
+    "name": "Demo Rescue Team 01 - Jabalpur",
+    "cityId": 103,
+    "city": "Jabalpur",
+    "state": "Madhya Pradesh",
+    "latitude": 23.194751,
+    "longitude": 80.000606,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 28,
+    "availableMembers": 14,
+    "equipment": [
+      "Thermal Camera",
+      "Stretchers",
+      "Search Cameras",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 222,
+    "name": "Demo Rescue Team 02 - Jabalpur",
+    "cityId": 103,
+    "city": "Jabalpur",
+    "state": "Madhya Pradesh",
+    "latitude": 23.160154,
+    "longitude": 80.002574,
+    "teamType": "Medical Response",
+    "teamSize": 18,
+    "availableMembers": 1,
+    "equipment": [
+      "Trauma Kits",
+      "Portable Defibrillator",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 223,
+    "name": "Demo Rescue Team 01 - Ujjain",
+    "cityId": 104,
+    "city": "Ujjain",
+    "state": "Madhya Pradesh",
+    "latitude": 23.194794,
+    "longitude": 75.817892,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 30,
+    "availableMembers": 7,
+    "equipment": [
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 224,
+    "name": "Demo Rescue Team 02 - Ujjain",
+    "cityId": 104,
+    "city": "Ujjain",
+    "state": "Madhya Pradesh",
+    "latitude": 23.181693,
+    "longitude": 75.773088,
+    "teamType": "Medical Response",
+    "teamSize": 40,
+    "availableMembers": 40,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Portable Defibrillator",
+      "Trauma Kits",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 225,
+    "name": "Demo Rescue Team 01 - Raipur",
+    "cityId": 105,
+    "city": "Raipur",
+    "state": "Chhattisgarh",
+    "latitude": 21.225645,
+    "longitude": 81.646245,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 18,
+    "availableMembers": 14,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 226,
+    "name": "Demo Rescue Team 02 - Raipur",
+    "cityId": 105,
+    "city": "Raipur",
+    "state": "Chhattisgarh",
+    "latitude": 21.243638,
+    "longitude": 81.642461,
+    "teamType": "Medical Response",
+    "teamSize": 33,
+    "availableMembers": 0,
+    "equipment": [
+      "Triage Tags",
+      "Stretchers",
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 227,
+    "name": "Demo Rescue Team 01 - Bilaspur",
+    "cityId": 106,
+    "city": "Bilaspur",
+    "state": "Chhattisgarh",
+    "latitude": 22.064006,
+    "longitude": 82.115556,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 21,
+    "availableMembers": 19,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Thermal Camera",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 228,
+    "name": "Demo Rescue Team 02 - Bilaspur",
+    "cityId": 106,
+    "city": "Bilaspur",
+    "state": "Chhattisgarh",
+    "latitude": 22.088162,
+    "longitude": 82.160029,
+    "teamType": "Medical Response",
+    "teamSize": 34,
+    "availableMembers": 34,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Trauma Kits",
+      "Triage Tags",
+      "Portable Defibrillator",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 229,
+    "name": "Demo Rescue Team 01 - Durg",
+    "cityId": 107,
+    "city": "Durg",
+    "state": "Chhattisgarh",
+    "latitude": 21.169595,
+    "longitude": 81.313568,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 26,
+    "availableMembers": 4,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 230,
+    "name": "Demo Rescue Team 02 - Durg",
+    "cityId": 107,
+    "city": "Durg",
+    "state": "Chhattisgarh",
+    "latitude": 21.165842,
+    "longitude": 81.293056,
+    "teamType": "Medical Response",
+    "teamSize": 35,
+    "availableMembers": 21,
+    "equipment": [
+      "Triage Tags",
+      "Oxygen Cylinders",
+      "Trauma Kits",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 231,
+    "name": "Demo Rescue Team 01 - Bhilai",
+    "cityId": 108,
+    "city": "Bhilai",
+    "state": "Chhattisgarh",
+    "latitude": 21.23794,
+    "longitude": 81.364654,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 30,
+    "availableMembers": 28,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 232,
+    "name": "Demo Rescue Team 02 - Bhilai",
+    "cityId": 108,
+    "city": "Bhilai",
+    "state": "Chhattisgarh",
+    "latitude": 21.187059,
+    "longitude": 81.395748,
+    "teamType": "Medical Response",
+    "teamSize": 23,
+    "availableMembers": 1,
+    "equipment": [
+      "Trauma Kits",
+      "Portable Defibrillator",
+      "Oxygen Cylinders",
+      "Triage Tags"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 233,
+    "name": "Demo Rescue Team 01 - Korba",
+    "cityId": 109,
+    "city": "Korba",
+    "state": "Chhattisgarh",
+    "latitude": 22.342429,
+    "longitude": 82.729302,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 23,
+    "availableMembers": 16,
+    "equipment": [
+      "Stretchers",
+      "Thermal Camera",
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 234,
+    "name": "Demo Rescue Team 02 - Korba",
+    "cityId": 109,
+    "city": "Korba",
+    "state": "Chhattisgarh",
+    "latitude": 22.360109,
+    "longitude": 82.728511,
+    "teamType": "Medical Response",
+    "teamSize": 35,
+    "availableMembers": 17,
+    "equipment": [
+      "Trauma Kits",
+      "Oxygen Cylinders",
+      "Stretchers",
+      "Portable Defibrillator"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 235,
+    "name": "Demo Rescue Team 01 - Guwahati",
+    "cityId": 110,
+    "city": "Guwahati",
+    "state": "Assam",
+    "latitude": 26.164111,
+    "longitude": 91.755063,
+    "teamType": "Flood Rescue",
+    "teamSize": 32,
+    "availableMembers": 32,
+    "equipment": [
+      "Water Pumps",
+      "Floodlights",
+      "Life Jackets",
+      "Inflatable Boats"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 236,
+    "name": "Demo Rescue Team 02 - Guwahati",
+    "cityId": 110,
+    "city": "Guwahati",
+    "state": "Assam",
+    "latitude": 26.13018,
+    "longitude": 91.753122,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 43,
+    "availableMembers": 27,
+    "equipment": [
+      "Stretchers",
+      "Thermal Camera",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 237,
+    "name": "Demo Rescue Team 01 - Dibrugarh",
+    "cityId": 111,
+    "city": "Dibrugarh",
+    "state": "Assam",
+    "latitude": 27.454842,
+    "longitude": 94.941088,
+    "teamType": "Flood Rescue",
+    "teamSize": 36,
+    "availableMembers": 8,
+    "equipment": [
+      "Throw Ropes",
+      "Water Pumps",
+      "Floodlights"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 238,
+    "name": "Demo Rescue Team 02 - Dibrugarh",
+    "cityId": 111,
+    "city": "Dibrugarh",
+    "state": "Assam",
+    "latitude": 27.473289,
+    "longitude": 94.9101,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 18,
+    "availableMembers": 11,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 239,
+    "name": "Demo Rescue Team 01 - Silchar",
+    "cityId": 112,
+    "city": "Silchar",
+    "state": "Assam",
+    "latitude": 24.821082,
+    "longitude": 92.797415,
+    "teamType": "Flood Rescue",
+    "teamSize": 28,
+    "availableMembers": 28,
+    "equipment": [
+      "Life Jackets",
+      "Floodlights",
+      "Inflatable Boats",
+      "Water Pumps",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 240,
+    "name": "Demo Rescue Team 02 - Silchar",
+    "cityId": 112,
+    "city": "Silchar",
+    "state": "Assam",
+    "latitude": 24.829446,
+    "longitude": 92.771788,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 35,
+    "availableMembers": 29,
+    "equipment": [
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 241,
+    "name": "Demo Rescue Team 01 - Jorhat",
+    "cityId": 113,
+    "city": "Jorhat",
+    "state": "Assam",
+    "latitude": 26.742471,
+    "longitude": 94.218937,
+    "teamType": "Flood Rescue",
+    "teamSize": 25,
+    "availableMembers": 2,
+    "equipment": [
+      "Life Jackets",
+      "Floodlights",
+      "Inflatable Boats",
+      "Water Pumps"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 242,
+    "name": "Demo Rescue Team 02 - Jorhat",
+    "cityId": 113,
+    "city": "Jorhat",
+    "state": "Assam",
+    "latitude": 26.7744,
+    "longitude": 94.182359,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 20,
+    "availableMembers": 0,
+    "equipment": [
+      "Concrete Breakers",
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 243,
+    "name": "Demo Rescue Team 01 - Tezpur",
+    "cityId": 114,
+    "city": "Tezpur",
+    "state": "Assam",
+    "latitude": 26.648684,
+    "longitude": 92.791119,
+    "teamType": "Flood Rescue",
+    "teamSize": 40,
+    "availableMembers": 30,
+    "equipment": [
+      "Inflatable Boats",
+      "Throw Ropes",
+      "Floodlights"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 244,
+    "name": "Demo Rescue Team 02 - Tezpur",
+    "cityId": 114,
+    "city": "Tezpur",
+    "state": "Assam",
+    "latitude": 26.668886,
+    "longitude": 92.779536,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 30,
+    "availableMembers": 16,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 245,
+    "name": "Demo Rescue Team 01 - Itanagar",
+    "cityId": 115,
+    "city": "Itanagar",
+    "state": "Arunachal Pradesh",
+    "latitude": 27.093872,
+    "longitude": 93.6045,
+    "teamType": "Mountain Rescue",
+    "teamSize": 23,
+    "availableMembers": 22,
+    "equipment": [
+      "Climbing Ropes",
+      "Stretchers",
+      "Thermal Blankets",
+      "Satellite Radio"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 246,
+    "name": "Demo Rescue Team 02 - Itanagar",
+    "cityId": 115,
+    "city": "Itanagar",
+    "state": "Arunachal Pradesh",
+    "latitude": 27.069605,
+    "longitude": 93.620172,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 23,
+    "availableMembers": 21,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 247,
+    "name": "Demo Rescue Team 01 - Pasighat",
+    "cityId": 116,
+    "city": "Pasighat",
+    "state": "Arunachal Pradesh",
+    "latitude": 28.071339,
+    "longitude": 95.316687,
+    "teamType": "Mountain Rescue",
+    "teamSize": 10,
+    "availableMembers": 9,
+    "equipment": [
+      "Satellite Radio",
+      "Climbing Ropes",
+      "Thermal Blankets"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 248,
+    "name": "Demo Rescue Team 02 - Pasighat",
+    "cityId": 116,
+    "city": "Pasighat",
+    "state": "Arunachal Pradesh",
+    "latitude": 28.056232,
+    "longitude": 95.337007,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 29,
+    "availableMembers": 14,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 249,
+    "name": "Demo Rescue Team 01 - Tawang",
+    "cityId": 117,
+    "city": "Tawang",
+    "state": "Arunachal Pradesh",
+    "latitude": 27.574602,
+    "longitude": 91.871301,
+    "teamType": "Mountain Rescue",
+    "teamSize": 12,
+    "availableMembers": 9,
+    "equipment": [
+      "Climbing Ropes",
+      "Avalanche Probes",
+      "Thermal Blankets",
+      "Satellite Radio"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 250,
+    "name": "Demo Rescue Team 02 - Tawang",
+    "cityId": 117,
+    "city": "Tawang",
+    "state": "Arunachal Pradesh",
+    "latitude": 27.597634,
+    "longitude": 91.869265,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 29,
+    "availableMembers": 8,
+    "equipment": [
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Search Cameras",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 251,
+    "name": "Demo Rescue Team 01 - Ziro",
+    "cityId": 118,
+    "city": "Ziro",
+    "state": "Arunachal Pradesh",
+    "latitude": 27.546339,
+    "longitude": 93.818534,
+    "teamType": "Mountain Rescue",
+    "teamSize": 27,
+    "availableMembers": 27,
+    "equipment": [
+      "Climbing Ropes",
+      "Satellite Radio",
+      "Thermal Blankets",
+      "Stretchers",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 252,
+    "name": "Demo Rescue Team 02 - Ziro",
+    "cityId": 118,
+    "city": "Ziro",
+    "state": "Arunachal Pradesh",
+    "latitude": 27.548115,
+    "longitude": 93.824732,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 13,
+    "availableMembers": 0,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Stretchers"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 253,
+    "name": "Demo Rescue Team 01 - Kohima",
+    "cityId": 119,
+    "city": "Kohima",
+    "state": "Nagaland",
+    "latitude": 25.688481,
+    "longitude": 94.099024,
+    "teamType": "Mountain Rescue",
+    "teamSize": 20,
+    "availableMembers": 18,
+    "equipment": [
+      "Avalanche Probes",
+      "Thermal Blankets",
+      "Climbing Ropes",
+      "Satellite Radio"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 254,
+    "name": "Demo Rescue Team 02 - Kohima",
+    "cityId": 119,
+    "city": "Kohima",
+    "state": "Nagaland",
+    "latitude": 25.684791,
+    "longitude": 94.123009,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 12,
+    "availableMembers": 7,
+    "equipment": [
+      "Search Cameras",
+      "Concrete Breakers",
+      "Stretchers",
+      "Thermal Camera",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 255,
+    "name": "Demo Rescue Team 01 - Dimapur",
+    "cityId": 120,
+    "city": "Dimapur",
+    "state": "Nagaland",
+    "latitude": 25.914461,
+    "longitude": 93.717419,
+    "teamType": "Mountain Rescue",
+    "teamSize": 30,
+    "availableMembers": 4,
+    "equipment": [
+      "Stretchers",
+      "Thermal Blankets",
+      "Climbing Ropes",
+      "Satellite Radio"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 256,
+    "name": "Demo Rescue Team 02 - Dimapur",
+    "cityId": 120,
+    "city": "Dimapur",
+    "state": "Nagaland",
+    "latitude": 25.895089,
+    "longitude": 93.728227,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 29,
+    "availableMembers": 19,
+    "equipment": [
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 257,
+    "name": "Demo Rescue Team 01 - Mokokchung",
+    "cityId": 121,
+    "city": "Mokokchung",
+    "state": "Nagaland",
+    "latitude": 26.318109,
+    "longitude": 94.511721,
+    "teamType": "Mountain Rescue",
+    "teamSize": 28,
+    "availableMembers": 24,
+    "equipment": [
+      "Satellite Radio",
+      "Climbing Ropes",
+      "Thermal Blankets",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 258,
+    "name": "Demo Rescue Team 02 - Mokokchung",
+    "cityId": 121,
+    "city": "Mokokchung",
+    "state": "Nagaland",
+    "latitude": 26.331264,
+    "longitude": 94.522669,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 18,
+    "availableMembers": 3,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 259,
+    "name": "Demo Rescue Team 01 - Imphal",
+    "cityId": 122,
+    "city": "Imphal",
+    "state": "Manipur",
+    "latitude": 24.808612,
+    "longitude": 93.934684,
+    "teamType": "Mountain Rescue",
+    "teamSize": 17,
+    "availableMembers": 4,
+    "equipment": [
+      "Thermal Blankets",
+      "Climbing Ropes",
+      "Stretchers",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 260,
+    "name": "Demo Rescue Team 02 - Imphal",
+    "cityId": 122,
+    "city": "Imphal",
+    "state": "Manipur",
+    "latitude": 24.815911,
+    "longitude": 93.938499,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 28,
+    "availableMembers": 23,
+    "equipment": [
+      "Thermal Camera",
+      "Stretchers",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 261,
+    "name": "Demo Rescue Team 01 - Thoubal",
+    "cityId": 123,
+    "city": "Thoubal",
+    "state": "Manipur",
+    "latitude": 24.626967,
+    "longitude": 93.995168,
+    "teamType": "Mountain Rescue",
+    "teamSize": 17,
+    "availableMembers": 16,
+    "equipment": [
+      "Climbing Ropes",
+      "Stretchers",
+      "Satellite Radio",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 262,
+    "name": "Demo Rescue Team 02 - Thoubal",
+    "cityId": 123,
+    "city": "Thoubal",
+    "state": "Manipur",
+    "latitude": 24.62935,
+    "longitude": 94.012489,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 14,
+    "availableMembers": 12,
+    "equipment": [
+      "Concrete Breakers",
+      "Search Cameras",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 263,
+    "name": "Demo Rescue Team 01 - Churachandpur",
+    "cityId": 124,
+    "city": "Churachandpur",
+    "state": "Manipur",
+    "latitude": 24.334982,
+    "longitude": 93.6812,
+    "teamType": "Mountain Rescue",
+    "teamSize": 24,
+    "availableMembers": 7,
+    "equipment": [
+      "Thermal Blankets",
+      "Stretchers",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 264,
+    "name": "Demo Rescue Team 02 - Churachandpur",
+    "cityId": 124,
+    "city": "Churachandpur",
+    "state": "Manipur",
+    "latitude": 24.325218,
+    "longitude": 93.671974,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 30,
+    "availableMembers": 18,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 265,
+    "name": "Demo Rescue Team 01 - Aizawl",
+    "cityId": 125,
+    "city": "Aizawl",
+    "state": "Mizoram",
+    "latitude": 23.723124,
+    "longitude": 92.706968,
+    "teamType": "Mountain Rescue",
+    "teamSize": 26,
+    "availableMembers": 23,
+    "equipment": [
+      "Satellite Radio",
+      "Stretchers",
+      "Climbing Ropes",
+      "Thermal Blankets",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 266,
+    "name": "Demo Rescue Team 02 - Aizawl",
+    "cityId": 125,
+    "city": "Aizawl",
+    "state": "Mizoram",
+    "latitude": 23.723528,
+    "longitude": 92.721099,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 21,
+    "availableMembers": 10,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 267,
+    "name": "Demo Rescue Team 01 - Lunglei",
+    "cityId": 126,
+    "city": "Lunglei",
+    "state": "Mizoram",
+    "latitude": 22.878377,
+    "longitude": 92.740045,
+    "teamType": "Mountain Rescue",
+    "teamSize": 14,
+    "availableMembers": 11,
+    "equipment": [
+      "Climbing Ropes",
+      "Thermal Blankets",
+      "Satellite Radio"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 268,
+    "name": "Demo Rescue Team 02 - Lunglei",
+    "cityId": 126,
+    "city": "Lunglei",
+    "state": "Mizoram",
+    "latitude": 22.896466,
+    "longitude": 92.746833,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 16,
+    "availableMembers": 13,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Stretchers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 269,
+    "name": "Demo Rescue Team 01 - Champhai",
+    "cityId": 127,
+    "city": "Champhai",
+    "state": "Mizoram",
+    "latitude": 23.446597,
+    "longitude": 93.326803,
+    "teamType": "Mountain Rescue",
+    "teamSize": 14,
+    "availableMembers": 12,
+    "equipment": [
+      "Avalanche Probes",
+      "Satellite Radio",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 270,
+    "name": "Demo Rescue Team 02 - Champhai",
+    "cityId": 127,
+    "city": "Champhai",
+    "state": "Mizoram",
+    "latitude": 23.465709,
+    "longitude": 93.321187,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 14,
+    "availableMembers": 0,
+    "equipment": [
+      "Concrete Breakers",
+      "Search Cameras",
+      "Thermal Camera",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 271,
+    "name": "Demo Rescue Team 01 - Agartala",
+    "cityId": 128,
+    "city": "Agartala",
+    "state": "Tripura",
+    "latitude": 23.826879,
+    "longitude": 91.279246,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 12,
+    "availableMembers": 7,
+    "equipment": [
+      "Stretchers",
+      "Hydraulic Cutters",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 272,
+    "name": "Demo Rescue Team 02 - Agartala",
+    "cityId": 128,
+    "city": "Agartala",
+    "state": "Tripura",
+    "latitude": 23.842694,
+    "longitude": 91.287493,
+    "teamType": "Medical Response",
+    "teamSize": 16,
+    "availableMembers": 12,
+    "equipment": [
+      "Oxygen Cylinders",
+      "Portable Defibrillator",
+      "Triage Tags",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 273,
+    "name": "Demo Rescue Team 01 - Udaipur (Tripura)",
+    "cityId": 129,
+    "city": "Udaipur",
+    "state": "Tripura",
+    "latitude": 23.538501,
+    "longitude": 91.4905,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 12,
+    "availableMembers": 4,
+    "equipment": [
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 274,
+    "name": "Demo Rescue Team 02 - Udaipur (Tripura)",
+    "cityId": 129,
+    "city": "Udaipur",
+    "state": "Tripura",
+    "latitude": 23.521629,
+    "longitude": 91.483091,
+    "teamType": "Medical Response",
+    "teamSize": 13,
+    "availableMembers": 10,
+    "equipment": [
+      "Portable Defibrillator",
+      "Oxygen Cylinders",
+      "Stretchers",
+      "Triage Tags",
+      "Trauma Kits"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 275,
+    "name": "Demo Rescue Team 01 - Kailasahar",
+    "cityId": 130,
+    "city": "Kailasahar",
+    "state": "Tripura",
+    "latitude": 24.324616,
+    "longitude": 91.995745,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 23,
+    "availableMembers": 0,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 276,
+    "name": "Demo Rescue Team 02 - Kailasahar",
+    "cityId": 130,
+    "city": "Kailasahar",
+    "state": "Tripura",
+    "latitude": 24.324393,
+    "longitude": 91.994291,
+    "teamType": "Medical Response",
+    "teamSize": 21,
+    "availableMembers": 15,
+    "equipment": [
+      "Triage Tags",
+      "Portable Defibrillator",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 277,
+    "name": "Demo Rescue Team 01 - Shillong",
+    "cityId": 131,
+    "city": "Shillong",
+    "state": "Meghalaya",
+    "latitude": 25.568117,
+    "longitude": 91.893219,
+    "teamType": "Mountain Rescue",
+    "teamSize": 24,
+    "availableMembers": 24,
+    "equipment": [
+      "Thermal Blankets",
+      "Stretchers",
+      "Climbing Ropes",
+      "Satellite Radio"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 278,
+    "name": "Demo Rescue Team 02 - Shillong",
+    "cityId": 131,
+    "city": "Shillong",
+    "state": "Meghalaya",
+    "latitude": 25.568933,
+    "longitude": 91.878533,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 17,
+    "availableMembers": 8,
+    "equipment": [
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 279,
+    "name": "Demo Rescue Team 01 - Tura",
+    "cityId": 132,
+    "city": "Tura",
+    "state": "Meghalaya",
+    "latitude": 25.506256,
+    "longitude": 90.208166,
+    "teamType": "Mountain Rescue",
+    "teamSize": 14,
+    "availableMembers": 4,
+    "equipment": [
+      "Avalanche Probes",
+      "Climbing Ropes",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 280,
+    "name": "Demo Rescue Team 02 - Tura",
+    "cityId": 132,
+    "city": "Tura",
+    "state": "Meghalaya",
+    "latitude": 25.505421,
+    "longitude": 90.193725,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 16,
+    "availableMembers": 12,
+    "equipment": [
+      "Thermal Camera",
+      "Search Cameras",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 281,
+    "name": "Demo Rescue Team 01 - Jowai",
+    "cityId": 133,
+    "city": "Jowai",
+    "state": "Meghalaya",
+    "latitude": 25.457983,
+    "longitude": 92.205787,
+    "teamType": "Mountain Rescue",
+    "teamSize": 25,
+    "availableMembers": 7,
+    "equipment": [
+      "Avalanche Probes",
+      "Stretchers",
+      "Satellite Radio",
+      "Thermal Blankets"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 282,
+    "name": "Demo Rescue Team 02 - Jowai",
+    "cityId": 133,
+    "city": "Jowai",
+    "state": "Meghalaya",
+    "latitude": 25.438557,
+    "longitude": 92.212381,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 26,
+    "availableMembers": 5,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 283,
+    "name": "Demo Rescue Team 01 - Gangtok",
+    "cityId": 134,
+    "city": "Gangtok",
+    "state": "Sikkim",
+    "latitude": 27.347855,
+    "longitude": 88.617214,
+    "teamType": "Mountain Rescue",
+    "teamSize": 13,
+    "availableMembers": 12,
+    "equipment": [
+      "Avalanche Probes",
+      "Stretchers",
+      "Satellite Radio"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 284,
+    "name": "Demo Rescue Team 02 - Gangtok",
+    "cityId": 134,
+    "city": "Gangtok",
+    "state": "Sikkim",
+    "latitude": 27.335643,
+    "longitude": 88.620112,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 24,
+    "availableMembers": 0,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 285,
+    "name": "Demo Rescue Team 01 - Namchi",
+    "cityId": 135,
+    "city": "Namchi",
+    "state": "Sikkim",
+    "latitude": 27.180073,
+    "longitude": 88.349667,
+    "teamType": "Mountain Rescue",
+    "teamSize": 21,
+    "availableMembers": 0,
+    "equipment": [
+      "Stretchers",
+      "Thermal Blankets",
+      "Climbing Ropes",
+      "Avalanche Probes"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 286,
+    "name": "Demo Rescue Team 02 - Namchi",
+    "cityId": 135,
+    "city": "Namchi",
+    "state": "Sikkim",
+    "latitude": 27.166565,
+    "longitude": 88.370628,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 25,
+    "availableMembers": 20,
+    "equipment": [
+      "Thermal Camera",
+      "Concrete Breakers",
+      "Hydraulic Cutters",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 287,
+    "name": "Demo Rescue Team 01 - Geyzing",
+    "cityId": 136,
+    "city": "Geyzing",
+    "state": "Sikkim",
+    "latitude": 27.275832,
+    "longitude": 88.255232,
+    "teamType": "Mountain Rescue",
+    "teamSize": 18,
+    "availableMembers": 9,
+    "equipment": [
+      "Satellite Radio",
+      "Avalanche Probes",
+      "Climbing Ropes"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 288,
+    "name": "Demo Rescue Team 02 - Geyzing",
+    "cityId": 136,
+    "city": "Geyzing",
+    "state": "Sikkim",
+    "latitude": 27.293233,
+    "longitude": 88.250338,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 28,
+    "availableMembers": 4,
+    "equipment": [
+      "Search Cameras",
+      "Thermal Camera",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 289,
+    "name": "Demo Rescue Team 01 - Port Blair",
+    "cityId": 137,
+    "city": "Port Blair",
+    "state": "Andaman and Nicobar Islands",
+    "latitude": 11.619341,
+    "longitude": 92.722755,
+    "teamType": "Coastal and Marine Rescue",
+    "teamSize": 27,
+    "availableMembers": 25,
+    "equipment": [
+      "Life Rafts",
+      "Life Jackets",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 290,
+    "name": "Demo Rescue Team 02 - Port Blair",
+    "cityId": 137,
+    "city": "Port Blair",
+    "state": "Andaman and Nicobar Islands",
+    "latitude": 11.624428,
+    "longitude": 92.72448,
+    "teamType": "Water Rescue",
+    "teamSize": 14,
+    "availableMembers": 9,
+    "equipment": [
+      "Life Jackets",
+      "Throw Ropes",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 291,
+    "name": "Demo Rescue Team 01 - Diglipur",
+    "cityId": 138,
+    "city": "Diglipur",
+    "state": "Andaman and Nicobar Islands",
+    "latitude": 13.264261,
+    "longitude": 92.983203,
+    "teamType": "Coastal and Marine Rescue",
+    "teamSize": 21,
+    "availableMembers": 20,
+    "equipment": [
+      "Life Jackets",
+      "Diving Kits",
+      "Marine Radio",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 292,
+    "name": "Demo Rescue Team 02 - Diglipur",
+    "cityId": 138,
+    "city": "Diglipur",
+    "state": "Andaman and Nicobar Islands",
+    "latitude": 13.267686,
+    "longitude": 92.990086,
+    "teamType": "Water Rescue",
+    "teamSize": 10,
+    "availableMembers": 6,
+    "equipment": [
+      "Rescue Boats",
+      "Diving Kits",
+      "Life Jackets",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 293,
+    "name": "Demo Rescue Team 01 - Car Nicobar",
+    "cityId": 139,
+    "city": "Car Nicobar",
+    "state": "Andaman and Nicobar Islands",
+    "latitude": 9.145583,
+    "longitude": 92.765463,
+    "teamType": "Coastal and Marine Rescue",
+    "teamSize": 28,
+    "availableMembers": 27,
+    "equipment": [
+      "Life Jackets",
+      "Diving Kits",
+      "Rescue Boats",
+      "Life Rafts"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 294,
+    "name": "Demo Rescue Team 02 - Car Nicobar",
+    "cityId": 139,
+    "city": "Car Nicobar",
+    "state": "Andaman and Nicobar Islands",
+    "latitude": 9.153055,
+    "longitude": 92.756543,
+    "teamType": "Water Rescue",
+    "teamSize": 15,
+    "availableMembers": 14,
+    "equipment": [
+      "Diving Kits",
+      "Life Jackets",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 295,
+    "name": "Demo Rescue Team 01 - Chandigarh",
+    "cityId": 140,
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "latitude": 30.740052,
+    "longitude": 76.765491,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 37,
+    "availableMembers": 18,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Search Cameras",
+      "Concrete Breakers",
+      "Thermal Camera",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 296,
+    "name": "Demo Rescue Team 02 - Chandigarh",
+    "cityId": 140,
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "latitude": 30.739862,
+    "longitude": 76.784553,
+    "teamType": "Medical Response",
+    "teamSize": 20,
+    "availableMembers": 20,
+    "equipment": [
+      "Portable Defibrillator",
+      "Triage Tags",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 297,
+    "name": "Demo Rescue Team 01 - Silvassa",
+    "cityId": 141,
+    "city": "Silvassa",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "latitude": 20.288968,
+    "longitude": 73.019151,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 18,
+    "availableMembers": 10,
+    "equipment": [
+      "Thermal Camera",
+      "Search Cameras",
+      "Stretchers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 298,
+    "name": "Demo Rescue Team 02 - Silvassa",
+    "cityId": 141,
+    "city": "Silvassa",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "latitude": 20.271353,
+    "longitude": 73.002037,
+    "teamType": "Medical Response",
+    "teamSize": 12,
+    "availableMembers": 3,
+    "equipment": [
+      "Triage Tags",
+      "Portable Defibrillator",
+      "Oxygen Cylinders"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 299,
+    "name": "Demo Rescue Team 01 - Daman",
+    "cityId": 142,
+    "city": "Daman",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "latitude": 20.411263,
+    "longitude": 72.824788,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 21,
+    "availableMembers": 14,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Concrete Breakers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 300,
+    "name": "Demo Rescue Team 02 - Daman",
+    "cityId": 142,
+    "city": "Daman",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "latitude": 20.395632,
+    "longitude": 72.843544,
+    "teamType": "Water Rescue",
+    "teamSize": 22,
+    "availableMembers": 17,
+    "equipment": [
+      "Rescue Boats",
+      "Diving Kits",
+      "Life Jackets",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 301,
+    "name": "Demo Rescue Team 01 - Diu",
+    "cityId": 143,
+    "city": "Diu",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "latitude": 20.720699,
+    "longitude": 70.98219,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 27,
+    "availableMembers": 13,
+    "equipment": [
+      "Stretchers",
+      "Search Cameras",
+      "Hydraulic Cutters",
+      "Thermal Camera",
+      "Concrete Breakers"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 302,
+    "name": "Demo Rescue Team 02 - Diu",
+    "cityId": 143,
+    "city": "Diu",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "latitude": 20.713278,
+    "longitude": 70.976203,
+    "teamType": "Water Rescue",
+    "teamSize": 12,
+    "availableMembers": 11,
+    "equipment": [
+      "Life Jackets",
+      "Diving Kits",
+      "Throw Ropes",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 303,
+    "name": "Demo Rescue Team 01 - Kavaratti",
+    "cityId": 144,
+    "city": "Kavaratti",
+    "state": "Lakshadweep",
+    "latitude": 10.562436,
+    "longitude": 72.636186,
+    "teamType": "Coastal and Marine Rescue",
+    "teamSize": 19,
+    "availableMembers": 17,
+    "equipment": [
+      "Rescue Boats",
+      "Life Jackets",
+      "Marine Radio",
+      "Life Rafts"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 304,
+    "name": "Demo Rescue Team 02 - Kavaratti",
+    "cityId": 144,
+    "city": "Kavaratti",
+    "state": "Lakshadweep",
+    "latitude": 10.569186,
+    "longitude": 72.635388,
+    "teamType": "Water Rescue",
+    "teamSize": 15,
+    "availableMembers": 7,
+    "equipment": [
+      "Life Jackets",
+      "Throw Ropes",
+      "Diving Kits",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 305,
+    "name": "Demo Rescue Team 01 - Minicoy",
+    "cityId": 145,
+    "city": "Minicoy",
+    "state": "Lakshadweep",
+    "latitude": 8.286929,
+    "longitude": 73.052865,
+    "teamType": "Coastal and Marine Rescue",
+    "teamSize": 18,
+    "availableMembers": 15,
+    "equipment": [
+      "Diving Kits",
+      "Life Rafts",
+      "Life Jackets",
+      "Rescue Boats",
+      "Marine Radio"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 306,
+    "name": "Demo Rescue Team 02 - Minicoy",
+    "cityId": 145,
+    "city": "Minicoy",
+    "state": "Lakshadweep",
+    "latitude": 8.285178,
+    "longitude": 73.053607,
+    "teamType": "Water Rescue",
+    "teamSize": 21,
+    "availableMembers": 19,
+    "equipment": [
+      "Life Jackets",
+      "Throw Ropes",
+      "Rescue Boats"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 307,
+    "name": "Demo Rescue Team 01 - Agatti",
+    "cityId": 146,
+    "city": "Agatti",
+    "state": "Lakshadweep",
+    "latitude": 10.858863,
+    "longitude": 72.175848,
+    "teamType": "Coastal and Marine Rescue",
+    "teamSize": 20,
+    "availableMembers": 20,
+    "equipment": [
+      "Rescue Boats",
+      "Life Rafts",
+      "Marine Radio",
+      "Diving Kits",
+      "Life Jackets"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 308,
+    "name": "Demo Rescue Team 02 - Agatti",
+    "cityId": 146,
+    "city": "Agatti",
+    "state": "Lakshadweep",
+    "latitude": 10.850544,
+    "longitude": 72.183713,
+    "teamType": "Water Rescue",
+    "teamSize": 11,
+    "availableMembers": 0,
+    "equipment": [
+      "Throw Ropes",
+      "Life Jackets",
+      "Diving Kits"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 309,
+    "name": "Demo Rescue Team 01 - Puducherry",
+    "cityId": 147,
+    "city": "Puducherry",
+    "state": "Puducherry",
+    "latitude": 11.958727,
+    "longitude": 79.784664,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 27,
+    "availableMembers": 14,
+    "equipment": [
+      "Search Cameras",
+      "Stretchers",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 310,
+    "name": "Demo Rescue Team 02 - Puducherry",
+    "cityId": 147,
+    "city": "Puducherry",
+    "state": "Puducherry",
+    "latitude": 11.912687,
+    "longitude": 79.831366,
+    "teamType": "Water Rescue",
+    "teamSize": 42,
+    "availableMembers": 42,
+    "equipment": [
+      "Life Jackets",
+      "Diving Kits",
+      "Rescue Boats",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 311,
+    "name": "Demo Rescue Team 01 - Karaikal",
+    "cityId": 148,
+    "city": "Karaikal",
+    "state": "Puducherry",
+    "latitude": 10.935233,
+    "longitude": 79.846046,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 11,
+    "availableMembers": 9,
+    "equipment": [
+      "Thermal Camera",
+      "Stretchers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 312,
+    "name": "Demo Rescue Team 02 - Karaikal",
+    "cityId": 148,
+    "city": "Karaikal",
+    "state": "Puducherry",
+    "latitude": 10.930826,
+    "longitude": 79.831601,
+    "teamType": "Water Rescue",
+    "teamSize": 16,
+    "availableMembers": 0,
+    "equipment": [
+      "Rescue Boats",
+      "Throw Ropes",
+      "Diving Kits",
+      "Life Jackets"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 313,
+    "name": "Demo Rescue Team 01 - Mahe",
+    "cityId": 149,
+    "city": "Mahe",
+    "state": "Puducherry",
+    "latitude": 11.70831,
+    "longitude": 75.543651,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 23,
+    "availableMembers": 20,
+    "equipment": [
+      "Concrete Breakers",
+      "Stretchers",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 314,
+    "name": "Demo Rescue Team 02 - Mahe",
+    "cityId": 149,
+    "city": "Mahe",
+    "state": "Puducherry",
+    "latitude": 11.712571,
+    "longitude": 75.525737,
+    "teamType": "Water Rescue",
+    "teamSize": 20,
+    "availableMembers": 12,
+    "equipment": [
+      "Diving Kits",
+      "Life Jackets",
+      "Throw Ropes"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 315,
+    "name": "Demo Rescue Team 01 - Yanam",
+    "cityId": 150,
+    "city": "Yanam",
+    "state": "Puducherry",
+    "latitude": 16.736238,
+    "longitude": 82.212462,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 24,
+    "availableMembers": 24,
+    "equipment": [
+      "Stretchers",
+      "Search Cameras",
+      "Thermal Camera",
+      "Hydraulic Cutters"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 316,
+    "name": "Demo Rescue Team 02 - Yanam",
+    "cityId": 150,
+    "city": "Yanam",
+    "state": "Puducherry",
+    "latitude": 16.726266,
+    "longitude": 82.21133,
+    "teamType": "Water Rescue",
+    "teamSize": 30,
+    "availableMembers": 0,
+    "equipment": [
+      "Life Jackets",
+      "Throw Ropes",
+      "Diving Kits"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 317,
+    "name": "Demo Rescue Team 01 - Leh",
+    "cityId": 151,
+    "city": "Leh",
+    "state": "Ladakh",
+    "latitude": 34.143392,
+    "longitude": 77.563159,
+    "teamType": "Mountain Rescue",
+    "teamSize": 18,
+    "availableMembers": 0,
+    "equipment": [
+      "Satellite Radio",
+      "Avalanche Probes",
+      "Thermal Blankets",
+      "Climbing Ropes"
+    ],
+    "availabilityStatus": "DEPLOYED"
+  },
+  {
+    "id": 318,
+    "name": "Demo Rescue Team 02 - Leh",
+    "cityId": 151,
+    "city": "Leh",
+    "state": "Ladakh",
+    "latitude": 34.156831,
+    "longitude": 77.564405,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 20,
+    "availableMembers": 1,
+    "equipment": [
+      "Stretchers",
+      "Thermal Camera",
+      "Hydraulic Cutters",
+      "Concrete Breakers",
+      "Search Cameras"
+    ],
+    "availabilityStatus": "PARTIALLY_AVAILABLE"
+  },
+  {
+    "id": 319,
+    "name": "Demo Rescue Team 01 - Kargil",
+    "cityId": 152,
+    "city": "Kargil",
+    "state": "Ladakh",
+    "latitude": 34.548623,
+    "longitude": 76.134438,
+    "teamType": "Mountain Rescue",
+    "teamSize": 15,
+    "availableMembers": 10,
+    "equipment": [
+      "Satellite Radio",
+      "Thermal Blankets",
+      "Avalanche Probes",
+      "Climbing Ropes",
+      "Stretchers"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  },
+  {
+    "id": 320,
+    "name": "Demo Rescue Team 02 - Kargil",
+    "cityId": 152,
+    "city": "Kargil",
+    "state": "Ladakh",
+    "latitude": 34.557125,
+    "longitude": 76.130138,
+    "teamType": "Urban Search and Rescue",
+    "teamSize": 23,
+    "availableMembers": 23,
+    "equipment": [
+      "Hydraulic Cutters",
+      "Stretchers",
+      "Concrete Breakers",
+      "Search Cameras",
+      "Thermal Camera"
+    ],
+    "availabilityStatus": "AVAILABLE"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Drinking Water",
+    "category": "WATER",
+    "unit": "litres",
+    "description": "Packaged potable drinking water for relief distribution"
+  },
+  {
+    "id": 2,
+    "name": "Food Packets",
+    "category": "FOOD",
+    "unit": "packets",
+    "description": "Ready-to-eat dry ration packets for one person per day"
+  },
+  {
+    "id": 3,
+    "name": "Medical Kits",
+    "category": "MEDICAL",
+    "unit": "kits",
+    "description": "Bulk medical supply kits with essential medicines and consumables"
+  },
+  {
+    "id": 4,
+    "name": "Blankets",
+    "category": "SHELTER_RELIEF",
+    "unit": "pieces",
+    "description": "Thermal and woollen relief blankets"
+  },
+  {
+    "id": 5,
+    "name": "Tents",
+    "category": "SHELTER_RELIEF",
+    "unit": "units",
+    "description": "Family-sized emergency relief tents"
+  },
+  {
+    "id": 6,
+    "name": "First-Aid Kits",
+    "category": "MEDICAL",
+    "unit": "kits",
+    "description": "Portable first-aid kits for field teams and households"
+  }
+]

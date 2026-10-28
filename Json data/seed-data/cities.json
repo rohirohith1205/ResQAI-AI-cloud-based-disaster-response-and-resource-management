@@ -1,0 +1,1615 @@
+[
+  {
+    "id": 1,
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 26.8467,
+    "longitude": 80.9462,
+    "alternateNames": []
+  },
+  {
+    "id": 2,
+    "city": "Kanpur",
+    "state": "Uttar Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 26.4499,
+    "longitude": 80.3319,
+    "alternateNames": [
+      "Cawnpore"
+    ]
+  },
+  {
+    "id": 3,
+    "city": "Agra",
+    "state": "Uttar Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 27.1767,
+    "longitude": 78.0081,
+    "alternateNames": []
+  },
+  {
+    "id": 4,
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 25.3176,
+    "longitude": 82.9739,
+    "alternateNames": [
+      "Benares",
+      "Banaras"
+    ]
+  },
+  {
+    "id": 5,
+    "city": "Prayagraj",
+    "state": "Uttar Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 25.4358,
+    "longitude": 81.8463,
+    "alternateNames": [
+      "Allahabad"
+    ]
+  },
+  {
+    "id": 6,
+    "city": "Meerut",
+    "state": "Uttar Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 28.9845,
+    "longitude": 77.7064,
+    "alternateNames": []
+  },
+  {
+    "id": 7,
+    "city": "Ghaziabad",
+    "state": "Uttar Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 28.6692,
+    "longitude": 77.4538,
+    "alternateNames": []
+  },
+  {
+    "id": 8,
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 28.5355,
+    "longitude": 77.391,
+    "alternateNames": [
+      "Gautam Buddh Nagar"
+    ]
+  },
+  {
+    "id": 9,
+    "city": "Aligarh",
+    "state": "Uttar Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 27.8974,
+    "longitude": 78.088,
+    "alternateNames": []
+  },
+  {
+    "id": 10,
+    "city": "Bareilly",
+    "state": "Uttar Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 28.367,
+    "longitude": 79.4304,
+    "alternateNames": []
+  },
+  {
+    "id": 11,
+    "city": "Gurugram",
+    "state": "Haryana",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 28.4595,
+    "longitude": 77.0266,
+    "alternateNames": [
+      "Gurgaon"
+    ]
+  },
+  {
+    "id": 12,
+    "city": "Faridabad",
+    "state": "Haryana",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 28.4089,
+    "longitude": 77.3178,
+    "alternateNames": []
+  },
+  {
+    "id": 13,
+    "city": "Panipat",
+    "state": "Haryana",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 29.3909,
+    "longitude": 76.9635,
+    "alternateNames": []
+  },
+  {
+    "id": 14,
+    "city": "Ambala",
+    "state": "Haryana",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 30.3782,
+    "longitude": 76.7767,
+    "alternateNames": []
+  },
+  {
+    "id": 15,
+    "city": "Hisar",
+    "state": "Haryana",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 29.1492,
+    "longitude": 75.7217,
+    "alternateNames": []
+  },
+  {
+    "id": 16,
+    "city": "Amritsar",
+    "state": "Punjab",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 31.634,
+    "longitude": 74.8723,
+    "alternateNames": []
+  },
+  {
+    "id": 17,
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 30.901,
+    "longitude": 75.8573,
+    "alternateNames": []
+  },
+  {
+    "id": 18,
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 31.326,
+    "longitude": 75.5762,
+    "alternateNames": [
+      "Jullundur"
+    ]
+  },
+  {
+    "id": 19,
+    "city": "Patiala",
+    "state": "Punjab",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 30.3398,
+    "longitude": 76.3869,
+    "alternateNames": []
+  },
+  {
+    "id": 20,
+    "city": "Bathinda",
+    "state": "Punjab",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 30.211,
+    "longitude": 74.9455,
+    "alternateNames": [
+      "Bhatinda"
+    ]
+  },
+  {
+    "id": 21,
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 31.1048,
+    "longitude": 77.1734,
+    "alternateNames": [
+      "Simla"
+    ]
+  },
+  {
+    "id": 22,
+    "city": "Dharamshala",
+    "state": "Himachal Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 32.219,
+    "longitude": 76.3234,
+    "alternateNames": [
+      "Dharamsala"
+    ]
+  },
+  {
+    "id": 23,
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 30.9045,
+    "longitude": 77.0967,
+    "alternateNames": []
+  },
+  {
+    "id": 24,
+    "city": "Mandi",
+    "state": "Himachal Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 31.7088,
+    "longitude": 76.932,
+    "alternateNames": []
+  },
+  {
+    "id": 25,
+    "city": "Kullu",
+    "state": "Himachal Pradesh",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 31.9592,
+    "longitude": 77.1089,
+    "alternateNames": [
+      "Kulu"
+    ]
+  },
+  {
+    "id": 26,
+    "city": "Srinagar",
+    "state": "Jammu and Kashmir",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 34.0837,
+    "longitude": 74.7973,
+    "alternateNames": []
+  },
+  {
+    "id": 27,
+    "city": "Jammu",
+    "state": "Jammu and Kashmir",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 32.7266,
+    "longitude": 74.857,
+    "alternateNames": []
+  },
+  {
+    "id": 28,
+    "city": "Anantnag",
+    "state": "Jammu and Kashmir",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 33.7311,
+    "longitude": 75.1487,
+    "alternateNames": []
+  },
+  {
+    "id": 29,
+    "city": "Baramulla",
+    "state": "Jammu and Kashmir",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 34.209,
+    "longitude": 74.3429,
+    "alternateNames": [
+      "Varmul"
+    ]
+  },
+  {
+    "id": 30,
+    "city": "Udhampur",
+    "state": "Jammu and Kashmir",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 32.916,
+    "longitude": 75.1416,
+    "alternateNames": []
+  },
+  {
+    "id": 31,
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 30.3165,
+    "longitude": 78.0322,
+    "alternateNames": [
+      "Dehra Dun"
+    ]
+  },
+  {
+    "id": 32,
+    "city": "Haridwar",
+    "state": "Uttarakhand",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 29.9457,
+    "longitude": 78.1642,
+    "alternateNames": []
+  },
+  {
+    "id": 33,
+    "city": "Rishikesh",
+    "state": "Uttarakhand",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 30.0869,
+    "longitude": 78.2676,
+    "alternateNames": []
+  },
+  {
+    "id": 34,
+    "city": "Haldwani",
+    "state": "Uttarakhand",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 29.2183,
+    "longitude": 79.513,
+    "alternateNames": []
+  },
+  {
+    "id": 35,
+    "city": "Nainital",
+    "state": "Uttarakhand",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 29.3919,
+    "longitude": 79.4542,
+    "alternateNames": []
+  },
+  {
+    "id": 36,
+    "city": "Delhi",
+    "state": "Delhi",
+    "region": "Northern India",
+    "country": "India",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "alternateNames": [
+      "New Delhi",
+      "NCT of Delhi"
+    ]
+  },
+  {
+    "id": 37,
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 26.9124,
+    "longitude": 75.7873,
+    "alternateNames": []
+  },
+  {
+    "id": 38,
+    "city": "Udaipur",
+    "state": "Rajasthan",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 24.5854,
+    "longitude": 73.7125,
+    "alternateNames": []
+  },
+  {
+    "id": 39,
+    "city": "Jodhpur",
+    "state": "Rajasthan",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 26.2389,
+    "longitude": 73.0243,
+    "alternateNames": []
+  },
+  {
+    "id": 40,
+    "city": "Kota",
+    "state": "Rajasthan",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 25.2138,
+    "longitude": 75.8648,
+    "alternateNames": []
+  },
+  {
+    "id": 41,
+    "city": "Ajmer",
+    "state": "Rajasthan",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 26.4499,
+    "longitude": 74.6399,
+    "alternateNames": []
+  },
+  {
+    "id": 42,
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 23.0225,
+    "longitude": 72.5714,
+    "alternateNames": []
+  },
+  {
+    "id": 43,
+    "city": "Surat",
+    "state": "Gujarat",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 21.1702,
+    "longitude": 72.8311,
+    "alternateNames": []
+  },
+  {
+    "id": 44,
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 22.3072,
+    "longitude": 73.1812,
+    "alternateNames": [
+      "Baroda"
+    ]
+  },
+  {
+    "id": 45,
+    "city": "Rajkot",
+    "state": "Gujarat",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 22.3039,
+    "longitude": 70.8022,
+    "alternateNames": []
+  },
+  {
+    "id": 46,
+    "city": "Bhavnagar",
+    "state": "Gujarat",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 21.7645,
+    "longitude": 72.1519,
+    "alternateNames": []
+  },
+  {
+    "id": 47,
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 19.076,
+    "longitude": 72.8777,
+    "alternateNames": [
+      "Bombay"
+    ]
+  },
+  {
+    "id": 48,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 18.5204,
+    "longitude": 73.8567,
+    "alternateNames": [
+      "Poona"
+    ]
+  },
+  {
+    "id": 49,
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 21.1458,
+    "longitude": 79.0882,
+    "alternateNames": []
+  },
+  {
+    "id": 50,
+    "city": "Nashik",
+    "state": "Maharashtra",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 19.9975,
+    "longitude": 73.7898,
+    "alternateNames": [
+      "Nasik"
+    ]
+  },
+  {
+    "id": 51,
+    "city": "Thane",
+    "state": "Maharashtra",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 19.2183,
+    "longitude": 72.9781,
+    "alternateNames": [
+      "Thana"
+    ]
+  },
+  {
+    "id": 52,
+    "city": "Panaji",
+    "state": "Goa",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 15.4909,
+    "longitude": 73.8278,
+    "alternateNames": [
+      "Panjim"
+    ]
+  },
+  {
+    "id": 53,
+    "city": "Margao",
+    "state": "Goa",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 15.2832,
+    "longitude": 73.9862,
+    "alternateNames": [
+      "Madgaon"
+    ]
+  },
+  {
+    "id": 54,
+    "city": "Vasco da Gama",
+    "state": "Goa",
+    "region": "Western India",
+    "country": "India",
+    "latitude": 15.3982,
+    "longitude": 73.8113,
+    "alternateNames": [
+      "Vasco"
+    ]
+  },
+  {
+    "id": 55,
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 12.9716,
+    "longitude": 77.5946,
+    "alternateNames": [
+      "Bangalore"
+    ]
+  },
+  {
+    "id": 56,
+    "city": "Mysuru",
+    "state": "Karnataka",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 12.2958,
+    "longitude": 76.6394,
+    "alternateNames": [
+      "Mysore"
+    ]
+  },
+  {
+    "id": 57,
+    "city": "Mangaluru",
+    "state": "Karnataka",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 12.9141,
+    "longitude": 74.856,
+    "alternateNames": [
+      "Mangalore"
+    ]
+  },
+  {
+    "id": 58,
+    "city": "Hubballi",
+    "state": "Karnataka",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 15.3647,
+    "longitude": 75.124,
+    "alternateNames": [
+      "Hubli"
+    ]
+  },
+  {
+    "id": 59,
+    "city": "Belagavi",
+    "state": "Karnataka",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 15.8497,
+    "longitude": 74.4977,
+    "alternateNames": [
+      "Belgaum"
+    ]
+  },
+  {
+    "id": 60,
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 13.0827,
+    "longitude": 80.2707,
+    "alternateNames": [
+      "Madras"
+    ]
+  },
+  {
+    "id": 61,
+    "city": "Madurai",
+    "state": "Tamil Nadu",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 9.9252,
+    "longitude": 78.1198,
+    "alternateNames": []
+  },
+  {
+    "id": 62,
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 11.0168,
+    "longitude": 76.9558,
+    "alternateNames": [
+      "Kovai"
+    ]
+  },
+  {
+    "id": 63,
+    "city": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 10.7905,
+    "longitude": 78.7047,
+    "alternateNames": [
+      "Trichy",
+      "Tiruchi"
+    ]
+  },
+  {
+    "id": 64,
+    "city": "Salem",
+    "state": "Tamil Nadu",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 11.6643,
+    "longitude": 78.146,
+    "alternateNames": []
+  },
+  {
+    "id": 65,
+    "city": "Kochi",
+    "state": "Kerala",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 9.9312,
+    "longitude": 76.2673,
+    "alternateNames": [
+      "Cochin"
+    ]
+  },
+  {
+    "id": 66,
+    "city": "Thiruvananthapuram",
+    "state": "Kerala",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 8.5241,
+    "longitude": 76.9366,
+    "alternateNames": [
+      "Trivandrum"
+    ]
+  },
+  {
+    "id": 67,
+    "city": "Kozhikode",
+    "state": "Kerala",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 11.2588,
+    "longitude": 75.7804,
+    "alternateNames": [
+      "Calicut"
+    ]
+  },
+  {
+    "id": 68,
+    "city": "Kollam",
+    "state": "Kerala",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 8.8932,
+    "longitude": 76.6141,
+    "alternateNames": [
+      "Quilon"
+    ]
+  },
+  {
+    "id": 69,
+    "city": "Thrissur",
+    "state": "Kerala",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 10.5276,
+    "longitude": 76.2144,
+    "alternateNames": [
+      "Trichur"
+    ]
+  },
+  {
+    "id": 70,
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 17.6868,
+    "longitude": 83.2185,
+    "alternateNames": [
+      "Vizag"
+    ]
+  },
+  {
+    "id": 71,
+    "city": "Vijayawada",
+    "state": "Andhra Pradesh",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 16.5062,
+    "longitude": 80.648,
+    "alternateNames": []
+  },
+  {
+    "id": 72,
+    "city": "Guntur",
+    "state": "Andhra Pradesh",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 16.3067,
+    "longitude": 80.4365,
+    "alternateNames": []
+  },
+  {
+    "id": 73,
+    "city": "Tirupati",
+    "state": "Andhra Pradesh",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 13.6288,
+    "longitude": 79.4192,
+    "alternateNames": []
+  },
+  {
+    "id": 74,
+    "city": "Kurnool",
+    "state": "Andhra Pradesh",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 15.8281,
+    "longitude": 78.0373,
+    "alternateNames": []
+  },
+  {
+    "id": 75,
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 17.385,
+    "longitude": 78.4867,
+    "alternateNames": []
+  },
+  {
+    "id": 76,
+    "city": "Warangal",
+    "state": "Telangana",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 17.9689,
+    "longitude": 79.5941,
+    "alternateNames": []
+  },
+  {
+    "id": 77,
+    "city": "Nizamabad",
+    "state": "Telangana",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 18.6725,
+    "longitude": 78.0941,
+    "alternateNames": []
+  },
+  {
+    "id": 78,
+    "city": "Karimnagar",
+    "state": "Telangana",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 18.4386,
+    "longitude": 79.1288,
+    "alternateNames": []
+  },
+  {
+    "id": 79,
+    "city": "Khammam",
+    "state": "Telangana",
+    "region": "Southern India",
+    "country": "India",
+    "latitude": 17.2473,
+    "longitude": 80.1514,
+    "alternateNames": []
+  },
+  {
+    "id": 80,
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 22.5726,
+    "longitude": 88.3639,
+    "alternateNames": [
+      "Calcutta"
+    ]
+  },
+  {
+    "id": 81,
+    "city": "Howrah",
+    "state": "West Bengal",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 22.5958,
+    "longitude": 88.2636,
+    "alternateNames": [
+      "Haora"
+    ]
+  },
+  {
+    "id": 82,
+    "city": "Durgapur",
+    "state": "West Bengal",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 23.5204,
+    "longitude": 87.3119,
+    "alternateNames": []
+  },
+  {
+    "id": 83,
+    "city": "Siliguri",
+    "state": "West Bengal",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 26.7271,
+    "longitude": 88.3953,
+    "alternateNames": []
+  },
+  {
+    "id": 84,
+    "city": "Asansol",
+    "state": "West Bengal",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 23.6739,
+    "longitude": 86.9524,
+    "alternateNames": []
+  },
+  {
+    "id": 85,
+    "city": "Patna",
+    "state": "Bihar",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 25.5941,
+    "longitude": 85.1376,
+    "alternateNames": []
+  },
+  {
+    "id": 86,
+    "city": "Gaya",
+    "state": "Bihar",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 24.7914,
+    "longitude": 85.0002,
+    "alternateNames": []
+  },
+  {
+    "id": 87,
+    "city": "Bhagalpur",
+    "state": "Bihar",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 25.2425,
+    "longitude": 86.9842,
+    "alternateNames": []
+  },
+  {
+    "id": 88,
+    "city": "Muzaffarpur",
+    "state": "Bihar",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 26.1209,
+    "longitude": 85.3647,
+    "alternateNames": []
+  },
+  {
+    "id": 89,
+    "city": "Purnia",
+    "state": "Bihar",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 25.7771,
+    "longitude": 87.4753,
+    "alternateNames": [
+      "Purnea"
+    ]
+  },
+  {
+    "id": 90,
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 20.2961,
+    "longitude": 85.8245,
+    "alternateNames": []
+  },
+  {
+    "id": 91,
+    "city": "Cuttack",
+    "state": "Odisha",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 20.4625,
+    "longitude": 85.883,
+    "alternateNames": []
+  },
+  {
+    "id": 92,
+    "city": "Rourkela",
+    "state": "Odisha",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 22.2604,
+    "longitude": 84.8536,
+    "alternateNames": []
+  },
+  {
+    "id": 93,
+    "city": "Puri",
+    "state": "Odisha",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 19.8135,
+    "longitude": 85.8312,
+    "alternateNames": []
+  },
+  {
+    "id": 94,
+    "city": "Sambalpur",
+    "state": "Odisha",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 21.4669,
+    "longitude": 83.9812,
+    "alternateNames": []
+  },
+  {
+    "id": 95,
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 23.3441,
+    "longitude": 85.3096,
+    "alternateNames": []
+  },
+  {
+    "id": 96,
+    "city": "Jamshedpur",
+    "state": "Jharkhand",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 22.8046,
+    "longitude": 86.2029,
+    "alternateNames": []
+  },
+  {
+    "id": 97,
+    "city": "Dhanbad",
+    "state": "Jharkhand",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 23.7957,
+    "longitude": 86.4304,
+    "alternateNames": []
+  },
+  {
+    "id": 98,
+    "city": "Bokaro",
+    "state": "Jharkhand",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 23.6693,
+    "longitude": 86.1511,
+    "alternateNames": [
+      "Bokaro Steel City"
+    ]
+  },
+  {
+    "id": 99,
+    "city": "Hazaribagh",
+    "state": "Jharkhand",
+    "region": "Eastern India",
+    "country": "India",
+    "latitude": 23.9925,
+    "longitude": 85.3637,
+    "alternateNames": []
+  },
+  {
+    "id": 100,
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "region": "Central India",
+    "country": "India",
+    "latitude": 23.2599,
+    "longitude": 77.4126,
+    "alternateNames": []
+  },
+  {
+    "id": 101,
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "region": "Central India",
+    "country": "India",
+    "latitude": 22.7196,
+    "longitude": 75.8577,
+    "alternateNames": []
+  },
+  {
+    "id": 102,
+    "city": "Gwalior",
+    "state": "Madhya Pradesh",
+    "region": "Central India",
+    "country": "India",
+    "latitude": 26.2183,
+    "longitude": 78.1828,
+    "alternateNames": []
+  },
+  {
+    "id": 103,
+    "city": "Jabalpur",
+    "state": "Madhya Pradesh",
+    "region": "Central India",
+    "country": "India",
+    "latitude": 23.1815,
+    "longitude": 79.9864,
+    "alternateNames": []
+  },
+  {
+    "id": 104,
+    "city": "Ujjain",
+    "state": "Madhya Pradesh",
+    "region": "Central India",
+    "country": "India",
+    "latitude": 23.1765,
+    "longitude": 75.7885,
+    "alternateNames": []
+  },
+  {
+    "id": 105,
+    "city": "Raipur",
+    "state": "Chhattisgarh",
+    "region": "Central India",
+    "country": "India",
+    "latitude": 21.2514,
+    "longitude": 81.6296,
+    "alternateNames": []
+  },
+  {
+    "id": 106,
+    "city": "Bilaspur",
+    "state": "Chhattisgarh",
+    "region": "Central India",
+    "country": "India",
+    "latitude": 22.0797,
+    "longitude": 82.1409,
+    "alternateNames": []
+  },
+  {
+    "id": 107,
+    "city": "Durg",
+    "state": "Chhattisgarh",
+    "region": "Central India",
+    "country": "India",
+    "latitude": 21.1904,
+    "longitude": 81.2849,
+    "alternateNames": []
+  },
+  {
+    "id": 108,
+    "city": "Bhilai",
+    "state": "Chhattisgarh",
+    "region": "Central India",
+    "country": "India",
+    "latitude": 21.2094,
+    "longitude": 81.3784,
+    "alternateNames": []
+  },
+  {
+    "id": 109,
+    "city": "Korba",
+    "state": "Chhattisgarh",
+    "region": "Central India",
+    "country": "India",
+    "latitude": 22.3595,
+    "longitude": 82.7501,
+    "alternateNames": []
+  },
+  {
+    "id": 110,
+    "city": "Guwahati",
+    "state": "Assam",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 26.1445,
+    "longitude": 91.7362,
+    "alternateNames": [
+      "Gauhati"
+    ]
+  },
+  {
+    "id": 111,
+    "city": "Dibrugarh",
+    "state": "Assam",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 27.4728,
+    "longitude": 94.912,
+    "alternateNames": []
+  },
+  {
+    "id": 112,
+    "city": "Silchar",
+    "state": "Assam",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 24.8333,
+    "longitude": 92.7789,
+    "alternateNames": []
+  },
+  {
+    "id": 113,
+    "city": "Jorhat",
+    "state": "Assam",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 26.7509,
+    "longitude": 94.2037,
+    "alternateNames": []
+  },
+  {
+    "id": 114,
+    "city": "Tezpur",
+    "state": "Assam",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 26.6528,
+    "longitude": 92.7926,
+    "alternateNames": []
+  },
+  {
+    "id": 115,
+    "city": "Itanagar",
+    "state": "Arunachal Pradesh",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 27.0844,
+    "longitude": 93.6053,
+    "alternateNames": []
+  },
+  {
+    "id": 116,
+    "city": "Pasighat",
+    "state": "Arunachal Pradesh",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 28.066,
+    "longitude": 95.326,
+    "alternateNames": []
+  },
+  {
+    "id": 117,
+    "city": "Tawang",
+    "state": "Arunachal Pradesh",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 27.586,
+    "longitude": 91.8594,
+    "alternateNames": []
+  },
+  {
+    "id": 118,
+    "city": "Ziro",
+    "state": "Arunachal Pradesh",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 27.545,
+    "longitude": 93.83,
+    "alternateNames": []
+  },
+  {
+    "id": 119,
+    "city": "Kohima",
+    "state": "Nagaland",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 25.6751,
+    "longitude": 94.1086,
+    "alternateNames": []
+  },
+  {
+    "id": 120,
+    "city": "Dimapur",
+    "state": "Nagaland",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 25.9042,
+    "longitude": 93.7266,
+    "alternateNames": []
+  },
+  {
+    "id": 121,
+    "city": "Mokokchung",
+    "state": "Nagaland",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 26.322,
+    "longitude": 94.515,
+    "alternateNames": []
+  },
+  {
+    "id": 122,
+    "city": "Imphal",
+    "state": "Manipur",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 24.817,
+    "longitude": 93.9368,
+    "alternateNames": []
+  },
+  {
+    "id": 123,
+    "city": "Thoubal",
+    "state": "Manipur",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 24.634,
+    "longitude": 94.01,
+    "alternateNames": []
+  },
+  {
+    "id": 124,
+    "city": "Churachandpur",
+    "state": "Manipur",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 24.3333,
+    "longitude": 93.6833,
+    "alternateNames": []
+  },
+  {
+    "id": 125,
+    "city": "Aizawl",
+    "state": "Mizoram",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 23.7271,
+    "longitude": 92.7176,
+    "alternateNames": []
+  },
+  {
+    "id": 126,
+    "city": "Lunglei",
+    "state": "Mizoram",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 22.888,
+    "longitude": 92.734,
+    "alternateNames": []
+  },
+  {
+    "id": 127,
+    "city": "Champhai",
+    "state": "Mizoram",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 23.457,
+    "longitude": 93.328,
+    "alternateNames": []
+  },
+  {
+    "id": 128,
+    "city": "Agartala",
+    "state": "Tripura",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 23.8315,
+    "longitude": 91.2868,
+    "alternateNames": []
+  },
+  {
+    "id": 129,
+    "city": "Udaipur",
+    "state": "Tripura",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 23.533,
+    "longitude": 91.485,
+    "alternateNames": []
+  },
+  {
+    "id": 130,
+    "city": "Kailasahar",
+    "state": "Tripura",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 24.332,
+    "longitude": 92.005,
+    "alternateNames": []
+  },
+  {
+    "id": 131,
+    "city": "Shillong",
+    "state": "Meghalaya",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 25.5788,
+    "longitude": 91.8933,
+    "alternateNames": []
+  },
+  {
+    "id": 132,
+    "city": "Tura",
+    "state": "Meghalaya",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 25.514,
+    "longitude": 90.202,
+    "alternateNames": []
+  },
+  {
+    "id": 133,
+    "city": "Jowai",
+    "state": "Meghalaya",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 25.45,
+    "longitude": 92.2,
+    "alternateNames": []
+  },
+  {
+    "id": 134,
+    "city": "Gangtok",
+    "state": "Sikkim",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 27.3389,
+    "longitude": 88.6065,
+    "alternateNames": []
+  },
+  {
+    "id": 135,
+    "city": "Namchi",
+    "state": "Sikkim",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 27.167,
+    "longitude": 88.364,
+    "alternateNames": []
+  },
+  {
+    "id": 136,
+    "city": "Geyzing",
+    "state": "Sikkim",
+    "region": "North-Eastern India",
+    "country": "India",
+    "latitude": 27.287,
+    "longitude": 88.253,
+    "alternateNames": [
+      "Gyalshing"
+    ]
+  },
+  {
+    "id": 137,
+    "city": "Port Blair",
+    "state": "Andaman and Nicobar Islands",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 11.6234,
+    "longitude": 92.7265,
+    "alternateNames": [
+      "Sri Vijaya Puram"
+    ]
+  },
+  {
+    "id": 138,
+    "city": "Diglipur",
+    "state": "Andaman and Nicobar Islands",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 13.267,
+    "longitude": 92.983,
+    "alternateNames": []
+  },
+  {
+    "id": 139,
+    "city": "Car Nicobar",
+    "state": "Andaman and Nicobar Islands",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 9.152,
+    "longitude": 92.76,
+    "alternateNames": []
+  },
+  {
+    "id": 140,
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 30.7333,
+    "longitude": 76.7794,
+    "alternateNames": []
+  },
+  {
+    "id": 141,
+    "city": "Silvassa",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 20.2766,
+    "longitude": 73.0169,
+    "alternateNames": []
+  },
+  {
+    "id": 142,
+    "city": "Daman",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 20.3974,
+    "longitude": 72.8328,
+    "alternateNames": []
+  },
+  {
+    "id": 143,
+    "city": "Diu",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 20.7144,
+    "longitude": 70.9874,
+    "alternateNames": []
+  },
+  {
+    "id": 144,
+    "city": "Kavaratti",
+    "state": "Lakshadweep",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 10.5626,
+    "longitude": 72.6369,
+    "alternateNames": []
+  },
+  {
+    "id": 145,
+    "city": "Minicoy",
+    "state": "Lakshadweep",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 8.28,
+    "longitude": 73.048,
+    "alternateNames": []
+  },
+  {
+    "id": 146,
+    "city": "Agatti",
+    "state": "Lakshadweep",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 10.857,
+    "longitude": 72.176,
+    "alternateNames": []
+  },
+  {
+    "id": 147,
+    "city": "Puducherry",
+    "state": "Puducherry",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 11.9416,
+    "longitude": 79.8083,
+    "alternateNames": [
+      "Pondicherry"
+    ]
+  },
+  {
+    "id": 148,
+    "city": "Karaikal",
+    "state": "Puducherry",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 10.9254,
+    "longitude": 79.838,
+    "alternateNames": []
+  },
+  {
+    "id": 149,
+    "city": "Mahe",
+    "state": "Puducherry",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 11.701,
+    "longitude": 75.536,
+    "alternateNames": [
+      "Mayyazhi"
+    ]
+  },
+  {
+    "id": 150,
+    "city": "Yanam",
+    "state": "Puducherry",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 16.733,
+    "longitude": 82.217,
+    "alternateNames": [
+      "Yanaon"
+    ]
+  },
+  {
+    "id": 151,
+    "city": "Leh",
+    "state": "Ladakh",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 34.1526,
+    "longitude": 77.577,
+    "alternateNames": []
+  },
+  {
+    "id": 152,
+    "city": "Kargil",
+    "state": "Ladakh",
+    "region": "Union Territories",
+    "country": "India",
+    "latitude": 34.5539,
+    "longitude": 76.1349,
+    "alternateNames": []
+  }
+]
