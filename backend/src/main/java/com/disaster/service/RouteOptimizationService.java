@@ -11,6 +11,7 @@ import com.disaster.service.routing.GoogleMapsDirectionsProvider;
 import com.disaster.service.routing.HaversineRouteProvider;
 import com.disaster.service.routing.MapboxDirectionsProvider;
 import com.disaster.service.routing.OpenRouteServiceProvider;
+import com.disaster.service.routing.OsrmRouteProvider;
 import com.disaster.service.routing.RoadClosureService;
 import com.disaster.service.routing.RouteCache;
 import com.disaster.service.routing.RouteContext;
@@ -47,6 +48,7 @@ public class RouteOptimizationService {
     private static final Logger log = LoggerFactory.getLogger(RouteOptimizationService.class);
 
     private final OpenRouteServiceProvider openRouteServiceProvider;
+    private final OsrmRouteProvider osrmRouteProvider;
     private final GoogleMapsDirectionsProvider googleMapsDirectionsProvider;
     private final MapboxDirectionsProvider mapboxDirectionsProvider;
     private final HaversineRouteProvider haversineRouteProvider;
@@ -62,17 +64,20 @@ public class RouteOptimizationService {
     private long cacheTtlMinutes;
 
     public RouteOptimizationService(OpenRouteServiceProvider openRouteServiceProvider,
+                                    OsrmRouteProvider osrmRouteProvider,
                                     GoogleMapsDirectionsProvider googleMapsDirectionsProvider,
                                     MapboxDirectionsProvider mapboxDirectionsProvider,
                                     HaversineRouteProvider haversineRouteProvider,
                                     RoadClosureService roadClosureService) {
         this.openRouteServiceProvider = openRouteServiceProvider;
+        this.osrmRouteProvider = osrmRouteProvider;
         this.googleMapsDirectionsProvider = googleMapsDirectionsProvider;
         this.mapboxDirectionsProvider = mapboxDirectionsProvider;
         this.haversineRouteProvider = haversineRouteProvider;
         this.roadClosureService = roadClosureService;
         this.providers = Map.of(
                 "openrouteservice", openRouteServiceProvider,
+                "osrm", osrmRouteProvider,
                 "google", googleMapsDirectionsProvider,
                 "google-maps", googleMapsDirectionsProvider,
                 "mapbox", mapboxDirectionsProvider,
@@ -123,13 +128,29 @@ public class RouteOptimizationService {
             providerName = provider.getName();
             log.info("[Routing] Using {} provider", providerName);
         } catch (RoutingUnavailableException ex) {
-            log.warn("[Routing] {} unavailable, using Haversine fallback ({})",
-                    provider.getName(), ex.getMessage());
-            provider = haversineRouteProvider;
-            options = haversineRouteProvider.calculateRoutes(context);
-            providerName = "haversine";
-            fallback = true;
-            status = "FALLBACK";
+            if (provider != osrmRouteProvider && provider != haversineRouteProvider && osrmRouteProvider.isConfigured()) {
+                try {
+                    log.info("[Routing] {} unavailable ({}); using OSRM real road routing.", provider.getName(), ex.getMessage());
+                    provider = osrmRouteProvider;
+                    options = osrmRouteProvider.calculateRoutes(context);
+                    providerName = osrmRouteProvider.getName();
+                } catch (RoutingUnavailableException osrmEx) {
+                    log.warn("[Routing] OSRM unavailable, using Haversine fallback ({})", osrmEx.getMessage());
+                    provider = haversineRouteProvider;
+                    options = haversineRouteProvider.calculateRoutes(context);
+                    providerName = "haversine";
+                    fallback = true;
+                    status = "FALLBACK";
+                }
+            } else {
+                log.warn("[Routing] {} unavailable, using Haversine fallback ({})",
+                        provider.getName(), ex.getMessage());
+                provider = haversineRouteProvider;
+                options = haversineRouteProvider.calculateRoutes(context);
+                providerName = "haversine";
+                fallback = true;
+                status = "FALLBACK";
+            }
         }
 
         if (!fallback && !closures.isEmpty() && request.isAvoidRoadClosures()) {
