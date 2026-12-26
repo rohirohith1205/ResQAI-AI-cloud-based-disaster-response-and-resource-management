@@ -169,7 +169,6 @@ export default function AdminControlCenter() {
     { label: 'Audit Logs', icon: <SecurityIcon />, onClick: () => navigate('/audit-logs') },
     { label: 'User Management', icon: <PeopleIcon />, onClick: () => navigate('/users') },
     { label: 'System Settings', icon: <SettingsIcon />, onClick: () => scrollToSection('settings') },
-    { label: 'AI Insights', icon: <SmartToyIcon />, onClick: () => navigate('/ai-insights') },
     { label: 'Analytics', icon: <AnalyticsIcon />, onClick: () => navigate('/analytics') },
   ]
 

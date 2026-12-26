@@ -1,17 +1,17 @@
 package com.disaster.service;
 
-import com.disaster.dto.ResourceInventoryStatsDTO;
-import com.disaster.dto.WarehouseStatsDTO;
-import com.disaster.dto.WarehouseStockDTO;
-import com.disaster.entity.ResourceCatalog;
-import com.disaster.entity.Warehouse;
-import com.disaster.entity.WarehouseStock;
-import com.disaster.repository.ResourceCatalogRepository;
-import com.disaster.repository.WarehouseRepository;
-import com.disaster.repository.WarehouseStockRepository;
+import com.disaster.dto.*;
+import com.disaster.entity.*;
+import com.disaster.enums.ResourceRequestStatus;
+import com.disaster.exception.ResourceNotFoundException;
+import com.disaster.repository.*;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -23,13 +23,19 @@ public class WarehouseService {
     private final WarehouseRepository warehouseRepository;
     private final ResourceCatalogRepository resourceCatalogRepository;
     private final WarehouseStockRepository warehouseStockRepository;
+    private final InventoryTransactionRepository transactionRepository;
+    private final ResourceRequestRepository resourceRequestRepository;
 
     public WarehouseService(WarehouseRepository warehouseRepository,
                             ResourceCatalogRepository resourceCatalogRepository,
-                            WarehouseStockRepository warehouseStockRepository) {
+                            WarehouseStockRepository warehouseStockRepository,
+                            InventoryTransactionRepository transactionRepository,
+                            ResourceRequestRepository resourceRequestRepository) {
         this.warehouseRepository = warehouseRepository;
         this.resourceCatalogRepository = resourceCatalogRepository;
         this.warehouseStockRepository = warehouseStockRepository;
+        this.transactionRepository = transactionRepository;
+        this.resourceRequestRepository = resourceRequestRepository;
     }
 
     public List<Warehouse> getAllWarehouses(String state, String city, String status, String query) {
@@ -69,6 +75,67 @@ public class WarehouseService {
         return warehouseRepository.findById(id);
     }
 
+    @Transactional
+    @CacheEvict(value = {"warehouseStates", "warehouseCities"}, allEntries = true)
+    public Warehouse createWarehouse(Warehouse warehouse) {
+        if (warehouse.getName() == null || warehouse.getName().isBlank()) {
+            throw new IllegalArgumentException("Warehouse name is required");
+        }
+        if (warehouse.getStatus() == null || warehouse.getStatus().isBlank()) {
+            warehouse.setStatus("ACTIVE");
+        }
+        if (warehouse.getCapacity() == null || warehouse.getCapacity() <= 0) {
+            warehouse.setCapacity(10000L);
+        }
+        Warehouse saved = warehouseRepository.save(warehouse);
+
+        // Seed default stock records for all catalog resources
+        List<ResourceCatalog> catalog = resourceCatalogRepository.findAll();
+        for (ResourceCatalog rc : catalog) {
+            WarehouseStock stock = new WarehouseStock(
+                    null, saved, rc, 0L, 0L, 0L, 0L, 50L, LocalDateTime.now()
+            );
+            warehouseStockRepository.save(stock);
+        }
+        return saved;
+    }
+
+    @Transactional
+    @CacheEvict(value = {"warehouseStates", "warehouseCities"}, allEntries = true)
+    public Warehouse updateWarehouse(Long id, Warehouse incoming) {
+        Warehouse existing = warehouseRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Warehouse not found with id " + id));
+
+        if (incoming.getName() != null && !incoming.getName().isBlank()) {
+            existing.setName(incoming.getName().trim());
+        }
+        if (incoming.getCity() != null) existing.setCity(incoming.getCity().trim());
+        if (incoming.getState() != null) existing.setState(incoming.getState().trim());
+        if (incoming.getAddress() != null) existing.setAddress(incoming.getAddress().trim());
+        if (incoming.getLatitude() != 0) existing.setLatitude(incoming.getLatitude());
+        if (incoming.getLongitude() != 0) existing.setLongitude(incoming.getLongitude());
+        if (incoming.getContactPerson() != null) existing.setContactPerson(incoming.getContactPerson().trim());
+        if (incoming.getContactPhone() != null) existing.setContactPhone(incoming.getContactPhone().trim());
+        if (incoming.getContactEmail() != null) existing.setContactEmail(incoming.getContactEmail().trim());
+        if (incoming.getCapacity() != null && incoming.getCapacity() > 0) existing.setCapacity(incoming.getCapacity());
+        if (incoming.getStatus() != null && !incoming.getStatus().isBlank()) {
+            existing.setStatus(incoming.getStatus().trim().toUpperCase());
+        }
+
+        return warehouseRepository.save(existing);
+    }
+
+    @Transactional
+    public Warehouse updateWarehouseStatus(Long id, String status) {
+        Warehouse existing = warehouseRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Warehouse not found with id " + id));
+        if (status == null || status.isBlank()) {
+            throw new IllegalArgumentException("Status cannot be empty");
+        }
+        existing.setStatus(status.trim().toUpperCase());
+        return warehouseRepository.save(existing);
+    }
+
     public List<WarehouseStockDTO> getStockByWarehouseId(Long warehouseId) {
         List<WarehouseStock> list = warehouseStockRepository.findByWarehouseId(warehouseId);
         return list.stream().map(this::toStockDTO).collect(Collectors.toList());
@@ -79,7 +146,7 @@ public class WarehouseService {
         long total = warehouses.size();
         long active = warehouses.stream().filter(w -> "ACTIVE".equalsIgnoreCase(w.getStatus())).count();
 
-        List<WarehouseStock> allStock = warehouseStockRepository.findAll();
+        List<WarehouseStock> allStock = warehouseStockRepository.searchStock(null, null, null, null, null, null);
         Set<Long> lowStockWhIds = new HashSet<>();
         for (WarehouseStock s : allStock) {
             if (s.isLowStock() && s.getWarehouse() != null) {
@@ -90,46 +157,54 @@ public class WarehouseService {
         return new WarehouseStatsDTO(total, active, lowStockWhIds.size());
     }
 
+    @Transactional(readOnly = true)
     public List<WarehouseStockDTO> getInventoryStock(Long resourceId, Long warehouseId,
                                                     String state, String city,
                                                     String category, String query) {
-        String cleanState = (state != null && !state.isBlank() && !"ALL".equalsIgnoreCase(state)) ? state.trim().toLowerCase() : null;
-        String cleanCity = (city != null && !city.isBlank() && !"ALL".equalsIgnoreCase(city)) ? city.trim().toLowerCase() : null;
-        String cleanCategory = (category != null && !category.isBlank() && !"ALL".equalsIgnoreCase(category)) ? category.trim().toLowerCase() : null;
-        String cleanQuery = (query != null && !query.isBlank()) ? query.trim().toLowerCase() : null;
+        String cleanState = (state != null && !state.isBlank() && !"ALL".equalsIgnoreCase(state)) ? state.trim() : null;
+        String cleanCity = (city != null && !city.isBlank() && !"ALL".equalsIgnoreCase(city)) ? city.trim() : null;
+        String cleanCategory = (category != null && !category.isBlank() && !"ALL".equalsIgnoreCase(category)) ? category.trim() : null;
+        String cleanQuery = (query != null && !query.isBlank()) ? query.trim() : null;
 
-        List<WarehouseStock> all = warehouseStockRepository.findAll();
-        Stream<WarehouseStock> stream = all.stream();
-
-        if (resourceId != null) {
-            stream = stream.filter(s -> s.getResource() != null && Objects.equals(s.getResource().getId(), resourceId));
-        }
-        if (warehouseId != null) {
-            stream = stream.filter(s -> s.getWarehouse() != null && Objects.equals(s.getWarehouse().getId(), warehouseId));
-        }
-        if (cleanState != null) {
-            stream = stream.filter(s -> s.getWarehouse() != null && s.getWarehouse().getState() != null && s.getWarehouse().getState().toLowerCase().contains(cleanState));
-        }
-        if (cleanCity != null) {
-            stream = stream.filter(s -> s.getWarehouse() != null && s.getWarehouse().getCity() != null && s.getWarehouse().getCity().toLowerCase().contains(cleanCity));
-        }
-        if (cleanCategory != null) {
-            stream = stream.filter(s -> s.getResource() != null && s.getResource().getCategory() != null && s.getResource().getCategory().equalsIgnoreCase(cleanCategory));
-        }
-        if (cleanQuery != null) {
-            stream = stream.filter(s -> {
-                boolean resMatch = s.getResource() != null && s.getResource().getName() != null && s.getResource().getName().toLowerCase().contains(cleanQuery);
-                boolean whMatch = s.getWarehouse() != null && s.getWarehouse().getName() != null && s.getWarehouse().getName().toLowerCase().contains(cleanQuery);
-                return resMatch || whMatch;
-            });
-        }
-
-        return stream.map(this::toStockDTO).collect(Collectors.toList());
+        return warehouseStockRepository
+                .searchStock(resourceId, warehouseId, cleanState, cleanCity, cleanCategory, cleanQuery)
+                .stream()
+                .map(this::toStockDTO)
+                .collect(Collectors.toList());
     }
 
+    @Transactional(readOnly = true)
+    public PageResponse<WarehouseStockDTO> getInventoryStockPaged(Long resourceId, Long warehouseId,
+                                                                  String state, String city,
+                                                                  String category, String query,
+                                                                  int page, int size) {
+        String cleanState = (state != null && !state.isBlank() && !"ALL".equalsIgnoreCase(state)) ? state.trim() : null;
+        String cleanCity = (city != null && !city.isBlank() && !"ALL".equalsIgnoreCase(city)) ? city.trim() : null;
+        String cleanCategory = (category != null && !category.isBlank() && !"ALL".equalsIgnoreCase(category)) ? category.trim() : null;
+        String cleanQuery = (query != null && !query.isBlank()) ? query.trim() : null;
+        int safeSize = Math.min(Math.max(size, 1), 200);
+        return PageResponse.from(
+                warehouseStockRepository.searchStockPaged(
+                        resourceId, warehouseId, cleanState, cleanCity, cleanCategory, cleanQuery,
+                        PageRequest.of(Math.max(page, 0), safeSize)),
+                this::toStockDTO, "id", "asc");
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<InventoryTransactionDTO> getTransactionsPaged(Long warehouseId, Long resourceId,
+                                                                      String transactionType, int page, int size) {
+        String cleanType = (transactionType != null && !transactionType.isBlank() && !"ALL".equalsIgnoreCase(transactionType))
+                ? transactionType.trim() : null;
+        int safeSize = Math.min(Math.max(size, 1), 200);
+        return PageResponse.from(
+                transactionRepository.searchPaged(warehouseId, resourceId, cleanType, PageRequest.of(Math.max(page, 0), safeSize)),
+                InventoryTransactionDTO::fromEntity, "createdAt", "desc");
+    }
+
+    @Transactional(readOnly = true)
     public ResourceInventoryStatsDTO getInventoryStats() {
         List<ResourceCatalog> catalog = resourceCatalogRepository.findAll();
-        List<WarehouseStock> allStock = warehouseStockRepository.findAll();
+        List<WarehouseStock> allStock = warehouseStockRepository.searchStock(null, null, null, null, null, null);
         long totalWarehouses = warehouseRepository.count();
 
         Map<Long, ResourceInventoryStatsDTO.ResourceSummaryDTO> summaryMap = new LinkedHashMap<>();
@@ -148,7 +223,7 @@ public class WarehouseService {
                 sum.setTotalQuantity(sum.getTotalQuantity() + s.getTotalQuantity());
                 sum.setReservedQuantity(sum.getReservedQuantity() + s.getReservedQuantity());
                 sum.setAssignedQuantity(sum.getAssignedQuantity() + s.getAssignedQuantity());
-                sum.setAvailableQuantity(sum.getTotalQuantity() - sum.getReservedQuantity() - sum.getAssignedQuantity());
+                sum.setAvailableQuantity(sum.getTotalQuantity() - sum.getReservedQuantity());
 
                 if (s.isLowStock()) {
                     sum.setLowStockCount(sum.getLowStockCount() + 1);
@@ -160,36 +235,181 @@ public class WarehouseService {
         return new ResourceInventoryStatsDTO(catalog.size(), totalWarehouses, lowStockCount, new ArrayList<>(summaryMap.values()));
     }
 
+    @Transactional
+    public WarehouseStockDTO addStock(Long warehouseId, Long resourceId, long quantity, String performedBy, String notes) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity to add must be greater than zero");
+        }
+        Warehouse warehouse = warehouseRepository.findById(warehouseId)
+                .orElseThrow(() -> new ResourceNotFoundException("Warehouse not found with id " + warehouseId));
+        ResourceCatalog resource = resourceCatalogRepository.findById(resourceId)
+                .orElseThrow(() -> new ResourceNotFoundException("Resource catalog not found with id " + resourceId));
+
+        WarehouseStock stock = warehouseStockRepository.findByWarehouseIdAndResourceIdForUpdate(warehouseId, resourceId)
+                .orElseGet(() -> new WarehouseStock(null, warehouse, resource, 0L, 0L, 0L, 0L, 50L, LocalDateTime.now()));
+
+        long prevQty = stock.getTotalQuantity();
+        long updatedQty = prevQty + quantity;
+        stock.setTotalQuantity(updatedQty);
+        stock.setAvailableQuantity(updatedQty - stock.getReservedQuantity());
+        stock.setLastUpdated(LocalDateTime.now());
+        WarehouseStock saved = warehouseStockRepository.save(stock);
+
+        // Record InventoryTransaction
+        InventoryTransaction tx = new InventoryTransaction(
+                warehouse, resource, "STOCK_IN", quantity, prevQty, updatedQty,
+                "MANUAL", null, performedBy, notes != null && !notes.isBlank() ? notes : "Added incoming stock"
+        );
+        transactionRepository.save(tx);
+
+        return toStockDTO(saved);
+    }
+
+    @Transactional
+    public WarehouseStockDTO adjustStock(Long warehouseId, Long resourceId, long newTotalQuantity, Long minStockLevel, String reason, String performedBy) {
+        if (newTotalQuantity < 0) {
+            throw new IllegalArgumentException("Total stock quantity cannot be negative");
+        }
+        if (reason == null || reason.isBlank()) {
+            throw new IllegalArgumentException("A reason is required for inventory adjustment");
+        }
+        Warehouse warehouse = warehouseRepository.findById(warehouseId)
+                .orElseThrow(() -> new ResourceNotFoundException("Warehouse not found with id " + warehouseId));
+        ResourceCatalog resource = resourceCatalogRepository.findById(resourceId)
+                .orElseThrow(() -> new ResourceNotFoundException("Resource catalog not found with id " + resourceId));
+
+        WarehouseStock stock = warehouseStockRepository.findByWarehouseIdAndResourceIdForUpdate(warehouseId, resourceId)
+                .orElseGet(() -> new WarehouseStock(null, warehouse, resource, 0L, 0L, 0L, 0L, 50L, LocalDateTime.now()));
+
+        if (newTotalQuantity < stock.getReservedQuantity()) {
+            throw new IllegalArgumentException("Total stock (" + newTotalQuantity + ") cannot be less than reserved quantity (" + stock.getReservedQuantity() + ")");
+        }
+
+        long prevQty = stock.getTotalQuantity();
+        long diff = Math.abs(newTotalQuantity - prevQty);
+        stock.setTotalQuantity(newTotalQuantity);
+        stock.setAvailableQuantity(newTotalQuantity - stock.getReservedQuantity());
+        if (minStockLevel != null && minStockLevel >= 0) {
+            stock.setMinStockLevel(minStockLevel);
+        }
+        stock.setLastUpdated(LocalDateTime.now());
+        WarehouseStock saved = warehouseStockRepository.save(stock);
+
+        // Record InventoryTransaction
+        InventoryTransaction tx = new InventoryTransaction(
+                warehouse, resource, "STOCK_ADJUSTMENT", diff, prevQty, newTotalQuantity,
+                "MANUAL", null, performedBy, reason
+        );
+        transactionRepository.save(tx);
+
+        return toStockDTO(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public List<InventoryTransactionDTO> getTransactions(Long warehouseId, Long resourceId, String transactionType) {
+        String cleanType = (transactionType != null && !transactionType.isBlank() && !"ALL".equalsIgnoreCase(transactionType))
+                ? transactionType.trim() : null;
+        List<InventoryTransaction> base;
+        if (warehouseId != null) {
+            base = transactionRepository.findByWarehouseIdOrderByCreatedAtDesc(warehouseId);
+        } else if (resourceId != null) {
+            base = transactionRepository.findByResourceIdOrderByCreatedAtDesc(resourceId);
+        } else if (cleanType != null) {
+            base = transactionRepository.findByTransactionTypeOrderByCreatedAtDesc(cleanType);
+        } else {
+            base = transactionRepository.findAllByOrderByCreatedAtDesc();
+        }
+        Stream<InventoryTransaction> stream = base.stream();
+        if (warehouseId != null && resourceId != null) {
+            stream = stream.filter(t -> t.getResource() != null && Objects.equals(t.getResource().getId(), resourceId));
+        }
+        if (cleanType != null && (warehouseId != null || resourceId != null)) {
+            stream = stream.filter(t -> t.getTransactionType() != null && t.getTransactionType().equalsIgnoreCase(cleanType));
+        }
+        return stream.map(InventoryTransactionDTO::fromEntity).collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public WarehouseManagerDashboardDTO getWarehouseManagerDashboard() {
+        WarehouseManagerDashboardDTO dashboard = new WarehouseManagerDashboardDTO();
+        List<Warehouse> warehouses = warehouseRepository.findAll();
+        List<ResourceCatalog> catalog = resourceCatalogRepository.findAll();
+        List<WarehouseStock> allStock = warehouseStockRepository.searchStock(null, null, null, null, null, null);
+
+        dashboard.setTotalWarehouses(warehouses.size());
+        dashboard.setTotalResources(catalog.size());
+
+        long totalAvailable = 0;
+        long totalReserved = 0;
+        long totalDispatched = 0;
+        long lowStockAlerts = 0;
+        List<WarehouseStockDTO> lowStockItems = new ArrayList<>();
+
+        for (WarehouseStock s : allStock) {
+            long avail = s.getTotalQuantity() - s.getReservedQuantity();
+            totalAvailable += Math.max(0, avail);
+            totalReserved += s.getReservedQuantity();
+            totalDispatched += s.getAssignedQuantity();
+            if (s.isLowStock()) {
+                lowStockAlerts++;
+                lowStockItems.add(toStockDTO(s));
+            }
+        }
+
+        dashboard.setAvailableStock(totalAvailable);
+        dashboard.setReservedStock(totalReserved);
+        dashboard.setDispatchedResources(totalDispatched);
+        dashboard.setLowStockAlerts(lowStockAlerts);
+        dashboard.setLowStockItems(lowStockItems);
+
+        // Warehouse summaries
+        Map<Long, List<WarehouseStock>> stockByWh = allStock.stream()
+                .filter(s -> s.getWarehouse() != null)
+                .collect(Collectors.groupingBy(s -> s.getWarehouse().getId()));
+
+        List<WarehouseManagerDashboardDTO.WarehouseStatsSummary> summaries = warehouses.stream().map(w -> {
+            List<WarehouseStock> whStock = stockByWh.getOrDefault(w.getId(), Collections.emptyList());
+            long totalItems = whStock.stream().mapToLong(WarehouseStock::getTotalQuantity).sum();
+            long reserved = whStock.stream().mapToLong(WarehouseStock::getReservedQuantity).sum();
+            long available = Math.max(0, totalItems - reserved);
+            return new WarehouseManagerDashboardDTO.WarehouseStatsSummary(
+                    w.getId(), w.getName(), w.getCity(), w.getState(), w.getStatus(),
+                    totalItems, available, reserved
+            );
+        }).collect(Collectors.toList());
+        dashboard.setWarehouseOverview(summaries);
+
+        // Pending requests from Rescue Manager
+        List<ResourceRequest> pendingRequests = resourceRequestRepository.findByStatusOrderByRequestedAtDesc(ResourceRequestStatus.PENDING);
+        dashboard.setPendingResourceRequests(pendingRequests.size());
+        dashboard.setPendingRequests(pendingRequests.stream().limit(10).map(ResourceRequestDTO::fromEntity).collect(Collectors.toList()));
+
+        // Recent transactions
+        List<InventoryTransaction> recentTx = transactionRepository.findTop50ByOrderByCreatedAtDesc(PageRequest.of(0, 50));
+        dashboard.setRecentTransactions(recentTx.stream().limit(10).map(InventoryTransactionDTO::fromEntity).collect(Collectors.toList()));
+
+        return dashboard;
+    }
+
+    @Cacheable("resourceCatalog")
     public List<ResourceCatalog> getAllResourceCatalog() {
         return resourceCatalogRepository.findAll();
     }
 
+    @Cacheable("warehouseStates")
     public List<String> getDistinctStates() {
-        return warehouseRepository.findAll().stream()
-                .map(Warehouse::getState)
-                .filter(Objects::nonNull)
-                .map(String::trim)
-                .filter(s -> !s.isEmpty())
-                .distinct()
-                .sorted()
-                .collect(Collectors.toList());
+        return warehouseRepository.findDistinctStates();
     }
 
+    @Cacheable("warehouseCities")
     public List<String> getDistinctCities() {
-        return warehouseRepository.findAll().stream()
-                .map(Warehouse::getCity)
-                .filter(Objects::nonNull)
-                .map(String::trim)
-                .filter(c -> !c.isEmpty())
-                .distinct()
-                .sorted()
-                .collect(Collectors.toList());
+        return warehouseRepository.findDistinctCities();
     }
 
     private WarehouseStockDTO toStockDTO(WarehouseStock s) {
         Warehouse w = s.getWarehouse();
         ResourceCatalog r = s.getResource();
-        long avail = s.getTotalQuantity() - s.getReservedQuantity() - s.getAssignedQuantity();
+        long avail = s.getTotalQuantity() - s.getReservedQuantity();
 
         return new WarehouseStockDTO(
                 s.getId(),
@@ -205,6 +425,7 @@ public class WarehouseService {
                 s.getReservedQuantity(),
                 s.getAssignedQuantity(),
                 avail,
+                s.getMinStockLevel(),
                 s.getLastUpdated(),
                 s.isLowStock()
         );

@@ -37,7 +37,11 @@ export default function UserManagement() {
   const [page, setPage] = useState(0)
   const [rowsPerPage, setRowsPerPage] = useState(10)
   const theme = useTheme()
-  const roleColors = { ADMIN: theme.palette.primary.main, USER: theme.palette.secondary.main }
+  const roleColors = {
+    ADMIN: theme.palette.primary.main,
+    USER: theme.palette.secondary.main,
+    RESCUE_MANAGER: theme.palette.accent?.main || theme.palette.info.main
+  }
 
   const [editDialogOpen, setEditDialogOpen] = useState(false)
   const [editUser, setEditUser] = useState(null)
@@ -61,8 +65,10 @@ export default function UserManagement() {
     try {
       const res = await userApi.getAll()
       setUsers(res.data)
-    } catch {
-      toast.error('Failed to load users')
+    } catch (error) {
+      setUsers([])
+      const status = error.response?.status
+      toast.error(error.response?.data?.message || (status ? `Failed to load users (HTTP ${status})` : 'Failed to load users. Check the backend connection.'))
     } finally {
       setLoading(false)
     }
@@ -72,12 +78,12 @@ export default function UserManagement() {
     const matchesSearch = u.username?.toLowerCase().includes(search.toLowerCase()) ||
       u.email?.toLowerCase().includes(search.toLowerCase())
     const matchesRole = roleFilter === 'ALL' || u.role === roleFilter
-    const matchesStatus = statusFilter === 'ALL' || u.status === statusFilter
+    const matchesStatus = statusFilter === 'ALL' || (statusFilter === 'ACTIVE' ? u.active : !u.active)
     return matchesSearch && matchesRole && matchesStatus
   })
 
   const totalUsers = users.length
-  const activeUsers = users.filter(u => u.status === 'ACTIVE').length
+  const activeUsers = users.filter(u => u.active).length
   const adminUsers = users.filter(u => u.role === 'ADMIN').length
   const regularUsers = users.filter(u => u.role === 'USER').length
 
@@ -105,7 +111,7 @@ export default function UserManagement() {
 
   const handleToggleStatus = async (u) => {
     try {
-      if (u.status === 'ACTIVE') {
+      if (u.active) {
         await userApi.deactivate(u.id)
         toast.success('User deactivated')
       } else {
@@ -130,8 +136,8 @@ export default function UserManagement() {
       toast.success('Role changed')
       setRoleDialogOpen(false)
       loadUsers()
-    } catch {
-      toast.error('Failed to change role')
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Failed to change role')
     }
   }
 
@@ -142,8 +148,8 @@ export default function UserManagement() {
   }
 
   const handleResetPasswordSave = async () => {
-    if (!newPassword || newPassword.length < 6) {
-      toast.error('Password must be at least 6 characters')
+    if (newPassword.length < 8 || !/[A-Z]/.test(newPassword) || !/[a-z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
+      toast.error('Password must be at least 8 characters and include uppercase, lowercase, and a number')
       return
     }
     try {
@@ -196,7 +202,7 @@ export default function UserManagement() {
           {[
             { label: 'Total Users', value: totalUsers, icon: <PeopleIcon />, color: 'primary.main' },
             { label: 'Active Users', value: activeUsers, icon: <CheckCircleIcon />, color: 'success.main' },
-            { label: 'Admins', value: adminUsers, icon: <ShieldIcon />, color: 'accent.main' },
+            { label: 'Admins', value: adminUsers, icon: <ShieldIcon />, color: 'info.main' },
             { label: 'Regular Users', value: regularUsers, icon: <GroupIcon />, color: 'warning.main' },
           ].map((s, i) => (
             <StatCard key={i} icon={s.icon} value={s.value} label={s.label} color={s.color} />
@@ -224,6 +230,7 @@ export default function UserManagement() {
                 <MenuItem value="ALL">All Roles</MenuItem>
                 <MenuItem value="USER">User</MenuItem>
                 <MenuItem value="ADMIN">Admin</MenuItem>
+                <MenuItem value="RESCUE_MANAGER">Rescue Manager</MenuItem>
               </Select>
               <Select size="small" value={statusFilter} onChange={e => { setStatusFilter(e.target.value); setPage(0) }} sx={{ minWidth: 130 }}>
                 <MenuItem value="ALL">All Status</MenuItem>
@@ -262,19 +269,19 @@ export default function UserManagement() {
                         </TableCell>
                         <TableCell>{u.email}</TableCell>
                         <TableCell>
-                          <Chip label={u.role} size="small" sx={{ backgroundColor: `${roleColors[u.role]}20`, color: roleColors[u.role], fontWeight: 600 }} />
+                          <Chip label={u.role} size="small" sx={{ backgroundColor: `${roleColors[u.role] || theme.palette.info.main}20`, color: roleColors[u.role] || theme.palette.info.main, fontWeight: 600 }} />
                         </TableCell>
                         <TableCell>
-                          <StatusBadge status={u.status || 'ACTIVE'} />
+                          <StatusBadge status={u.active ? 'ACTIVE' : 'INACTIVE'} />
                         </TableCell>
                         <TableCell>{u.lastLogin ? new Date(u.lastLogin).toLocaleDateString() : 'Never'}</TableCell>
                         <TableCell align="right">
                           <Box sx={{ display: 'flex', gap: 0.5, justifyContent: 'flex-end' }}>
                             <IconButton size="small" onClick={() => handleEditOpen(u)} sx={{ color: theme.palette.primary.main }} title="Edit User"><EditIcon fontSize="small" /></IconButton>
-                            <IconButton size="small" onClick={() => handleToggleStatus(u)} sx={{ color: u.status === 'ACTIVE' ? theme.palette.error.main : theme.palette.success.main }} title={u.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}>
-                              {u.status === 'ACTIVE' ? <BlockIcon fontSize="small" /> : <CheckCircleIcon fontSize="small" />}
+                            <IconButton size="small" onClick={() => handleToggleStatus(u)} sx={{ color: u.active ? theme.palette.error.main : theme.palette.success.main }} title={u.active ? 'Deactivate' : 'Activate'}>
+                              {u.active ? <BlockIcon fontSize="small" /> : <CheckCircleIcon fontSize="small" />}
                             </IconButton>
-                            <IconButton size="small" onClick={() => handleChangeRoleOpen(u)} sx={{ color: theme.palette.accent.main }} title="Change Role"><SwapHorizIcon fontSize="small" /></IconButton>
+                            <IconButton size="small" onClick={() => handleChangeRoleOpen(u)} disabled={u.id === currentUser?.id && currentUser?.role === 'ADMIN'} sx={{ color: theme.palette.info.main }} title={u.id === currentUser?.id && currentUser?.role === 'ADMIN' ? 'You cannot change your own Admin role' : 'Change Role'}><SwapHorizIcon fontSize="small" /></IconButton>
                             <IconButton size="small" onClick={() => handleResetPasswordOpen(u)} sx={{ color: theme.palette.secondary.main }} title="Reset Password"><LockResetIcon fontSize="small" /></IconButton>
                             <IconButton size="small" onClick={() => handleDeleteOpen(u)} sx={{ color: theme.palette.error.main }} title="Delete"><DeleteIcon fontSize="small" /></IconButton>
                           </Box>
@@ -313,6 +320,7 @@ export default function UserManagement() {
             <Select fullWidth size="small" value={newRole} onChange={e => setNewRole(e.target.value)} sx={{ mt: 1 }}>
               <MenuItem value="USER">User</MenuItem>
               <MenuItem value="ADMIN">Admin</MenuItem>
+              <MenuItem value="RESCUE_MANAGER">Rescue Manager</MenuItem>
             </Select>
           </DialogContent>
           <DialogActions>

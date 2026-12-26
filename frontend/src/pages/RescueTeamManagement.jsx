@@ -315,15 +315,23 @@ export default function RescueTeamManagement() {
       setLoading(true)
       const results = await Promise.allSettled([
         rescueTeamApi.getAll(), loadAllDisasters(), vehicleApi.getAll(),
-        equipmentApi.getAll(), rescueTeamApi.getAvailabilityOverview(), hospitalApi.getAll(), shelterApi.getAll()
+        equipmentApi.getAll(), rescueTeamApi.getAvailabilityOverview(), hospitalApi.getAll(), shelterApi.getAll(), missionApi.getAll()
       ])
       if (cancelled) return
-      const labels = ["Rescue teams", "Incidents", "Vehicles", "Equipment", "Team availability", "Hospitals", "Shelters"]
+      const labels = ["Rescue teams", "Incidents", "Vehicles", "Equipment", "Team availability", "Hospitals", "Shelters", "Existing missions"]
       setLoadErrors(results.flatMap((result, index) => result.status === "rejected" ? [`${labels[index]} could not be loaded.`] : []))
       const records = results.map(result => result.status === "fulfilled" ? result.value : null)
-      setTeams(records[0] ? apiRows(records[0]) : [])
+      const teamRows = records[0] ? apiRows(records[0]) : []
+      setTeams(teamRows)
       const incidentRows = Array.isArray(records[1]) ? records[1] : []
-      const activeIncidents = incidentRows.filter(item => String(item.status || "").toUpperCase() !== "RESOLVED")
+      const missionRows = records[7] ? apiRows(records[7]) : []
+      const activeMissionStatuses = new Set(["PENDING", "ASSIGNED", "IN_PROGRESS", "EN_ROUTE_TO_DESTINATION", "ARRIVAL_REPORTED", "ARRIVAL_CONFIRMED"])
+      const assignedIncidentIds = new Set([
+        ...missionRows.filter(mission => mission.teamId && activeMissionStatuses.has(String(mission.status).toUpperCase())).map(mission => String(mission.disasterId)),
+        ...teamRows.filter(team => team.assignedDisasterId != null).map(team => String(team.assignedDisasterId))
+      ])
+      const activeIncidents = incidentRows.filter(item => String(item.status || "").toUpperCase() !== "RESOLVED"
+        && !assignedIncidentIds.has(String(item.id)))
       setDisasters(activeIncidents)
       setVehicles(records[2] ? apiRows(records[2]) : [])
       setEquipment(records[3] ? apiRows(records[3]) : [])
@@ -698,7 +706,8 @@ export default function RescueTeamManagement() {
       routes: routeSegments.map(segment => ({
         label: segment.label, provider: segment.data.provider || "unknown",
         fallback: Boolean(segment.data.fallback || segment.data.routeStatus === "FALLBACK"),
-        distanceKm: routeDistance(segment.data), etaMinutes: routeMinutes(segment.data)
+        distanceKm: routeDistance(segment.data), etaMinutes: routeMinutes(segment.data),
+        geometry: segment.points
       })),
       equipmentChecklist: checklist.map(({ id, label, mandatory, checked }) => ({
         id, label, mandatory, checked,
@@ -728,7 +737,7 @@ export default function RescueTeamManagement() {
       if (teamResponse.status === "fulfilled") setTeams(apiRows(teamResponse.value))
       if (vehicleResponse.status === "fulfilled") setVehicles(apiRows(vehicleResponse.value))
       if (availabilityResponse.status === "fulfilled") setAvailability(apiRows(availabilityResponse.value))
-      if (incidentResponse.status === "fulfilled") setDisasters(items => items.map(item => item.id === activeDisaster.id ? incidentResponse.value.data : item))
+      if (incidentResponse.status === "fulfilled") setDisasters(items => items.filter(item => String(item.id) !== String(activeDisaster.id)))
     } catch (error) {
       toast.error(error.response?.data?.message || "Mission assignment failed. The backend did not confirm success.")
     } finally {

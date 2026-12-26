@@ -14,6 +14,11 @@ public class RescueMissionDTO {
     private String teamName;
     private Long disasterId;
     private String disasterName;
+    private String disasterType;
+    private String disasterLocation;
+    private String disasterSeverity;
+    private double disasterLatitude;
+    private double disasterLongitude;
     private MissionStatus status;
     private String priority;
     private LocalDateTime startTime;
@@ -22,6 +27,17 @@ public class RescueMissionDTO {
     private String instructions;
     private String dispatchPlan;
     private Long vehicleId;
+    private String destinationType;
+    private Long destinationId;
+    private String destinationName;
+    private String destinationAddress;
+    private LocalDateTime acknowledgedAt;
+    private String acknowledgedBy;
+    private LocalDateTime rescueStartedAt;
+    private LocalDateTime arrivalReportedAt;
+    private String arrivalReportedBy;
+    private LocalDateTime arrivalConfirmedAt;
+    private String arrivalConfirmedBy;
     private boolean overrideUnavailable;
     private String createdBy;
     private LocalDateTime createdAt;
@@ -45,8 +61,24 @@ public class RescueMissionDTO {
         if (m.getDisaster() != null) {
             dto.setDisasterId(m.getDisaster().getId());
             dto.setDisasterName(m.getDisaster().getDisasterType() + " at " + m.getDisaster().getLocation());
+            dto.setDisasterType(m.getDisaster().getDisasterType());
+            dto.setDisasterLocation(m.getDisaster().getLocation());
+            dto.setDisasterSeverity(m.getDisaster().getSeverity());
+            dto.setDisasterLatitude(m.getDisaster().getLatitude());
+            dto.setDisasterLongitude(m.getDisaster().getLongitude());
         }
         if (m.getVehicle() != null) dto.setVehicleId(m.getVehicle().getId());
+        if (m.getDestinationHospital() != null) {
+            dto.setDestinationType("HOSPITAL");
+            dto.setDestinationId(m.getDestinationHospital().getId());
+            dto.setDestinationName(m.getDestinationHospital().getName());
+            dto.setDestinationAddress(m.getDestinationHospital().getAddress());
+        } else if (m.getDestinationShelter() != null) {
+            dto.setDestinationType("SHELTER");
+            dto.setDestinationId(m.getDestinationShelter().getId());
+            dto.setDestinationName(m.getDestinationShelter().getName());
+            dto.setDestinationAddress(m.getDestinationShelter().getAddress());
+        }
         dto.setStatus(m.getStatus());
         dto.setPriority(m.getPriority());
         dto.setStartTime(m.getStartTime());
@@ -57,6 +89,13 @@ public class RescueMissionDTO {
         dto.setCreatedBy(m.getCreatedBy());
         dto.setCreatedAt(m.getCreatedAt());
         dto.setCompletedAt(m.getCompletedAt());
+        dto.setAcknowledgedAt(m.getAcknowledgedAt());
+        dto.setAcknowledgedBy(m.getAcknowledgedBy());
+        dto.setRescueStartedAt(m.getRescueStartedAt());
+        dto.setArrivalReportedAt(m.getArrivalReportedAt());
+        dto.setArrivalReportedBy(m.getArrivalReportedBy());
+        dto.setArrivalConfirmedAt(m.getArrivalConfirmedAt());
+        dto.setArrivalConfirmedBy(m.getArrivalConfirmedBy());
         dto.setCancelledAt(m.getCancelledAt());
         dto.setCancelledReason(m.getCancelledReason());
         return dto;
@@ -80,6 +119,16 @@ public class RescueMissionDTO {
     public void setDisasterId(Long disasterId) { this.disasterId = disasterId; }
     public String getDisasterName() { return disasterName; }
     public void setDisasterName(String disasterName) { this.disasterName = disasterName; }
+    public String getDisasterType() { return disasterType; }
+    public void setDisasterType(String disasterType) { this.disasterType = disasterType; }
+    public String getDisasterLocation() { return disasterLocation; }
+    public void setDisasterLocation(String disasterLocation) { this.disasterLocation = disasterLocation; }
+    public String getDisasterSeverity() { return disasterSeverity; }
+    public void setDisasterSeverity(String disasterSeverity) { this.disasterSeverity = disasterSeverity; }
+    public double getDisasterLatitude() { return disasterLatitude; }
+    public void setDisasterLatitude(double disasterLatitude) { this.disasterLatitude = disasterLatitude; }
+    public double getDisasterLongitude() { return disasterLongitude; }
+    public void setDisasterLongitude(double disasterLongitude) { this.disasterLongitude = disasterLongitude; }
     public MissionStatus getStatus() { return status; }
     public void setStatus(MissionStatus status) { this.status = status; }
     public String getPriority() { return priority; }
@@ -96,6 +145,28 @@ public class RescueMissionDTO {
     public void setDispatchPlan(String dispatchPlan) { this.dispatchPlan = dispatchPlan; }
     public Long getVehicleId() { return vehicleId; }
     public void setVehicleId(Long vehicleId) { this.vehicleId = vehicleId; }
+    public String getDestinationType() { return destinationType; }
+    public void setDestinationType(String destinationType) { this.destinationType = destinationType; }
+    public Long getDestinationId() { return destinationId; }
+    public void setDestinationId(Long destinationId) { this.destinationId = destinationId; }
+    public String getDestinationName() { return destinationName; }
+    public void setDestinationName(String destinationName) { this.destinationName = destinationName; }
+    public String getDestinationAddress() { return destinationAddress; }
+    public void setDestinationAddress(String destinationAddress) { this.destinationAddress = destinationAddress; }
+    public LocalDateTime getAcknowledgedAt() { return acknowledgedAt; }
+    public void setAcknowledgedAt(LocalDateTime acknowledgedAt) { this.acknowledgedAt = acknowledgedAt; }
+    public String getAcknowledgedBy() { return acknowledgedBy; }
+    public void setAcknowledgedBy(String acknowledgedBy) { this.acknowledgedBy = acknowledgedBy; }
+    public LocalDateTime getRescueStartedAt() { return rescueStartedAt; }
+    public void setRescueStartedAt(LocalDateTime rescueStartedAt) { this.rescueStartedAt = rescueStartedAt; }
+    public LocalDateTime getArrivalReportedAt() { return arrivalReportedAt; }
+    public void setArrivalReportedAt(LocalDateTime arrivalReportedAt) { this.arrivalReportedAt = arrivalReportedAt; }
+    public String getArrivalReportedBy() { return arrivalReportedBy; }
+    public void setArrivalReportedBy(String arrivalReportedBy) { this.arrivalReportedBy = arrivalReportedBy; }
+    public LocalDateTime getArrivalConfirmedAt() { return arrivalConfirmedAt; }
+    public void setArrivalConfirmedAt(LocalDateTime arrivalConfirmedAt) { this.arrivalConfirmedAt = arrivalConfirmedAt; }
+    public String getArrivalConfirmedBy() { return arrivalConfirmedBy; }
+    public void setArrivalConfirmedBy(String arrivalConfirmedBy) { this.arrivalConfirmedBy = arrivalConfirmedBy; }
     public boolean isOverrideUnavailable() { return overrideUnavailable; }
     public void setOverrideUnavailable(boolean overrideUnavailable) { this.overrideUnavailable = overrideUnavailable; }
     public String getCreatedBy() { return createdBy; }

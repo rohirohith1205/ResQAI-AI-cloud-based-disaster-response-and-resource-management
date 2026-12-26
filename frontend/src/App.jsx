@@ -15,12 +15,12 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard"))
 const ReportDisaster = lazy(() => import("./pages/ReportDisaster"))
 const DisasterList = lazy(() => import("./pages/DisasterList"))
 const DisasterDetail = lazy(() => import("./pages/DisasterDetail"))
-const AIInsights = lazy(() => import("./pages/AIInsights"))
 const MapPage = lazy(() => import("./pages/MapPage"))
 const DroneMonitoring = lazy(() => import("./pages/DroneMonitoring"))
 const HospitalManagement = lazy(() => import("./pages/HospitalManagement"))
 const ShelterManagement = lazy(() => import("./pages/ShelterManagement"))
 const VolunteerManagement = lazy(() => import("./pages/VolunteerManagement"))
+const NGOCoordination = lazy(() => import("./pages/NGOCoordination"))
 const ResourceManagement = lazy(() => import("./pages/ResourceManagement"))
 const NotificationCenter = lazy(() => import("./pages/NotificationCenter"))
 const AuditLogPage = lazy(() => import("./pages/AuditLogPage"))
@@ -33,6 +33,10 @@ const CaseStudyAnalysis = lazy(() => import("./pages/CaseStudyAnalysis"))
 const AdminControlCenter = lazy(() => import("./pages/AdminControlCenter"))
 const EmergencyOperationsCenter = lazy(() => import("./pages/EmergencyOperationsCenter"))
 const UserProfile = lazy(() => import("./pages/UserProfile"))
+const RescueManagerDashboard = lazy(() => import("./pages/RescueManagerDashboard"))
+const WarehouseManagerDashboard = lazy(() => import("./pages/WarehouseManagerDashboard"))
+const HospitalManagerDashboard = lazy(() => import("./pages/HospitalManagerDashboard"))
+const ShelterManagerDashboard = lazy(() => import("./pages/ShelterManagerDashboard"))
 
 function PageLoader() {
   return (
@@ -88,13 +92,16 @@ export default function App() {
       <Route path="/register" element={user ? <Navigate to="/dashboard" /> : lazyPage(<Register />)} />
 
       {/* Protected pages */}
-      <Route path="/dashboard" element={<ProtectedRoute permission="DASHBOARD_VIEW">{lazyPage(<UserDashboard />)}</ProtectedRoute>} />
+      <Route path="/dashboard" element={<ProtectedRoute permission="DASHBOARD_VIEW">{user?.role === "RESCUE_MANAGER" ? <Navigate to="/rescue-manager" replace /> : user?.role === "WAREHOUSE_MANAGER" ? <Navigate to="/warehouse-manager" replace /> : user?.role === "HOSPITAL_MANAGER" ? <Navigate to="/hospital-manager" replace /> : user?.role === "SHELTER_MANAGER" ? <Navigate to="/shelter-manager" replace /> : lazyPage(<UserDashboard />)}</ProtectedRoute>} />
+      <Route path="/rescue-manager/*" element={<ProtectedRoute permission="RESCUE_OPERATION_VIEW">{lazyPage(<RescueManagerDashboard />)}</ProtectedRoute>} />
+      <Route path="/warehouse-manager/*" element={<ProtectedRoute permission="RESOURCE_VIEW">{lazyPage(<WarehouseManagerDashboard />)}</ProtectedRoute>} />
+      <Route path="/hospital-manager/*" element={<ProtectedRoute permission="HOSPITAL_MANAGE" roles={["HOSPITAL_MANAGER", "ADMIN"]}>{lazyPage(<HospitalManagerDashboard />)}</ProtectedRoute>} />
+      <Route path="/shelter-manager/*" element={<ProtectedRoute permission="SHELTER_MANAGE" roles={["SHELTER_MANAGER", "ADMIN"]}>{lazyPage(<ShelterManagerDashboard />)}</ProtectedRoute>} />
       <Route path="/disasters" element={<ProtectedRoute permission="DISASTER_VIEW">{lazyPage(<DisasterList />)}</ProtectedRoute>} />
       <Route path="/disasters/:id" element={<ProtectedRoute permission="DISASTER_VIEW">{lazyPage(<DisasterDetail />)}</ProtectedRoute>} />
       <Route path="/report" element={<ProtectedRoute permission="DISASTER_CREATE">{lazyPage(<ReportDisaster />)}</ProtectedRoute>} />
       <Route path="/admin/disasters" element={<ProtectedRoute permission="DISASTER_VIEW">{lazyPage(<AdminDashboard />)}</ProtectedRoute>} />
       <Route path="/admin/eoc" element={<ProtectedRoute permission="SETTINGS_MANAGE">{lazyPage(<EmergencyOperationsCenter />)}</ProtectedRoute>} />
-      <Route path="/ai-insights" element={<ProtectedRoute permission="AI_VIEW">{lazyPage(<AIInsights />)}</ProtectedRoute>} />
       <Route path="/map" element={<ProtectedRoute permission="MAP_VIEW">{lazyPage(<MapPage />)}</ProtectedRoute>} />
       <Route path="/notifications" element={<ProtectedRoute permission="NOTIFICATION_VIEW">{lazyPage(<NotificationCenter />)}</ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute permission="PROFILE_VIEW">{lazyPage(<UserProfile />)}</ProtectedRoute>} />
@@ -104,6 +111,7 @@ export default function App() {
       <Route path="/hospitals" element={<ProtectedRoute permission="HOSPITAL_MANAGE">{lazyPage(<HospitalManagement />)}</ProtectedRoute>} />
       <Route path="/shelters" element={<ProtectedRoute permission="SHELTER_MANAGE">{lazyPage(<ShelterManagement />)}</ProtectedRoute>} />
       <Route path="/volunteers" element={<ProtectedRoute permission="VOLUNTEER_MANAGE">{lazyPage(<VolunteerManagement />)}</ProtectedRoute>} />
+      <Route path="/ngo-coordination" element={<ProtectedRoute permission="VOLUNTEER_VIEW">{lazyPage(<NGOCoordination />)}</ProtectedRoute>} />
       <Route path="/resources" element={<ProtectedRoute permission="RESOURCE_VIEW">{lazyPage(<ResourceManagement />)}</ProtectedRoute>} />
       <Route path="/users" element={<ProtectedRoute permission="USER_MANAGE">{lazyPage(<UserManagement />)}</ProtectedRoute>} />
       <Route path="/rescue-teams" element={<ProtectedRoute permission="RESCUE_TEAM_MANAGE">{lazyPage(<RescueTeamManagement />)}</ProtectedRoute>} />

@@ -1,9 +1,11 @@
 package com.disaster.service;
 
 import com.disaster.dto.RescueTeamDTO;
+import com.disaster.dto.StatusUpdateRequest;
 import com.disaster.dto.TeamAvailabilityDTO;
 import com.disaster.dto.TeamMemberDTO;
 import com.disaster.entity.Disaster;
+import com.disaster.entity.DisasterStatus;
 import com.disaster.entity.RescueEquipment;
 import com.disaster.entity.RescueMission;
 import com.disaster.entity.RescueTeam;
@@ -133,7 +135,7 @@ public class RescueTeamServiceImpl implements RescueTeamService {
 
     @Override
     @Transactional
-    public RescueTeamDTO assignToDisaster(Long teamId, Long disasterId) {
+    public RescueTeamDTO assignToDisaster(Long teamId, Long disasterId, String actor) {
         RescueTeam team = findTeam(teamId);
         Disaster disaster = disasterRepository.findById(disasterId)
                 .orElseThrow(() -> new ResourceNotFoundException("Disaster not found with id: " + disasterId));
@@ -147,7 +149,13 @@ public class RescueTeamServiceImpl implements RescueTeamService {
         team.setDeployedAt(LocalDateTime.now());
         team.setReturnedAt(null);
         RescueTeamDTO saved = RescueTeamDTO.fromEntity(rescueTeamRepository.save(team));
-        disasterService.recordAssignment(disasterId, team, "system", "ASSIGNED");
+        disasterService.recordAssignment(disasterId, team, actor, "ASSIGNED");
+        if (disaster.getStatus() == DisasterStatus.PENDING || disaster.getStatus() == DisasterStatus.VERIFIED) {
+            StatusUpdateRequest statusUpdate = new StatusUpdateRequest();
+            statusUpdate.setStatus(DisasterStatus.IN_PROGRESS);
+            statusUpdate.setComment("Rescue team " + team.getTeamName() + " assigned");
+            disasterService.updateStatus(disasterId, statusUpdate, actor);
+        }
         return saved;
     }
 

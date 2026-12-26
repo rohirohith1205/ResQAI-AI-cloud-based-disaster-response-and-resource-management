@@ -1,6 +1,7 @@
 package com.disaster.repository;
 
 import com.disaster.entity.Disaster;
+import com.disaster.entity.DisasterStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -27,4 +28,9 @@ public interface DisasterRepository extends JpaRepository<Disaster, Long>, JpaSp
     @Override
     @EntityGraph(attributePaths = "user")
     Page<Disaster> findAll(Specification<Disaster> spec, Pageable pageable);
+
+    @EntityGraph(attributePaths = "user")
+    List<Disaster> findByStatusInOrderByDateDesc(List<DisasterStatus> statuses);
+
+    long countByStatusIn(List<DisasterStatus> statuses);
 }

@@ -1,3 +1,4 @@
+
 import { Box } from '@mui/material'
 import SectionCard from './SectionCard'
 
@@ -6,8 +7,23 @@ export default function ChartCard({ title, subtitle, children, height = 230, sx 
     <SectionCard
       title={title}
       subtitle={subtitle}
-      sx={{ height: '100%', display: 'flex', flexDirection: 'column', ...sx }}
-      contentSx={{ pt: 0.5, pb: 1, px: 1.5, flex: 1, display: 'flex', flexDirection: 'column', '&:last-child': { pb: 1 }, ...contentSx }}
+      sx={{
+        height: 'auto',
+        alignSelf: 'start',
+        display: 'flex',
+        flexDirection: 'column',
+        ...sx
+      }}
+      contentSx={{
+        pt: 0.5,
+        pb: 1,
+        px: 1.5,
+        flex: '0 0 auto',
+        display: 'flex',
+        flexDirection: 'column',
+        '&:last-child': { pb: 1 },
+        ...contentSx
+      }}
       {...rest}
     >
       <Box
@@ -16,7 +32,7 @@ export default function ChartCard({ title, subtitle, children, height = 230, sx 
           height,
           minHeight: height,
           position: 'relative',
-          flex: 1,
+          flex: '0 0 auto',
           '& .recharts-responsive-container': {
             width: '100% !important',
             height: '100% !important',

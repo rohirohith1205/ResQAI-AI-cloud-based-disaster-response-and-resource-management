@@ -1,6 +1,7 @@
 package com.disaster.controller;
 
 import com.disaster.dto.AuditLogDTO;
+import com.disaster.dto.PageResponse;
 import com.disaster.service.AuditService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -20,6 +21,13 @@ public class AuditLogController {
     @GetMapping
     public ResponseEntity<List<AuditLogDTO>> getAll() {
         return ResponseEntity.ok(auditService.getAll());
+    }
+
+    @GetMapping("/paged")
+    public ResponseEntity<PageResponse<AuditLogDTO>> getPaged(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "50") int size) {
+        return ResponseEntity.ok(auditService.getPaged(page, size));
     }
     
     @GetMapping("/user/{username}")

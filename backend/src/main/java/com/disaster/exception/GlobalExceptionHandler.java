@@ -3,10 +3,15 @@ package com.disaster.exception;
 import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.QueryTimeoutException;
+import org.springframework.dao.TransientDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.security.access.AccessDeniedException;
@@ -144,16 +149,63 @@ public class GlobalExceptionHandler {
                 .body(error("HTTP method " + ex.getMethod() + " is not supported for this endpoint"));
     }
 
+    @ExceptionHandler({
+            CannotGetJdbcConnectionException.class,
+            DataAccessResourceFailureException.class,
+            TransientDataAccessException.class,
+            QueryTimeoutException.class
+    })
+    public ResponseEntity<Map<String, String>> handleTransientDbFailure(DataAccessException ex) {
+        Throwable root = rootCause(ex);
+        log.error("Temporary database failure [{} -> {}]: {}",
+                ex.getClass().getSimpleName(),
+                root.getClass().getSimpleName(),
+                root.getMessage(),
+                ex);
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(error("Database temporarily unavailable. Please retry in a moment."));
+    }
+
+    @ExceptionHandler(DataAccessException.class)
+    public ResponseEntity<Map<String, String>> handleDataAccess(DataAccessException ex) {
+        Throwable root = rootCause(ex);
+        log.error("Database access error [{} -> {}]: {}",
+                ex.getClass().getSimpleName(),
+                root.getClass().getSimpleName(),
+                root.getMessage(),
+                ex);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(error("A database error occurred. Please try again."));
+    }
+
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<Map<String, String>> handleRuntime(RuntimeException ex) {
-        log.error("Unhandled runtime exception", ex);
+        Throwable root = rootCause(ex);
+        log.error("Unhandled runtime exception [{} -> {}]: {}",
+                ex.getClass().getSimpleName(),
+                root.getClass().getSimpleName(),
+                root.getMessage(),
+                ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error(INTERNAL_ERROR));
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleGeneric(Exception ex) {
-        log.error("Unhandled exception", ex);
+        Throwable root = rootCause(ex);
+        log.error("Unhandled exception [{} -> {}]: {}",
+                ex.getClass().getSimpleName(),
+                root.getClass().getSimpleName(),
+                root.getMessage(),
+                ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error(INTERNAL_ERROR));
+    }
+
+    private Throwable rootCause(Throwable ex) {
+        Throwable curr = ex;
+        while (curr.getCause() != null && curr.getCause() != curr) {
+            curr = curr.getCause();
+        }
+        return curr;
     }
 
     private Map<String, String> error(String message) {

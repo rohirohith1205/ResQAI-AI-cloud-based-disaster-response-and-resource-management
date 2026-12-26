@@ -1,4 +1,4 @@
-﻿import { Navigate, useLocation } from "react-router-dom"
+import { Navigate, useLocation } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
 
 /**
@@ -7,7 +7,7 @@ import { useAuth } from "../context/AuthContext"
  * - adminOnly and not ADMIN   -> redirect to /dashboard
  * - permission required but not granted -> redirect to /dashboard
  */
-export default function ProtectedRoute({ children, adminOnly = false, permission = null }) {
+export default function ProtectedRoute({ children, adminOnly = false, permission = null, roles = null }) {
   const { user, loading, hasPermission } = useAuth()
   const location = useLocation()
 
@@ -22,6 +22,7 @@ export default function ProtectedRoute({ children, adminOnly = false, permission
 
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />
   if (adminOnly && user.role !== "ADMIN") return <Navigate to="/dashboard" replace />
+  if (Array.isArray(roles) && !roles.includes(user.role)) return <Navigate to="/dashboard" replace />
   if (permission && !hasPermission(permission)) return <Navigate to="/dashboard" replace />
 
   return children

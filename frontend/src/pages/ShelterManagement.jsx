@@ -340,7 +340,7 @@ export default function ShelterManagement() {
   return (
     <Box sx={{ display: 'flex' }}>
       <Sidebar />
-      <Box component="main" sx={{ flex: 1, p: { xs: 1.5, md: 2.25 }, backgroundColor: 'background.default', minHeight: '100vh' }}>
+      <Box component="main" sx={{ flex: 1, p: { xs: 1.5, md: 2.25 }, backgroundColor: 'background.default' }}>
         <PageHeader
           title="Shelter Facilities & Management"
           subtitle="Manage municipal emergency shelters, live occupancy, supply reserves, and utility readiness"
@@ -371,16 +371,17 @@ export default function ShelterManagement() {
         <SectionCard
           title="Shelter Geospatial Overview"
           subtitle={`Interactive map showing ${locations.length} emergency shelter locations across India`}
-          sx={{ mb: 2 }}
+          sx={{ mb: 1.5, height: 'auto', alignSelf: 'start' }}
           contentSx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}
         >
-          <MapView locations={locations} center={mapCenter} zoom={mapZoom} height="300px" />
+          <MapView locations={locations} center={mapCenter} zoom={mapZoom} height="600px" />
         </SectionCard>
 
         {/* Shelter Directory & Filter Bar */}
         <SectionCard
           title="Shelters Directory"
           subtitle={`${filteredShelters.length} shelter records found · Click any shelter row to inspect live operational details`}
+          sx={{ height: 'auto' }}
         >
           {/* Filter Bar */}
           <Paper sx={{ p: 1.5, mb: 2, borderRadius: 2, backgroundColor: 'background.paper', border: '1px solid', borderColor: 'divider' }}>

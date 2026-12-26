@@ -3,6 +3,7 @@ package com.disaster.service;
 import com.disaster.dto.FireStationStatsDTO;
 import com.disaster.entity.FireStation;
 import com.disaster.repository.FireStationRepository;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -76,6 +77,7 @@ public class FireStationService {
         return new FireStationStatsDTO(totalStations, totalEngines, availEngines, unavailable);
     }
 
+    @Cacheable("fireStationStates")
     public List<String> getDistinctStates() {
         return fireStationRepository.findAll().stream()
                 .map(FireStation::getState)
@@ -87,6 +89,7 @@ public class FireStationService {
                 .collect(Collectors.toList());
     }
 
+    @Cacheable("fireStationCities")
     public List<String> getDistinctCities() {
         return fireStationRepository.findAll().stream()
                 .map(FireStation::getCity)

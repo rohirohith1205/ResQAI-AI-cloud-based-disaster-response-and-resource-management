@@ -1,11 +1,13 @@
 package com.disaster.controller;
 
 import com.disaster.dto.*;
+import com.disaster.entity.Role;
 import com.disaster.security.UserDetailsImpl;
 import com.disaster.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -69,7 +71,14 @@ public class UserController {
 
     @PutMapping("/{id}/role")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Void> changeRole(@PathVariable Long id, @RequestBody Map<String, String> body) {
+    public ResponseEntity<Void> changeRole(@PathVariable Long id, @RequestBody Map<String, String> body,
+                                           @AuthenticationPrincipal UserDetailsImpl actor) {
+        UserDTO target = userService.getUserById(id);
+        if (actor != null && actor.getRole() == Role.ADMIN
+                && actor.getUsername().equals(target.getUsername())
+                && !Role.ADMIN.name().equalsIgnoreCase(body.get("role"))) {
+            throw new AccessDeniedException("You cannot change your own Admin role");
+        }
         userService.changeUserRole(id, body.get("role"));
         return ResponseEntity.ok().build();
     }

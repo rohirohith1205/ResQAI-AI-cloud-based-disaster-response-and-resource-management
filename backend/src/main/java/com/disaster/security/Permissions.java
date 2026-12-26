@@ -46,8 +46,15 @@ public final class Permissions {
     public static final String VOLUNTEER_MANAGE = "VOLUNTEER_MANAGE";
     public static final String RESOURCE_VIEW = "RESOURCE_VIEW";
     public static final String RESOURCE_MANAGE = "RESOURCE_MANAGE";
+    public static final String WAREHOUSE_VIEW = "WAREHOUSE_VIEW";
+    public static final String WAREHOUSE_MANAGE = "WAREHOUSE_MANAGE";
     public static final String DRONE_VIEW = "DRONE_VIEW";
     public static final String DRONE_MANAGE = "DRONE_MANAGE";
     public static final String RESCUE_TEAM_VIEW = "RESCUE_TEAM_VIEW";
     public static final String RESCUE_TEAM_MANAGE = "RESCUE_TEAM_MANAGE";
+    public static final String RESCUE_OPERATION_VIEW = "RESCUE_OPERATION_VIEW";
+    public static final String RESCUE_OPERATION_UPDATE = "RESCUE_OPERATION_UPDATE";
+    public static final String RESOURCE_REQUEST_VIEW = "RESOURCE_REQUEST_VIEW";
+    public static final String RESOURCE_REQUEST_CREATE = "RESOURCE_REQUEST_CREATE";
+    public static final String RESOURCE_REQUEST_MANAGE = "RESOURCE_REQUEST_MANAGE";
 }

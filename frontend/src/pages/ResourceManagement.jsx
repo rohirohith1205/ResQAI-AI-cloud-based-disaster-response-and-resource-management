@@ -352,7 +352,7 @@ export default function ResourceManagement() {
               <SectionCard
                 title="Resource Catalogue Stock Breakdown"
                 subtitle="Calculated non-overlapping totals across all regional warehouses (Available = Total - Reserved - Assigned)"
-                sx={{ mb: 3 }}
+                sx={{ mb: 3,height: 'auto', alignSelf: 'start' }}
               >
                 <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: 2 }}>
                   {inventoryStats.resourceSummaries.map((cat) => {
@@ -397,6 +397,7 @@ export default function ResourceManagement() {
             <SectionCard
               title="Warehouse Stock Records"
               subtitle={`${inventoryList.length} stock line items found in database`}
+              sx={{ height: 'auto' }}
             >
               {/* Filter Bar */}
               <Paper sx={{ p: 2, mb: 3, borderRadius: 2, backgroundColor: 'background.paper', border: '1px solid', borderColor: 'divider' }}>
@@ -621,15 +622,16 @@ export default function ResourceManagement() {
             <SectionCard
               title="Regional Warehouses Geospatial Distribution"
               subtitle={`Interactive map showing ${warehouseLocations.length} warehouse locations across India`}
-              sx={{ mb: 3 }}
+              sx={{ mb: 3, height: 'auto', alignSelf: 'start' }}
             >
-              <MapView locations={warehouseLocations} center={mapCenter} zoom={mapZoom} height="360px" />
+              <MapView locations={warehouseLocations} center={mapCenter} zoom={mapZoom} height="500px" />
             </SectionCard>
 
             {/* Warehouse Directory */}
             <SectionCard
               title="Warehouses Directory"
               subtitle={`${warehouses.length} warehouse facilities registered in database`}
+              sx={{ height: 'auto' }}
             >
               {/* Filter Bar */}
               <Paper sx={{ p: 2, mb: 3, borderRadius: 2, backgroundColor: 'background.paper', border: '1px solid', borderColor: 'divider' }}>

@@ -12,14 +12,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 /**
- * Bootstrap for the {@code postgres} (production) profile.
+ * Bootstrap for the {@code postgres} profile.
  *
  * {@link DataSeeder} is deliberately excluded from the postgres profile, so a
- * freshly provisioned PostgreSQL database would otherwise contain zero users
- * and nobody — including the admin — could ever log in. This runner creates
- * the well-known demo accounts ONLY when the {@code users} table is completely
- * empty. It never touches, overwrites or repairs an existing production
- * database that already has users.
+ * freshly provisioned PostgreSQL database would otherwise contain zero users.
+ * This runner ensures the documented admin and rescue-manager demo accounts
+ * exist with their expected roles in the configured database.
  */
 @Component
 @Order(1)
@@ -38,15 +36,34 @@ public class PostgresAdminSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (userRepository.count() > 0) {
-            log.info("Postgres bootstrap skipped: users table already contains accounts.");
-            return;
-        }
-        log.warn("Postgres database has no users; creating bootstrap admin account (admin/admin123). "
-                + "Change this password immediately after first login.");
-        User admin = new User("admin", "admin@disaster.com",
-                passwordEncoder.encode("admin123"), Role.ADMIN);
-        userRepository.save(admin);
-        log.info("Postgres bootstrap admin created with role {}", admin.getRole());
+        ensureAccount("admin", "admin@disaster.com", "admin123", Role.ADMIN, false);
+        ensureAccount("rescue", "rescue@disaster.com", "rescue123", Role.RESCUE_MANAGER, true);
+        ensureAccount("warehouse", "warehouse@disaster.com", "warehouse123", Role.WAREHOUSE_MANAGER, true);
+        ensureAccount("hospital_manager", "hospital.manager@disaster.com", "hospital123", Role.HOSPITAL_MANAGER, true);
+        ensureAccount("shelter_manager", "shelter.manager@disaster.com", "shelter123", Role.SHELTER_MANAGER, true);
+        log.warn("Demo accounts enabled for the postgres profile. Change demo passwords before production use.");
+    }
+
+    private User ensureAccount(String username, String email, String rawPassword, Role role, boolean resetPassword) {
+        return userRepository.findByUsername(username).map(existing -> {
+            boolean changed = false;
+            boolean roleChanged = existing.getRole() != role;
+            if (roleChanged) {
+                existing.setRole(role);
+                changed = true;
+                log.warn("Bootstrap account '{}' role corrected to {}.", username, role);
+            }
+            if (resetPassword && roleChanged && !passwordEncoder.matches(rawPassword, existing.getPassword())) {
+                existing.setPassword(passwordEncoder.encode(rawPassword));
+                changed = true;
+                log.warn("Bootstrap password reset for demo account '{}'.", username);
+            }
+            return changed ? userRepository.save(existing) : existing;
+        }).orElseGet(() -> {
+            User created = new User(username, email, passwordEncoder.encode(rawPassword), role);
+            User saved = userRepository.save(created);
+            log.warn("Created demo account '{}' with role {}. Change its password before production use.", username, role);
+            return saved;
+        });
     }
 }

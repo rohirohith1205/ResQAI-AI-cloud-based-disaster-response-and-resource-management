@@ -67,6 +67,59 @@ class RbacServiceTest {
     }
 
     @Test
+    void rescueManagerCanUpdateOperationsButCannotAssignTeamsOrProcessRequests() {
+        UserDetailsImpl manager = user(Role.RESCUE_MANAGER);
+        assertTrue(rbacService.hasPermission(manager, RESCUE_OPERATION_VIEW));
+        assertTrue(rbacService.hasPermission(manager, RESCUE_OPERATION_UPDATE));
+        assertTrue(rbacService.hasPermission(manager, RESOURCE_REQUEST_CREATE));
+        assertFalse(rbacService.hasPermission(manager, RESCUE_TEAM_MANAGE));
+        assertFalse(rbacService.hasPermission(manager, RESOURCE_REQUEST_MANAGE));
+        assertFalse(rbacService.hasPermission(manager, DISASTER_UPDATE));
+    }
+
+    @Test
+    void warehouseManagerCanManageWarehousesAndStockAndProcessRequests() {
+        UserDetailsImpl wm = user(Role.WAREHOUSE_MANAGER);
+        assertTrue(rbacService.hasPermission(wm, WAREHOUSE_VIEW));
+        assertTrue(rbacService.hasPermission(wm, WAREHOUSE_MANAGE));
+        assertTrue(rbacService.hasPermission(wm, RESOURCE_VIEW));
+        assertTrue(rbacService.hasPermission(wm, RESOURCE_MANAGE));
+        assertTrue(rbacService.hasPermission(wm, RESOURCE_REQUEST_VIEW));
+        assertTrue(rbacService.hasPermission(wm, RESOURCE_REQUEST_MANAGE));
+        assertFalse(rbacService.hasPermission(wm, DISASTER_CREATE));
+        assertFalse(rbacService.hasPermission(wm, RESCUE_TEAM_MANAGE));
+        assertFalse(rbacService.hasPermission(wm, RESCUE_OPERATION_UPDATE));
+        assertFalse(rbacService.hasPermission(wm, HOSPITAL_MANAGE));
+        assertFalse(rbacService.hasPermission(wm, SHELTER_MANAGE));
+    }
+
+    @Test
+    void hospitalManagerIsScopedToHospitalsAndSupplyRequests() {
+        UserDetailsImpl hm = user(Role.HOSPITAL_MANAGER);
+        assertTrue(rbacService.hasPermission(hm, HOSPITAL_VIEW));
+        assertTrue(rbacService.hasPermission(hm, HOSPITAL_MANAGE));
+        assertTrue(rbacService.hasPermission(hm, RESOURCE_REQUEST_VIEW));
+        assertTrue(rbacService.hasPermission(hm, RESOURCE_REQUEST_CREATE));
+        assertFalse(rbacService.hasPermission(hm, SHELTER_VIEW));
+        assertFalse(rbacService.hasPermission(hm, WAREHOUSE_VIEW));
+        assertFalse(rbacService.hasPermission(hm, RESOURCE_REQUEST_MANAGE));
+        assertFalse(rbacService.hasPermission(hm, USER_MANAGE));
+    }
+
+    @Test
+    void shelterManagerIsScopedToSheltersAndSupplyRequests() {
+        UserDetailsImpl sm = user(Role.SHELTER_MANAGER);
+        assertTrue(rbacService.hasPermission(sm, SHELTER_VIEW));
+        assertTrue(rbacService.hasPermission(sm, SHELTER_MANAGE));
+        assertTrue(rbacService.hasPermission(sm, RESOURCE_REQUEST_VIEW));
+        assertTrue(rbacService.hasPermission(sm, RESOURCE_REQUEST_CREATE));
+        assertFalse(rbacService.hasPermission(sm, HOSPITAL_VIEW));
+        assertFalse(rbacService.hasPermission(sm, WAREHOUSE_VIEW));
+        assertFalse(rbacService.hasPermission(sm, RESOURCE_REQUEST_MANAGE));
+        assertFalse(rbacService.hasPermission(sm, USER_MANAGE));
+    }
+
+    @Test
     void nonUserPrincipalIsDenied() {
         assertFalse(rbacService.hasPermission(new Object(), DISASTER_VIEW));
         assertFalse(rbacService.hasPermission(null, DISASTER_VIEW));

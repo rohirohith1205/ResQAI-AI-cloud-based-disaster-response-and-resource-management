@@ -12,7 +12,7 @@ public interface RescueTeamService {
     RescueTeamDTO createTeam(RescueTeamDTO dto);
     RescueTeamDTO updateTeam(Long id, RescueTeamDTO dto);
     void deleteTeam(Long id);
-    RescueTeamDTO assignToDisaster(Long teamId, Long disasterId);
+    RescueTeamDTO assignToDisaster(Long teamId, Long disasterId, String actor);
     RescueTeamDTO updateTeamStatus(Long teamId, String status);
     List<RescueTeamDTO> getTeamsByStatus(String status);
     List<RescueTeamDTO> getTeamsByDisaster(Long disasterId);

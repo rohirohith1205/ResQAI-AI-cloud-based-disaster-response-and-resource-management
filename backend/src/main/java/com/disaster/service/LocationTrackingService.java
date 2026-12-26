@@ -26,8 +26,9 @@ import java.util.concurrent.ThreadLocalRandom;
 public class LocationTrackingService {
 
     private static final DateTimeFormatter TS = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
-    private static final List<String> ACTIVE_DISASTER_STATUSES =
-            List.of("PENDING", "VERIFIED", "ASSIGNED", "RESOURCES_DISPATCHED", "IN_PROGRESS");
+    private static final List<DisasterStatus> ACTIVE_DISASTER_STATUS_ENUMS =
+            List.of(DisasterStatus.PENDING, DisasterStatus.VERIFIED, DisasterStatus.ASSIGNED,
+                    DisasterStatus.RESOURCES_DISPATCHED, DisasterStatus.IN_PROGRESS);
 
     private final DroneRepository droneRepository;
     private final VolunteerRepository volunteerRepository;
@@ -125,15 +126,11 @@ public class LocationTrackingService {
     @Transactional(readOnly = true)
     public List<LocationDTO> getLocationsSnapshot() {
         List<LocationDTO> locations = new ArrayList<>();
-        for (Disaster disaster : disasterRepository.findAllByOrderByDateDesc()) {
-            if (ACTIVE_DISASTER_STATUSES.contains(disaster.getStatus() != null ? disaster.getStatus().name() : "")) {
-                locations.add(toDisasterLocation(disaster));
-            }
+        for (Disaster disaster : disasterRepository.findByStatusInOrderByDateDesc(ACTIVE_DISASTER_STATUS_ENUMS)) {
+            locations.add(toDisasterLocation(disaster));
         }
-        for (Drone d : droneRepository.findAll()) {
-            if (d.getStatus() == DroneStatus.IN_MISSION) {
-                locations.add(toDroneLocation(d));
-            }
+        for (Drone d : droneRepository.findByStatus(DroneStatus.IN_MISSION)) {
+            locations.add(toDroneLocation(d));
         }
         for (RescueTeam team : rescueTeamRepository.findByStatus("ON_MISSION")) {
             if (team.getLastLocationUpdateAt() != null && team.getLatitude() != 0) {
@@ -189,23 +186,21 @@ public class LocationTrackingService {
     @Transactional(readOnly = true)
     public MonitoringOverviewDTO getOverview() {
         List<LocationDTO> locations = getAllLocations();
-        List<Disaster> disasters = disasterRepository.findAllByOrderByDateDesc();
 
         MonitoringOverviewDTO dto = new MonitoringOverviewDTO();
         dto.setLocations(locations);
-        dto.setDisasters(disasters.size());
-        dto.setActiveDisasters((int) disasters.stream()
-                .filter(d -> d.getStatus() != null && ACTIVE_DISASTER_STATUSES.contains(d.getStatus().name())).count());
-        dto.setDrones(droneRepository.findAll().size());
-        dto.setDronesInMission(droneRepository.findByStatus(DroneStatus.IN_MISSION).size());
-        dto.setHospitals(hospitalRepository.findAll().size());
-        dto.setShelters(shelterRepository.findAll().size());
-        dto.setVolunteers(volunteerRepository.findAll().size());
-        dto.setVolunteersAvailable(volunteerRepository.findByAvailableTrue().size());
-        dto.setResources(resourceRepository.findAll().size());
-        dto.setTeams(rescueTeamRepository.findAll().size());
-        dto.setTeamsAvailable(rescueTeamRepository.findByStatus("AVAILABLE").size());
-        dto.setVehicles(rescueVehicleRepository.findAll().size());
+        dto.setDisasters((int) disasterRepository.count());
+        dto.setActiveDisasters((int) disasterRepository.countByStatusIn(ACTIVE_DISASTER_STATUS_ENUMS));
+        dto.setDrones((int) droneRepository.count());
+        dto.setDronesInMission((int) droneRepository.countByStatus(DroneStatus.IN_MISSION));
+        dto.setHospitals((int) hospitalRepository.count());
+        dto.setShelters((int) shelterRepository.count());
+        dto.setVolunteers((int) volunteerRepository.count());
+        dto.setVolunteersAvailable((int) volunteerRepository.countByAvailableTrue());
+        dto.setResources((int) resourceRepository.count());
+        dto.setTeams((int) rescueTeamRepository.count());
+        dto.setTeamsAvailable((int) rescueTeamRepository.countByStatus("AVAILABLE"));
+        dto.setVehicles((int) rescueVehicleRepository.count());
         dto.setUpdatedAt(LocalDateTime.now().format(TS));
         return dto;
     }
@@ -303,7 +298,7 @@ public class LocationTrackingService {
 
     private List<LocationDTO> buildVolunteerLocations() {
         List<LocationDTO> out = new ArrayList<>();
-        for (Volunteer v : volunteerRepository.findAll()) {
+        for (Volunteer v : volunteerRepository.findAllWithAssignedDisaster()) {
             if (v.getLatitude() == 0 && v.getLongitude() == 0) continue;
             LocationDTO loc = base(v, "VOLUNTEER", v.getName(), v.getLatitude(), v.getLongitude(),
                     v.isAvailable() ? "AVAILABLE" : "DEPLOYED",

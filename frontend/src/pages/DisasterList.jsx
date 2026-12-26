@@ -424,7 +424,23 @@ export default function DisasterList() {
 
             {/* Disaster Reports Table */}
             <TableContainer component={Paper} variant="outlined" sx={{ boxShadow: 'none' }}>
-              <Table size="small">
+              <Table 
+                size="small"
+                sx={{
+                  tableLayout: 'fixed',
+                  width: '100%',
+                  '& th:nth-of-type(1), & td:nth-of-type(1)': { width: '14.2857%' },
+                  '& th:nth-of-type(2), & td:nth-of-type(2)': { width: '12.5%' },
+                  '& th:nth-of-type(3), & td:nth-of-type(3)': {
+                    width: '41.0714%',
+                    whiteSpace: 'normal',
+                    overflowWrap: 'anywhere',
+                  },
+                  '& th:nth-of-type(4), & td:nth-of-type(4)': { width: '10.7143%' },
+                  '& th:nth-of-type(5), & td:nth-of-type(5)': { width: '10.7143%' },
+                  '& th:nth-of-type(6), & td:nth-of-type(6)': { width: '10.7143%' },
+                }}
+              >
                 <TableHead>
                   <TableRow>
                     <TableCell>Incident ID</TableCell>

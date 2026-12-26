@@ -16,6 +16,7 @@ public class WarehouseStockDTO {
     private long reservedQuantity;
     private long assignedQuantity;
     private long availableQuantity;
+    private long minStockLevel;
     private LocalDateTime lastUpdated;
     private boolean lowStock;
 
@@ -25,6 +26,14 @@ public class WarehouseStockDTO {
                              Long resourceId, String resourceName, String category, String unit,
                              long totalQuantity, long reservedQuantity, long assignedQuantity,
                              long availableQuantity, LocalDateTime lastUpdated, boolean lowStock) {
+        this(id, warehouseId, warehouseName, city, state, resourceId, resourceName, category, unit,
+             totalQuantity, reservedQuantity, assignedQuantity, availableQuantity, 50, lastUpdated, lowStock);
+    }
+
+    public WarehouseStockDTO(Long id, Long warehouseId, String warehouseName, String city, String state,
+                             Long resourceId, String resourceName, String category, String unit,
+                             long totalQuantity, long reservedQuantity, long assignedQuantity,
+                             long availableQuantity, long minStockLevel, LocalDateTime lastUpdated, boolean lowStock) {
         this.id = id;
         this.warehouseId = warehouseId;
         this.warehouseName = warehouseName;
@@ -38,6 +47,7 @@ public class WarehouseStockDTO {
         this.reservedQuantity = reservedQuantity;
         this.assignedQuantity = assignedQuantity;
         this.availableQuantity = availableQuantity;
+        this.minStockLevel = minStockLevel;
         this.lastUpdated = lastUpdated;
         this.lowStock = lowStock;
     }
@@ -80,6 +90,9 @@ public class WarehouseStockDTO {
 
     public long getAvailableQuantity() { return availableQuantity; }
     public void setAvailableQuantity(long availableQuantity) { this.availableQuantity = availableQuantity; }
+
+    public long getMinStockLevel() { return minStockLevel; }
+    public void setMinStockLevel(long minStockLevel) { this.minStockLevel = minStockLevel; }
 
     public LocalDateTime getLastUpdated() { return lastUpdated; }
     public void setLastUpdated(LocalDateTime lastUpdated) { this.lastUpdated = lastUpdated; }

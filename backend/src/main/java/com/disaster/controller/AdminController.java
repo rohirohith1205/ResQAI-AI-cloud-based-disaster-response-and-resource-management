@@ -7,6 +7,7 @@ import com.disaster.repository.*;
 import com.disaster.service.SystemSettingService;
 import com.disaster.service.UserService;
 import com.disaster.service.WebSocketSessionService;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -134,10 +135,11 @@ public class AdminController {
         dto.setSystemHealthStatus(systemSettingService.getSystemHealth().get("status").toString());
 
         // Feeds
-        dto.setRecentActivities(auditLogRepository.findAllByOrderByTimestampDesc().stream()
-                .limit(12).map(AuditLogDTO::fromEntity).toList());
-        dto.setRecentNotifications(notificationRepository.findAllByOrderByCreatedAtDesc().stream()
-                .limit(12).map(NotificationDTO::fromEntity).toList());
+        PageRequest top12 = PageRequest.of(0, 12);
+        dto.setRecentActivities(auditLogRepository.findLatest(top12).stream()
+                .map(AuditLogDTO::fromEntity).toList());
+        dto.setRecentNotifications(notificationRepository.findLatest(top12).stream()
+                .map(NotificationDTO::fromEntity).toList());
 
         return ResponseEntity.ok(dto);
     }
@@ -148,10 +150,8 @@ public class AdminController {
 
     @GetMapping("/notifications")
     public ResponseEntity<Map<String, Object>> getNotifications() {
-        List<Notification> latest = notificationRepository.findAllByOrderByCreatedAtDesc().stream()
-                .limit(10).toList();
-        long unread = notificationRepository.findAll().stream()
-                .filter(n -> !n.isRead()).count();
+        List<Notification> latest = notificationRepository.findLatest(PageRequest.of(0, 10));
+        long unread = notificationRepository.countByReadFalse();
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("unread", unread);
         result.put("notifications", latest.stream().map(NotificationDTO::fromEntity).toList());

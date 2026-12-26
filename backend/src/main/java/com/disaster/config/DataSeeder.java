@@ -73,7 +73,10 @@ public class DataSeeder implements CommandLineRunner {
         User police = createUserIfMissing("police", "police@disaster.com", "police123", Role.POLICE);
         User fire = createUserIfMissing("fire", "fire@disaster.com", "fire123", Role.FIRE_DEPARTMENT);
         User hospital = createUserIfMissing("hospital", "hospital@disaster.com", "hospital123", Role.HOSPITAL_STAFF);
-        User rescue = createUserIfMissing("rescue", "rescue@disaster.com", "rescue123", Role.RESCUE_TEAM);
+        User rescue = createUserIfMissing("rescue", "rescue@disaster.com", "rescue123", Role.RESCUE_MANAGER);
+        User warehouse = createUserIfMissing("warehouse", "warehouse@disaster.com", "warehouse123", Role.WAREHOUSE_MANAGER);
+        User hospitalManager = createUserIfMissing("hospital_manager", "hospital.manager@disaster.com", "hospital123", Role.HOSPITAL_MANAGER);
+        User shelterManager = createUserIfMissing("shelter_manager", "shelter.manager@disaster.com", "shelter123", Role.SHELTER_MANAGER);
         User volunteer = createUserIfMissing("volunteer", "volunteer@disaster.com", "volunteer123", Role.VOLUNTEER_COORDINATOR);
         User ngo = createUserIfMissing("ngo", "ngo@disaster.com", "ngo123", Role.NGO_COORDINATOR);
 
@@ -132,19 +135,6 @@ public class DataSeeder implements CommandLineRunner {
         shelterRepository.save(Shelter.builder().name("Convention Center Shelter").capacity(1000).occupancy(400)
             .foodAvailable(true).waterAvailable(false).medicalKits(200).powerAvailable(true)
             .contact("9876543212").latitude(13.0850).longitude(80.2730).address("Chennai").build());
-
-        // Volunteers
-        Volunteer v1 = new Volunteer(); v1.setName("Rahul Sharma"); v1.setEmail("rahul@example.com");
-        v1.setPhone("9876543213"); v1.setSkills("First Aid, Rescue"); v1.setAvailable(true);
-        v1.setLatitude(19.0820); v1.setLongitude(72.8820); volunteerRepository.save(v1);
-
-        Volunteer v2 = new Volunteer(); v2.setName("Priya Patel"); v2.setEmail("priya@example.com");
-        v2.setPhone("9876543214"); v2.setSkills("Medical, Nursing"); v2.setAvailable(true);
-        v2.setLatitude(26.1490); v2.setLongitude(91.7410); volunteerRepository.save(v2);
-
-        Volunteer v3 = new Volunteer(); v3.setName("Arun Kumar"); v3.setEmail("arun@example.com");
-        v3.setPhone("9876543215"); v3.setSkills("Driving, Logistics"); v3.setAvailable(true);
-        v3.setLatitude(13.0870); v3.setLongitude(80.2750); volunteerRepository.save(v3);
 
         // Resources
         Resource r1 = new Resource(); r1.setResourceType(ResourceType.AMBULANCE); r1.setQuantity(10); r1.setAvailable(true);
@@ -255,12 +245,19 @@ public class DataSeeder implements CommandLineRunner {
     private User createUserIfMissing(String username, String email, String rawPassword, Role role) {
         return userRepository.findByUsername(username)
                 .map(existing -> {
+                    boolean changed = false;
                     if (!passwordEncoder.matches(rawPassword, existing.getPassword())) {
                         existing.setPassword(passwordEncoder.encode(rawPassword));
-                        userRepository.save(existing);
+                        changed = true;
                         log.warn("Demo account '{}' had a stale/mismatched password hash; "
                                 + "reset it to the documented demo password.", username);
                     }
+                    if (existing.getRole() != role) {
+                        existing.setRole(role);
+                        changed = true;
+                        log.warn("Demo account '{}' role corrected to {}.", username, role);
+                    }
+                    if (changed) userRepository.save(existing);
                     return existing;
                 })
                 .orElseGet(() -> {

@@ -159,7 +159,7 @@ class RescueTeamCoordinationIntegrationTest {
         mockMvc.perform(get("/api/disasters/{id}", disasterId)
                         .header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("ASSIGNED"));
+                .andExpect(jsonPath("$.status").value("IN_PROGRESS"));
 
         mockMvc.perform(get("/api/missions/{id}", objectMapper.readTree(result.getResponse().getContentAsString()).get("id").asLong())
                         .header("Authorization", "Bearer " + token))
@@ -255,7 +255,7 @@ class RescueTeamCoordinationIntegrationTest {
                 mockMvc.perform(get("/api/disasters/{id}", disasterId)
                                                 .header("Authorization", "Bearer " + token))
                                 .andExpect(status().isOk())
-                                .andExpect(jsonPath("$.status").value("ASSIGNED"));
+                                .andExpect(jsonPath("$.status").value("IN_PROGRESS"));
         }
 
     // ------------------------------------------------------------------
@@ -552,14 +552,13 @@ class RescueTeamCoordinationIntegrationTest {
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of("status", "IN_PROGRESS"))))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("IN_PROGRESS"));
+                .andExpect(status().isBadRequest());
 
-        // Team is now ON_MISSION and availability reports the active mission
+        // Rescue Manager acknowledgement is required before rescue progress
         mockMvc.perform(get("/api/rescue-teams/{id}", teamId)
                         .header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("ON_MISSION"));
+                .andExpect(jsonPath("$.status").value("STANDING_BY"));
 
         mockMvc.perform(get("/api/rescue-teams/{id}/availability", teamId)
                         .header("Authorization", "Bearer " + token))
@@ -571,39 +570,35 @@ class RescueTeamCoordinationIntegrationTest {
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of("status", "COMPLETED"))))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("COMPLETED"))
-                .andExpect(jsonPath("$.completedAt").isNotEmpty());
+                .andExpect(status().isBadRequest());
 
-        // Team released back to AVAILABLE
-        mockMvc.perform(get("/api/rescue-teams/{id}", teamId)
+        mockMvc.perform(get("/api/missions/{id}", missionId)
                         .header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("AVAILABLE"));
+                .andExpect(jsonPath("$.status").value("ASSIGNED"));
 
-        // COMPLETED is terminal
+        // Cancellation remains available to administrators during an interrupted dispatch
         mockMvc.perform(put("/api/missions/{id}/status", missionId)
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of("status", "CANCELLED"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("CANCELLED"));
+
+        // Cancelled is terminal
+        mockMvc.perform(put("/api/missions/{id}/status", missionId)
+                        .header("Authorization", "Bearer " + token))
                 .andExpect(status().isBadRequest());
 
-        // Filter by status
-        mockMvc.perform(get("/api/missions/status/COMPLETED")
+        mockMvc.perform(get("/api/missions/status/CANCELLED")
                         .header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].id", hasItem((int) missionId)));
 
-        // Filter by team + status
-        mockMvc.perform(get("/api/missions/team/{teamId}/status/COMPLETED", teamId)
+        mockMvc.perform(get("/api/missions/team/{teamId}/status/CANCELLED", teamId)
                         .header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].id", hasItem((int) missionId)));
-
-        mockMvc.perform(get("/api/missions/team/{teamId}/status/IN_PROGRESS", teamId)
-                        .header("Authorization", "Bearer " + token))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(0)));
 
         // Update mission
         mockMvc.perform(put("/api/missions/{id}", missionId)

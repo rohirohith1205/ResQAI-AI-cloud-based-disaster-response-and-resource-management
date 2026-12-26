@@ -29,8 +29,11 @@ public class RbacService {
             SHELTER_VIEW, SHELTER_MANAGE,
             VOLUNTEER_VIEW, VOLUNTEER_MANAGE,
             RESOURCE_VIEW, RESOURCE_MANAGE,
+            WAREHOUSE_VIEW, WAREHOUSE_MANAGE,
             DRONE_VIEW, DRONE_MANAGE,
-            RESCUE_TEAM_VIEW, RESCUE_TEAM_MANAGE);
+            RESCUE_TEAM_VIEW, RESCUE_TEAM_MANAGE,
+            RESCUE_OPERATION_VIEW, RESCUE_OPERATION_UPDATE,
+            RESOURCE_REQUEST_VIEW, RESOURCE_REQUEST_CREATE, RESOURCE_REQUEST_MANAGE);
 
     private static final Map<Role, Set<String>> MATRIX = new EnumMap<>(Role.class);
 
@@ -45,8 +48,10 @@ public class RbacService {
                 DISASTER_VIEW, DISASTER_CREATE, DISASTER_UPDATE, DISASTER_DELETE,
                 USER_VIEW, EXPORT_VIEW, ANALYTICS_VIEW,
                 HOSPITAL_VIEW, SHELTER_VIEW, VOLUNTEER_VIEW,
-                RESOURCE_VIEW, RESOURCE_MANAGE, DRONE_VIEW,
-                RESCUE_TEAM_VIEW, RESCUE_TEAM_MANAGE));
+                RESOURCE_VIEW, RESOURCE_MANAGE, WAREHOUSE_VIEW, WAREHOUSE_MANAGE, DRONE_VIEW,
+                RESCUE_TEAM_VIEW, RESCUE_TEAM_MANAGE,
+                RESCUE_OPERATION_VIEW, RESCUE_OPERATION_UPDATE,
+                RESOURCE_REQUEST_VIEW, RESOURCE_REQUEST_MANAGE));
 
         // --- Police ---
         MATRIX.put(Role.POLICE, Set.of(
@@ -76,6 +81,33 @@ public class RbacService {
                 AI_VIEW, ROUTE_VIEW, CASE_STUDY_VIEW,
                 DISASTER_VIEW,
                 RESCUE_TEAM_VIEW, RESOURCE_VIEW, DRONE_VIEW));
+
+        // --- Rescue Manager: monitor teams and update only assigned operations ---
+        MATRIX.put(Role.RESCUE_MANAGER, Set.of(
+                DASHBOARD_VIEW, PROFILE_VIEW, NOTIFICATION_VIEW, MAP_VIEW, ROUTE_VIEW,
+                DISASTER_VIEW, HOSPITAL_VIEW, SHELTER_VIEW,
+                RESOURCE_VIEW, RESCUE_TEAM_VIEW,
+                RESCUE_OPERATION_VIEW, RESCUE_OPERATION_UPDATE,
+                RESOURCE_REQUEST_VIEW, RESOURCE_REQUEST_CREATE));
+
+        // --- Warehouse Manager: manage warehouses, stock, and process resource requests ---
+        MATRIX.put(Role.WAREHOUSE_MANAGER, Set.of(
+                DASHBOARD_VIEW, PROFILE_VIEW, NOTIFICATION_VIEW,
+                RESOURCE_VIEW, RESOURCE_MANAGE,
+                WAREHOUSE_VIEW, WAREHOUSE_MANAGE,
+                RESOURCE_REQUEST_VIEW, RESOURCE_REQUEST_MANAGE));
+
+        // --- Hospital Manager: manage hospitals, confirm patient arrivals, request supplies ---
+        MATRIX.put(Role.HOSPITAL_MANAGER, Set.of(
+                DASHBOARD_VIEW, PROFILE_VIEW, NOTIFICATION_VIEW,
+                HOSPITAL_VIEW, HOSPITAL_MANAGE,
+                RESOURCE_REQUEST_VIEW, RESOURCE_REQUEST_CREATE));
+
+        // --- Shelter Manager: manage shelters, confirm evacuee arrivals, request supplies ---
+        MATRIX.put(Role.SHELTER_MANAGER, Set.of(
+                DASHBOARD_VIEW, PROFILE_VIEW, NOTIFICATION_VIEW,
+                SHELTER_VIEW, SHELTER_MANAGE,
+                RESOURCE_REQUEST_VIEW, RESOURCE_REQUEST_CREATE));
 
         // --- Volunteer Coordinator ---
         MATRIX.put(Role.VOLUNTEER_COORDINATOR, Set.of(

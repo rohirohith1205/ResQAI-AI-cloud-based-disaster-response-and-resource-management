@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -32,10 +32,16 @@ function createColoredIcon(color) {
 
 function FitBounds({ bounds, enabled }) {
   const map = useMap()
+  const lastFitKey = useRef('')
+  const boundsKey = bounds?.isValid() ? bounds.toBBoxString() : ''
   useEffect(() => {
-    if (!enabled || !bounds || bounds.length === 0) return
+    if (!enabled || !bounds || !boundsKey) return
+    const size = map.getSize()
+    const fitKey = `${boundsKey}:${size.x}:${size.y}`
+    if (fitKey === lastFitKey.current) return
+    lastFitKey.current = fitKey
     map.fitBounds(bounds, { padding: [40, 40] })
-  }, [enabled, map, bounds])
+  }, [enabled, map, boundsKey])
   return null
 }
 

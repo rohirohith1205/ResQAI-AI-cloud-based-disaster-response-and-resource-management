@@ -8,4 +8,5 @@ import java.util.List;
 public interface DroneRepository extends JpaRepository<Drone, Long> {
     List<Drone> findByStatus(DroneStatus status);
     List<Drone> findByAssignedDisasterId(Long disasterId);
+    long countByStatus(DroneStatus status);
 }

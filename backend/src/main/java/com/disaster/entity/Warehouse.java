@@ -23,6 +23,11 @@ public class Warehouse {
     @Column(length = 50)
     private String status = "ACTIVE";
 
+    private String contactPerson;
+    private String contactPhone;
+    private String contactEmail;
+    private Long capacity = 10000L;
+
     public Warehouse() {}
 
     public Warehouse(Long id, String name, Long cityId, String city, String state,
@@ -36,6 +41,24 @@ public class Warehouse {
         this.longitude = longitude;
         this.address = address;
         this.status = status;
+    }
+
+    public Warehouse(Long id, String name, Long cityId, String city, String state,
+                     double latitude, double longitude, String address, String status,
+                     String contactPerson, String contactPhone, String contactEmail, Long capacity) {
+        this.id = id;
+        this.name = name;
+        this.cityId = cityId;
+        this.city = city;
+        this.state = state;
+        this.latitude = latitude;
+        this.longitude = longitude;
+        this.address = address;
+        this.status = status;
+        this.contactPerson = contactPerson;
+        this.contactPhone = contactPhone;
+        this.contactEmail = contactEmail;
+        this.capacity = capacity != null ? capacity : 10000L;
     }
 
     public Long getId() { return id; }
@@ -64,4 +87,16 @@ public class Warehouse {
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+
+    public String getContactPerson() { return contactPerson; }
+    public void setContactPerson(String contactPerson) { this.contactPerson = contactPerson; }
+
+    public String getContactPhone() { return contactPhone; }
+    public void setContactPhone(String contactPhone) { this.contactPhone = contactPhone; }
+
+    public String getContactEmail() { return contactEmail; }
+    public void setContactEmail(String contactEmail) { this.contactEmail = contactEmail; }
+
+    public Long getCapacity() { return capacity; }
+    public void setCapacity(Long capacity) { this.capacity = capacity; }
 }

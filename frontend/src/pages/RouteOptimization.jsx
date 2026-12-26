@@ -121,21 +121,29 @@ export default function RouteOptimization() {
     let cancelled = false
     async function loadContext() {
       const requests = await Promise.allSettled([
-        loadAllIncidents(), hospitalApi.getAll(), shelterApi.getAll(), rescueTeamApi.getAll()
+        loadAllIncidents(), hospitalApi.getAll(), shelterApi.getAll(), rescueTeamApi.getAll(), missionApi.getAll()
       ])
       if (cancelled) return
-      const labels = ["Incidents", "Hospitals", "Shelters", "Rescue Teams"]
+      const labels = ["Incidents", "Hospitals", "Shelters", "Rescue Teams", "Assigned operations"]
       const errors = {}
       requests.forEach((result, index) => {
         if (result.status === "rejected") errors[labels[index]] = `${labels[index]} could not be loaded.`
       })
       const data = requests.map(result => result.status === "fulfilled" ? result.value : null)
       const incidentRows = Array.isArray(data[0]) ? data[0] : []
-      const activeIncidents = incidentRows.filter(item => String(item.status || "").toUpperCase() !== "RESOLVED")
+      const teamRows = data[3] ? getRows(data[3]) : []
+      const missionRows = data[4] ? getRows(data[4]) : []
+      const activeMissionStatuses = new Set(["PENDING", "ASSIGNED", "IN_PROGRESS", "EN_ROUTE_TO_DESTINATION", "ARRIVAL_REPORTED", "ARRIVAL_CONFIRMED"])
+      const assignedIncidentIds = new Set([
+        ...missionRows.filter(mission => mission.teamId && activeMissionStatuses.has(String(mission.status).toUpperCase())).map(mission => String(mission.disasterId)),
+        ...teamRows.filter(team => team.assignedDisasterId != null).map(team => String(team.assignedDisasterId))
+      ])
+      const activeIncidents = incidentRows.filter(item => String(item.status || "").toUpperCase() !== "RESOLVED"
+        && assignedIncidentIds.has(String(item.id)))
       setIncidents(activeIncidents)
       setHospitals(data[1] ? getRows(data[1]) : [])
       setShelters(data[2] ? getRows(data[2]) : [])
-      setRescueTeams(data[3] ? getRows(data[3]) : [])
+      setRescueTeams(teamRows)
       const selectedIncident = activeIncidents.find(item => String(item.id) === String(requestedIncidentId)) || activeIncidents[0]
       setSelectedIncidentId(selectedIncident ? String(selectedIncident.id) : "")
       setLoadState({ loading: false, errors })
@@ -417,6 +425,14 @@ export default function RouteOptimization() {
         latitude: Number(selectedDestination.latitude),
         longitude: Number(selectedDestination.longitude)
       },
+      routes: [{
+        label: `Incident → ${selectedDestination.name}`,
+        geometry: routePoints,
+        provider: routeData?.provider || "unknown",
+        fallback: isFallback,
+        distanceKm: routeDistKm,
+        etaMinutes: routeEtaMin
+      }],
       routeDistanceKm: routeDistKm,
       routeEtaMinutes: routeEtaMin,
       routeGeometry: routePoints,
@@ -460,38 +476,9 @@ export default function RouteOptimization() {
         savedMission = createResponse.data
       }
 
-      // Mark the disaster status as RESOLVED in the backend
-      try {
-        await disasterApi.updateStatus(disaster.id, {
-          status: "RESOLVED",
-          comment: `Evacuation route to ${selectedDestination.name} (${destinationCategory === "HOSPITAL" ? "Hospital" : "Shelter"}) confirmed. Incident marked as RESOLVED.`
-        })
-      } catch (disasterErr) {
-        console.warn("Could not mark disaster as RESOLVED:", disasterErr)
-      }
-
-      // Complete the mission in the backend
-      if (savedMission?.id) {
-        try {
-          await missionApi.updateStatus(savedMission.id, "COMPLETED")
-        } catch (mErr) {
-          console.warn("Could not mark mission COMPLETED:", mErr)
-        }
-      }
-
       setConfirmedMission(savedMission)
       setShowConfirmation(false)
-      toast.success(`Evacuation route confirmed. Incident INC-${disaster.id} marked as RESOLVED.`)
-
-      // Remove the resolved incident from route planning list and select the next unresolved one
-      setIncidents(prev => {
-        const remaining = prev.filter(item => String(item.id) !== String(disaster.id))
-        const next = remaining[0] || null
-        setSelectedIncidentId(next ? String(next.id) : "")
-        return remaining
-      })
-      setSelectedDestinationKey("")
-      setRouteData(null)
+      toast.success(`Evacuation route saved for mission ${savedMission.missionCode}.`)
     } catch (error) {
       const errorMsg = error.response?.data?.error
         || error.response?.data?.message

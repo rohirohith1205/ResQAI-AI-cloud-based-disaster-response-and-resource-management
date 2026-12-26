@@ -12,6 +12,8 @@ public interface RescueMissionRepository extends JpaRepository<RescueMission, Lo
     List<RescueMission> findByStatusOrderByIdDesc(MissionStatus status);
     List<RescueMission> findByTeamIdAndStatusOrderByIdDesc(Long teamId, MissionStatus status);
     List<RescueMission> findByTeamIdAndStatusInOrderByIdDesc(Long teamId, List<MissionStatus> statuses);
+    List<RescueMission> findByDestinationHospitalIdAndStatusOrderByArrivalReportedAtAsc(Long hospitalId, MissionStatus status);
+    List<RescueMission> findByDestinationShelterIdAndStatusOrderByArrivalReportedAtAsc(Long shelterId, MissionStatus status);
     List<RescueMission> findAllByOrderByIdDesc();
     long countByStatus(MissionStatus status);
 

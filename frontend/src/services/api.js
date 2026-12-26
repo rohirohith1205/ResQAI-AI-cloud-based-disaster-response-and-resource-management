@@ -30,6 +30,54 @@ export const api = axios.create({
   headers: { 'Content-Type': 'application/json' }
 })
 
+// Deduplicate concurrent identical GET requests (e.g. React StrictMode double-mounts)
+// and cache static lookup endpoints briefly to avoid redundant Neon round-trips.
+const inflightGets = new Map()
+const staticGetCache = new Map()
+const STATIC_CACHE_TTL_MS = 5 * 60 * 1000
+const STATIC_CACHE_PATHS = new Set([
+  '/resources/catalog',
+  '/warehouses/states',
+  '/warehouses/cities',
+  '/fire-stations/states',
+  '/fire-stations/cities'
+])
+
+const rawGet = api.get.bind(api)
+api.get = (url, config = {}) => {
+  if (config?.responseType === 'blob') {
+    return rawGet(url, config)
+  }
+  const key = `${url}?${config?.params ? JSON.stringify(config.params) : ''}`
+  if (STATIC_CACHE_PATHS.has(url)) {
+    const cached = staticGetCache.get(key)
+    if (cached && Date.now() - cached.ts < STATIC_CACHE_TTL_MS) {
+      return Promise.resolve(cached.res)
+    }
+  }
+  if (inflightGets.has(key)) {
+    return inflightGets.get(key)
+  }
+  const req = rawGet(url, config)
+    .then(res => {
+      if (STATIC_CACHE_PATHS.has(url)) {
+        staticGetCache.set(key, { res, ts: Date.now() })
+      }
+      return res
+    })
+    .finally(() => {
+      inflightGets.delete(key)
+    })
+  inflightGets.set(key, req)
+  return req
+}
+
+export const invalidateStaticCache = (prefix) => {
+  for (const k of staticGetCache.keys()) {
+    if (!prefix || k.startsWith(prefix)) staticGetCache.delete(k)
+  }
+}
+
 api.interceptors.request.use(config => {
   const user = getStoredUser()
   if (user?.token) config.headers.Authorization = `Bearer ${user.token}`
@@ -190,8 +238,10 @@ export const fireApi = {
 }
 
 export const volunteerApi = {
-  getAll: () => api.get('/volunteers'),
+  getAll: (params) => api.get('/volunteers', { params }),
+  getPaged: (params) => api.get('/volunteers/paged', { params }),
   getById: (id) => api.get(`/volunteers/${id}`),
+  getByVolunteerId: (volunteerId) => api.get(`/volunteers/by-volunteer-id/${volunteerId}`),
   getAvailable: () => api.get('/volunteers/available'),
   create: (data) => api.post('/volunteers', data),
   update: (id, data) => api.put(`/volunteers/${id}`, data),
@@ -236,6 +286,7 @@ export const notificationApi = {
 
 export const auditLogApi = {
   getAll: () => api.get('/audit-logs'),
+  getPaged: (params) => api.get('/audit-logs/paged', { params }),
   getByUser: (username) => api.get(`/audit-logs/user/${username}`)
 }
 
@@ -353,6 +404,7 @@ export const equipmentApi = {
 
 export const missionApi = {
   getAll: () => api.get('/missions'),
+  getManagerOperations: () => api.get('/missions/manager/operations'),
   getById: (id) => api.get(`/missions/${id}`),
   getByStatus: (status) => api.get(`/missions/status/${status}`),
   getByTeam: (teamId) => api.get(`/missions/team/${teamId}`),
@@ -363,7 +415,27 @@ export const missionApi = {
   create: (data) => api.post('/missions', data),
   update: (id, data) => api.put(`/missions/${id}`, data),
   updateStatus: (id, status) => api.put(`/missions/${id}/status`, { status }),
+  getHospitalArrivalConfirmations: () => api.get('/missions/arrival-confirmations/hospitals'),
+  getShelterArrivalConfirmations: () => api.get('/missions/arrival-confirmations/shelters'),
+  getIncomingHospitalMissions: () => api.get('/missions/incoming/hospitals'),
+  getIncomingShelterMissions: () => api.get('/missions/incoming/shelters'),
+  acknowledge: (id) => api.post(`/missions/${id}/acknowledge`),
+  startRescue: (id) => api.post(`/missions/${id}/start-rescue`),
+  selectDestination: (id, data) => api.put(`/missions/${id}/destination`, data),
+  markEnRoute: (id) => api.post(`/missions/${id}/en-route`),
+  reportArrival: (id, arrivedAt) => api.post(`/missions/${id}/arrival`, { arrivedAt }),
+  confirmHospitalArrival: (id, facilityId, count) => api.post(`/missions/${id}/arrival-confirmation/hospital/${facilityId}`, count ? { count } : {}),
+  confirmShelterArrival: (id, facilityId, count) => api.post(`/missions/${id}/arrival-confirmation/shelter/${facilityId}`, count ? { count } : {}),
+  completeOperation: (id) => api.post(`/missions/${id}/complete-operation`),
   delete: (id) => api.delete(`/missions/${id}`)
+}
+
+export const resourceRequestApi = {
+  getAll: () => api.get('/resource-requests'),
+  getById: (id) => api.get(`/resource-requests/${id}`),
+  create: (data) => api.post('/resource-requests', data),
+  updateStatus: (id, data) => api.put(`/resource-requests/${id}/status`, data),
+  confirmDelivery: (id) => api.put(`/resource-requests/${id}/confirm-delivery`)
 }
 
 export const shiftApi = {
@@ -417,11 +489,20 @@ export const warehouseApi = {
   getById: (id) => api.get(`/warehouses/${id}`),
   getStock: (id) => api.get(`/warehouses/${id}/stock`),
   getStats: () => api.get('/warehouses/stats'),
+  getDashboard: () => api.get('/warehouses/dashboard'),
+  create: (data) => { invalidateStaticCache('/warehouses'); return api.post('/warehouses', data) },
+  update: (id, data) => { invalidateStaticCache('/warehouses'); return api.put(`/warehouses/${id}`, data) },
+  updateStatus: (id, status) => api.put(`/warehouses/${id}/status`, { status }),
   getStates: () => api.get('/warehouses/states'),
   getCities: () => api.get('/warehouses/cities'),
   getInventory: (params) => api.get('/resources/inventory', { params }),
+  getInventoryPaged: (params) => api.get('/resources/inventory/paged', { params }),
   getInventoryStats: () => api.get('/resources/inventory/stats'),
-  getCatalog: () => api.get('/resources/catalog')
+  getCatalog: () => api.get('/resources/catalog'),
+  addStock: (data) => api.post('/resources/stock/add', data),
+  adjustStock: (data) => api.post('/resources/stock/adjust', data),
+  getTransactions: (params) => api.get('/resources/transactions', { params }),
+  getTransactionsPaged: (params) => api.get('/resources/transactions/paged', { params })
 }
 
 export default api

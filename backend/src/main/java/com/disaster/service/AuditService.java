@@ -1,9 +1,12 @@
 package com.disaster.service;
 
 import com.disaster.dto.AuditLogDTO;
+import com.disaster.dto.PageResponse;
 import com.disaster.entity.AuditLog;
 import com.disaster.repository.AuditLogRepository;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -27,9 +30,18 @@ public class AuditService {
         auditLogRepository.save(log);
     }
     
+    @Transactional(readOnly = true)
     public List<AuditLogDTO> getAll() {
         return auditLogRepository.findAllByOrderByTimestampDesc()
             .stream().map(AuditLogDTO::fromEntity).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<AuditLogDTO> getPaged(int page, int size) {
+        int safeSize = Math.min(Math.max(size, 1), 200);
+        return PageResponse.from(
+                auditLogRepository.findAllByOrderByTimestampDesc(PageRequest.of(Math.max(page, 0), safeSize)),
+                AuditLogDTO::fromEntity, "timestamp", "desc");
     }
     
     public List<AuditLogDTO> getByUser(String username) {

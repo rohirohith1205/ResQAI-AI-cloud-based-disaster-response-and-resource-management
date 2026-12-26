@@ -23,6 +23,7 @@ public class WarehouseStock {
     private long reservedQuantity;
     private long assignedQuantity;
     private long availableQuantity;
+    private long minStockLevel = 50;
     private LocalDateTime lastUpdated;
 
     public WarehouseStock() {}
@@ -38,6 +39,22 @@ public class WarehouseStock {
         this.reservedQuantity = reservedQuantity;
         this.assignedQuantity = assignedQuantity;
         this.availableQuantity = availableQuantity;
+        this.minStockLevel = 50;
+        this.lastUpdated = lastUpdated;
+    }
+
+    public WarehouseStock(Long id, Warehouse warehouse, ResourceCatalog resource,
+                          long totalQuantity, long reservedQuantity,
+                          long assignedQuantity, long availableQuantity,
+                          long minStockLevel, LocalDateTime lastUpdated) {
+        this.id = id;
+        this.warehouse = warehouse;
+        this.resource = resource;
+        this.totalQuantity = totalQuantity;
+        this.reservedQuantity = reservedQuantity;
+        this.assignedQuantity = assignedQuantity;
+        this.availableQuantity = availableQuantity;
+        this.minStockLevel = minStockLevel;
         this.lastUpdated = lastUpdated;
     }
 
@@ -62,10 +79,15 @@ public class WarehouseStock {
     public long getAvailableQuantity() { return availableQuantity; }
     public void setAvailableQuantity(long availableQuantity) { this.availableQuantity = availableQuantity; }
 
+    public long getMinStockLevel() { return minStockLevel; }
+    public void setMinStockLevel(long minStockLevel) { this.minStockLevel = minStockLevel; }
+
     public LocalDateTime getLastUpdated() { return lastUpdated; }
     public void setLastUpdated(LocalDateTime lastUpdated) { this.lastUpdated = lastUpdated; }
 
     public boolean isLowStock() {
-        return totalQuantity > 0 && ((double) availableQuantity / totalQuantity) <= 0.15;
+        if (totalQuantity <= 0) return false;
+        if (availableQuantity <= minStockLevel) return true;
+        return ((double) availableQuantity / totalQuantity) <= 0.15;
     }
 }

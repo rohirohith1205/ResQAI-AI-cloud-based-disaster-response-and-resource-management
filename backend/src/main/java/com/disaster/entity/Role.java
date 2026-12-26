@@ -9,6 +9,7 @@ package com.disaster.entity;
  * FIRE_DEPARTMENT       - Fire & emergency response.
  * HOSPITAL_STAFF        - Medical facilities staff.
  * RESCUE_TEAM           - Field rescue personnel.
+ * RESCUE_MANAGER       - Coordinates Admin-assigned rescue operations.
  * VOLUNTEER_COORDINATOR - Volunteer deployment coordinator.
  * NGO_COORDINATOR       - NGO / relief organisation coordinator.
  * USER                  - Legacy self-registered citizen account (kept for
@@ -21,7 +22,11 @@ public enum Role {
     POLICE,
     FIRE_DEPARTMENT,
     HOSPITAL_STAFF,
+    HOSPITAL_MANAGER,
+    SHELTER_MANAGER,
     RESCUE_TEAM,
+    RESCUE_MANAGER,
+    WAREHOUSE_MANAGER,
     VOLUNTEER_COORDINATOR,
     NGO_COORDINATOR,
     USER

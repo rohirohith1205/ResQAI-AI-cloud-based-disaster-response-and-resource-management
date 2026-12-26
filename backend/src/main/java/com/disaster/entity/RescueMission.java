@@ -32,6 +32,14 @@ public class RescueMission {
     @JoinColumn(name = "vehicle_id")
     private RescueVehicle vehicle;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "destination_hospital_id")
+    private Hospital destinationHospital;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "destination_shelter_id")
+    private Shelter destinationShelter;
+
     @Enumerated(EnumType.STRING)
     private MissionStatus status;
 
@@ -53,6 +61,20 @@ public class RescueMission {
     private LocalDateTime createdAt;
 
     private LocalDateTime completedAt;
+
+    private LocalDateTime acknowledgedAt;
+
+    private String acknowledgedBy;
+
+    private LocalDateTime rescueStartedAt;
+
+    private LocalDateTime arrivalReportedAt;
+
+    private String arrivalReportedBy;
+
+    private LocalDateTime arrivalConfirmedAt;
+
+    private String arrivalConfirmedBy;
 
     private LocalDateTime cancelledAt;
 
@@ -79,6 +101,10 @@ public class RescueMission {
     public void setDisaster(Disaster disaster) { this.disaster = disaster; }
     public RescueVehicle getVehicle() { return vehicle; }
     public void setVehicle(RescueVehicle vehicle) { this.vehicle = vehicle; }
+    public Hospital getDestinationHospital() { return destinationHospital; }
+    public void setDestinationHospital(Hospital destinationHospital) { this.destinationHospital = destinationHospital; }
+    public Shelter getDestinationShelter() { return destinationShelter; }
+    public void setDestinationShelter(Shelter destinationShelter) { this.destinationShelter = destinationShelter; }
     public MissionStatus getStatus() { return status; }
     public void setStatus(MissionStatus status) { this.status = status; }
     public String getPriority() { return priority; }
@@ -99,6 +125,20 @@ public class RescueMission {
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public LocalDateTime getCompletedAt() { return completedAt; }
     public void setCompletedAt(LocalDateTime completedAt) { this.completedAt = completedAt; }
+    public LocalDateTime getAcknowledgedAt() { return acknowledgedAt; }
+    public void setAcknowledgedAt(LocalDateTime acknowledgedAt) { this.acknowledgedAt = acknowledgedAt; }
+    public String getAcknowledgedBy() { return acknowledgedBy; }
+    public void setAcknowledgedBy(String acknowledgedBy) { this.acknowledgedBy = acknowledgedBy; }
+    public LocalDateTime getRescueStartedAt() { return rescueStartedAt; }
+    public void setRescueStartedAt(LocalDateTime rescueStartedAt) { this.rescueStartedAt = rescueStartedAt; }
+    public LocalDateTime getArrivalReportedAt() { return arrivalReportedAt; }
+    public void setArrivalReportedAt(LocalDateTime arrivalReportedAt) { this.arrivalReportedAt = arrivalReportedAt; }
+    public String getArrivalReportedBy() { return arrivalReportedBy; }
+    public void setArrivalReportedBy(String arrivalReportedBy) { this.arrivalReportedBy = arrivalReportedBy; }
+    public LocalDateTime getArrivalConfirmedAt() { return arrivalConfirmedAt; }
+    public void setArrivalConfirmedAt(LocalDateTime arrivalConfirmedAt) { this.arrivalConfirmedAt = arrivalConfirmedAt; }
+    public String getArrivalConfirmedBy() { return arrivalConfirmedBy; }
+    public void setArrivalConfirmedBy(String arrivalConfirmedBy) { this.arrivalConfirmedBy = arrivalConfirmedBy; }
     public LocalDateTime getCancelledAt() { return cancelledAt; }
     public void setCancelledAt(LocalDateTime cancelledAt) { this.cancelledAt = cancelledAt; }
     public String getCancelledReason() { return cancelledReason; }

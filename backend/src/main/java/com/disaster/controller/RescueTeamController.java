@@ -4,12 +4,14 @@ import com.disaster.dto.RescueTeamDTO;
 import com.disaster.dto.TeamAvailabilityDTO;
 import com.disaster.dto.TeamLocationDTO;
 import com.disaster.dto.TeamMemberDTO;
+import com.disaster.security.UserDetailsImpl;
 import com.disaster.service.LiveTrackingService;
 import com.disaster.service.RescueTeamService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -98,9 +100,10 @@ public class RescueTeamController {
     }
 
     @PutMapping("/{id}/assign/{disasterId}")
-    @PreAuthorize("@rbacService.hasPermission(authentication.principal, 'RESCUE_TEAM_MANAGE')")
-    public ResponseEntity<RescueTeamDTO> assignToDisaster(@PathVariable Long id, @PathVariable Long disasterId) {
-        return ResponseEntity.ok(rescueTeamService.assignToDisaster(id, disasterId));
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<RescueTeamDTO> assignToDisaster(@PathVariable Long id, @PathVariable Long disasterId,
+                                                          @AuthenticationPrincipal UserDetailsImpl user) {
+        return ResponseEntity.ok(rescueTeamService.assignToDisaster(id, disasterId, user.getUsername()));
     }
 
     @PutMapping("/{id}/status")

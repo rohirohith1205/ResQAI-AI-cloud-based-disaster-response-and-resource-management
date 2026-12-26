@@ -4,6 +4,7 @@ import CircleIcon from '@mui/icons-material/Circle'
 const STATUS_COLORS = {
   ACTIVE: 'success',
   AVAILABLE: 'success',
+  UNAVAILABLE: 'error',
   CONNECTED: 'success',
   LIVE: 'success',
   RESOLVED: 'success',

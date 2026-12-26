@@ -263,7 +263,7 @@ export default function AdvancedAnalytics() {
         />
 
         {/* Platform Stat Cards */}
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: '1fr 1fr 1fr', lg: 'repeat(6, 1fr)' }, gap: 1.5, mb: 2 }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: '1fr 1fr 1fr', lg: 'repeat(6, 1fr)' }, gap: 1.25, mb: 1.5 }}>
           {statCards.map((s, i) => (
             <StatCard key={i} icon={s.icon} value={s.value} label={s.label} sublabel={s.sublabel} color={s.color} />
           ))}
@@ -274,9 +274,9 @@ export default function AdvancedAnalytics() {
           title="Incident Trends & Distribution"
           subtitle="Historical and real-time disaster reports analysis"
           icon={WavesIcon}
-          sx={{ mb: 2 }}
+          sx={{ mb: 1.5, height: 'auto', alignSelf: 'start' }}
         >
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 1.5 }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 1 }}>
             {monthlyData.length > 0 && (
               <ChartCard title="Monthly Disasters" subtitle="Incident frequency over time">
                 <ResponsiveContainer width="100%" height="100%">
@@ -323,7 +323,7 @@ export default function AdvancedAnalytics() {
             )}
 
             {statusData.length > 0 && (
-              <ChartCard title="Status Distribution" subtitle="Active, in-progress, and resolved incidents">
+              <ChartCard title="Status Distribution" subtitle="Active, in-progress, and resolved incidents" height={190}>
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie data={statusData} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={62} label>
@@ -343,9 +343,9 @@ export default function AdvancedAnalytics() {
           title="Hospital Operations Analytics"
           subtitle="Hospital bed pressure, ICU occupancy, emergency readiness scores, and blood inventory"
           icon={LocalHospitalIcon}
-          sx={{ mb: 2 }}
+          sx={{ mb: 1.5, height: 'auto', alignSelf: 'start' }}
         >
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 1.5 }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 1 }}>
             <ChartCard title="Hospital Bed Utilization" subtitle="Occupied / total capacity by facility (green ≤60% · amber ≤85% · red >85%)">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={bedChartData} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
@@ -402,7 +402,7 @@ export default function AdvancedAnalytics() {
               </ResponsiveContainer>
             </ChartCard>
 
-            <ChartCard title="Doctor Availability" subtitle="Aggregate medical staffing across facilities">
+            <ChartCard title="Doctor Availability" subtitle="Aggregate medical staffing across facilities" height={190}>
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie data={doctorPie} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={62} label>
@@ -414,7 +414,7 @@ export default function AdvancedAnalytics() {
               </ResponsiveContainer>
             </ChartCard>
 
-            <ChartCard title="Ambulance Fleet Status" subtitle="Emergency response fleet composition">
+            <ChartCard title="Ambulance Fleet Status" subtitle="Emergency response fleet composition" height={190}>
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie data={ambulancePie} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={62} label>
@@ -433,9 +433,9 @@ export default function AdvancedAnalytics() {
           title="Shelter Operations Analytics"
           subtitle="Shelter occupancy distribution, supply reserves, utility posture, and inflow forecasts"
           icon={NightShelterIcon}
-          sx={{ mb: 2 }}
+          sx={{ mb: 1.5, height: 'auto', alignSelf: 'start' }}
         >
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 1.5 }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 1 }}>
             <ChartCard title="Shelter Occupancy Distribution" subtitle="Live occupancy % by facility (green ≤60% · amber ≤85% · red >85%)">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={shelterOccupancyChart} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
@@ -450,7 +450,7 @@ export default function AdvancedAnalytics() {
               </ResponsiveContainer>
             </ChartCard>
 
-            <ChartCard title="Total Capacity Utilization" subtitle="Aggregate occupied vs available shelter space">
+            <ChartCard title="Total Capacity Utilization" subtitle="Aggregate occupied vs available shelter space" height={190}>
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie data={shelterCapacityPie} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={62} label>
@@ -476,7 +476,7 @@ export default function AdvancedAnalytics() {
               </ResponsiveContainer>
             </ChartCard>
 
-            <ChartCard title="Power & Utility Posture" subtitle="Electrical grid and backup generator readiness">
+            <ChartCard title="Power & Utility Posture" subtitle="Electrical grid and backup generator readiness" height={190}>
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie data={shelterPowerPie} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={62} label>
@@ -537,7 +537,7 @@ export default function AdvancedAnalytics() {
         </SectionCard>
 
         {/* Performance Metrics & Rates */}
-        <SectionCard title="Performance & Utilization Overview" icon={SpeedIcon} sx={{ mb: 2 }}>
+        <SectionCard title="Performance & Utilization Overview" icon={SpeedIcon} sx={{ mb: 1.5, height: 'auto', alignSelf: 'start' }}>
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: '1fr 1fr 1fr', md: 'repeat(6, 1fr)' }, gap: 1.25 }}>
             {metrics.map((m, i) => (
               <Box key={i} sx={{ p: 1.25, bgcolor: theme.palette.action.hover, borderRadius: 1.5 }}>

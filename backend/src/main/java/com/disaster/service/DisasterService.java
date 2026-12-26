@@ -62,11 +62,11 @@ public class DisasterService {
     private static final Map<DisasterStatus, Set<DisasterStatus>> ALLOWED_TRANSITIONS = new EnumMap<>(DisasterStatus.class);
 
     static {
-        ALLOWED_TRANSITIONS.put(DisasterStatus.PENDING, EnumSet.of(DisasterStatus.VERIFIED, DisasterStatus.ASSIGNED, DisasterStatus.RESOLVED));
+        ALLOWED_TRANSITIONS.put(DisasterStatus.PENDING, EnumSet.of(DisasterStatus.VERIFIED, DisasterStatus.ASSIGNED, DisasterStatus.IN_PROGRESS, DisasterStatus.RESOLVED));
         ALLOWED_TRANSITIONS.put(DisasterStatus.VERIFIED, EnumSet.of(DisasterStatus.ASSIGNED, DisasterStatus.IN_PROGRESS, DisasterStatus.RESOLVED));
         ALLOWED_TRANSITIONS.put(DisasterStatus.ASSIGNED, EnumSet.of(DisasterStatus.RESOURCES_DISPATCHED, DisasterStatus.IN_PROGRESS, DisasterStatus.RESOLVED));
         ALLOWED_TRANSITIONS.put(DisasterStatus.RESOURCES_DISPATCHED, EnumSet.of(DisasterStatus.IN_PROGRESS, DisasterStatus.RESOLVED));
-        ALLOWED_TRANSITIONS.put(DisasterStatus.IN_PROGRESS, EnumSet.of(DisasterStatus.RESOLVED));
+        ALLOWED_TRANSITIONS.put(DisasterStatus.IN_PROGRESS, EnumSet.of(DisasterStatus.ASSIGNED, DisasterStatus.RESOLVED));
         ALLOWED_TRANSITIONS.put(DisasterStatus.RESOLVED, EnumSet.noneOf(DisasterStatus.class));
     }
 
@@ -476,10 +476,10 @@ public class DisasterService {
         if ("ASSIGNED".equals(action)
             && (disaster.getStatus() == DisasterStatus.PENDING || disaster.getStatus() == DisasterStatus.VERIFIED)) {
             DisasterStatus previousStatus = disaster.getStatus();
-            assertValidTransition(previousStatus, DisasterStatus.ASSIGNED);
-            disaster.setStatus(DisasterStatus.ASSIGNED);
+            assertValidTransition(previousStatus, DisasterStatus.IN_PROGRESS);
+            disaster.setStatus(DisasterStatus.IN_PROGRESS);
             Disaster saved = disasterRepository.save(disaster);
-            addTimeline(saved, previousStatus.name(), DisasterStatus.ASSIGNED.name(), null,
+            addTimeline(saved, previousStatus.name(), DisasterStatus.IN_PROGRESS.name(), null,
                 "Rescue team assigned: " + (team != null ? team.getTeamName() : "team"));
             broadcastDisaster(saved);
         }

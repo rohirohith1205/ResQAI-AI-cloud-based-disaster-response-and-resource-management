@@ -13,7 +13,6 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Service
 public class AnalyticsService {
@@ -34,6 +33,18 @@ public class AnalyticsService {
         this.volunteerRepository = volunteerRepository;
         this.resourceRepository = resourceRepository;
         this.timelineRepository = timelineRepository;
+    }
+
+    // Single-query timeline map to avoid N+1 per disaster
+    private Map<Long, List<StatusTimeline>> buildTimelineMap() {
+        List<StatusTimeline> all = timelineRepository.findAllOrderedByDisasterAndTime();
+        Map<Long, List<StatusTimeline>> map = new HashMap<>();
+        for (StatusTimeline t : all) {
+            if (t.getDisaster() != null) {
+                map.computeIfAbsent(t.getDisaster().getId(), k -> new ArrayList<>()).add(t);
+            }
+        }
+        return map;
     }
 
     @Transactional(readOnly = true)
@@ -68,21 +79,31 @@ public class AnalyticsService {
         dto.setDisastersBySeverity(bySeverity);
         dto.setDisastersByStatus(byStatus);
 
-        dto.setAverageResponseTimeHours(averageResponseTimeHours(allDisasters));
-        dto.setAverageResolutionTimeHours(averageResolutionTimeHours(allDisasters));
+        // Load all timelines in one query — avoids N+1
+        Map<Long, List<StatusTimeline>> timelineMap = buildTimelineMap();
+        dto.setAverageResponseTimeHours(averageResponseTimeHours(allDisasters, timelineMap));
+        dto.setAverageResolutionTimeHours(averageResolutionTimeHours(allDisasters, timelineMap));
 
-        dto.setResourceUtilizationPercent(resourceUtilizationPercent());
-        dto.setVolunteerActivityPercent(volunteerActivityPercent());
+        // Resource utilization: single findAll()
+        List<Resource> resources = resourceRepository.findAll();
+        dto.setResourceUtilizationPercent(resourceUtilizationPercent(resources));
 
-        double hospitalOcc = hospitalRepository.findAll().stream()
+        // Volunteer activity: use count() instead of findAll().size()
+        long totalVol = volunteerRepository.count();
+        long availableVol = volunteerRepository.countByAvailableTrue();
+        dto.setVolunteerActivityPercent(totalVol > 0 ? Math.min(100, (totalVol - availableVol) * 100L / totalVol) : 0);
+
+        // Hospital / shelter occupancy: single findAll() each
+        List<com.disaster.entity.Hospital> hospitals = hospitalRepository.findAll();
+        double hospitalOcc = hospitals.stream()
             .mapToInt(h -> {
                 int cap = h.getAvailableBeds() + h.getIcuBeds();
                 return cap > 0 ? Math.min(100, h.getIcuBeds() * 100 / cap) : 0;
-            })
-            .average().orElse(0);
+            }).average().orElse(0);
         dto.setHospitalOccupancyPercent(Math.round(hospitalOcc));
 
-        double shelterOcc = shelterRepository.findAll().stream()
+        List<com.disaster.entity.Shelter> shelters = shelterRepository.findAll();
+        double shelterOcc = shelters.stream()
             .mapToInt(s -> s.getCapacity() > 0 ? (s.getOccupancy() * 100 / s.getCapacity()) : 0)
             .average().orElse(0);
         dto.setShelterOccupancyPercent(Math.round(shelterOcc));
@@ -90,18 +111,14 @@ public class AnalyticsService {
         return dto;
     }
 
-    /**
-     * Response time = time from report creation until the disaster first leaves
-     * the PENDING state (i.e. when a responder actually took ownership), derived
-     * from the authoritative status-timeline audit trail. Disasters still pending
-     * are excluded from the average rather than being counted at "now".
-     */
-    private double averageResponseTimeHours(List<Disaster> disasters) {
-        long total = 0;
-        long count = 0;
+    private double averageResponseTimeHours(List<Disaster> disasters, Map<Long, List<StatusTimeline>> timelineMap) {
+        long total = 0, count = 0;
         for (Disaster d : disasters) {
             if (d.getDate() == null) continue;
-            LocalDateTime respondedAt = firstRespondedAt(d.getId());
+            List<StatusTimeline> timelines = timelineMap.getOrDefault(d.getId(), Collections.emptyList());
+            LocalDateTime respondedAt = timelines.stream()
+                .filter(t -> t.getToStatus() != null && !DisasterStatus.PENDING.name().equals(t.getToStatus()))
+                .map(StatusTimeline::getChangedAt).filter(Objects::nonNull).findFirst().orElse(null);
             if (respondedAt == null) continue;
             total += Math.max(0, Duration.between(d.getDate(), respondedAt).toMinutes());
             count++;
@@ -109,16 +126,14 @@ public class AnalyticsService {
         return count > 0 ? Math.round(total / (double) count) / 60.0 : 0;
     }
 
-    /**
-     * Resolution time = time from report creation until the RESOLVED transition,
-     * again taken from the status timeline.
-     */
-    private double averageResolutionTimeHours(List<Disaster> disasters) {
-        long total = 0;
-        long count = 0;
+    private double averageResolutionTimeHours(List<Disaster> disasters, Map<Long, List<StatusTimeline>> timelineMap) {
+        long total = 0, count = 0;
         for (Disaster d : disasters) {
             if (d.getDate() == null || d.getStatus() != DisasterStatus.RESOLVED) continue;
-            LocalDateTime resolvedAt = resolvedAt(d.getId());
+            List<StatusTimeline> timelines = timelineMap.getOrDefault(d.getId(), Collections.emptyList());
+            LocalDateTime resolvedAt = timelines.stream()
+                .filter(t -> DisasterStatus.RESOLVED.name().equals(t.getToStatus()))
+                .map(StatusTimeline::getChangedAt).filter(Objects::nonNull).findFirst().orElse(null);
             if (resolvedAt == null) continue;
             total += Math.max(0, Duration.between(d.getDate(), resolvedAt).toMinutes());
             count++;
@@ -126,43 +141,12 @@ public class AnalyticsService {
         return count > 0 ? Math.round(total / (double) count) / 60.0 : 0;
     }
 
-    private LocalDateTime firstRespondedAt(Long disasterId) {
-        return timelineRepository.findByDisasterIdOrderByChangedAtAsc(disasterId).stream()
-            .filter(t -> t.getToStatus() != null && !DisasterStatus.PENDING.name().equals(t.getToStatus()))
-            .map(StatusTimeline::getChangedAt)
-            .filter(Objects::nonNull)
-            .findFirst()
-            .orElse(null);
-    }
-
-    private LocalDateTime resolvedAt(Long disasterId) {
-        return timelineRepository.findByDisasterIdOrderByChangedAtAsc(disasterId).stream()
-            .filter(t -> DisasterStatus.RESOLVED.name().equals(t.getToStatus()))
-            .map(StatusTimeline::getChangedAt)
-            .filter(Objects::nonNull)
-            .findFirst()
-            .orElse(null);
-    }
-
-    /**
-     * Resource utilization = share of total quantity that is currently deployed
-     * or in maintenance (i.e. not available for dispatch).
-     */
-    private long resourceUtilizationPercent() {
-        List<Resource> resources = resourceRepository.findAll();
+    private long resourceUtilizationPercent(List<Resource> resources) {
         if (resources.isEmpty()) return 0;
         int total = resources.stream().mapToInt(Resource::getTotalQuantity).sum();
         if (total <= 0) return 0;
         int utilized = resources.stream()
-                .mapToInt(r -> Math.max(0, r.getTotalQuantity() - r.getQuantity()))
-                .sum();
+                .mapToInt(r -> Math.max(0, r.getTotalQuantity() - r.getQuantity())).sum();
         return Math.min(100, utilized * 100L / total);
-    }
-
-    private long volunteerActivityPercent() {
-        long totalVol = volunteerRepository.count();
-        if (totalVol <= 0) return 0;
-        long unavailable = volunteerRepository.count() - volunteerRepository.findByAvailableTrue().size();
-        return Math.min(100, unavailable * 100L / totalVol);
     }
 }

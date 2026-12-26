@@ -1,14 +1,17 @@
 package com.disaster.controller;
 
+import com.disaster.dto.WarehouseManagerDashboardDTO;
 import com.disaster.dto.WarehouseStatsDTO;
 import com.disaster.dto.WarehouseStockDTO;
 import com.disaster.entity.Warehouse;
 import com.disaster.service.WarehouseService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/warehouses")
@@ -48,6 +51,30 @@ public class WarehouseController {
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<WarehouseStatsDTO> getStats() {
         return ResponseEntity.ok(warehouseService.getWarehouseStats());
+    }
+
+    @GetMapping("/dashboard")
+    @PreAuthorize("@rbacService.hasAnyPermission(authentication.principal, 'RESOURCE_VIEW', 'WAREHOUSE_VIEW')")
+    public ResponseEntity<WarehouseManagerDashboardDTO> getDashboard() {
+        return ResponseEntity.ok(warehouseService.getWarehouseManagerDashboard());
+    }
+
+    @PostMapping
+    @PreAuthorize("@rbacService.hasAnyPermission(authentication.principal, 'WAREHOUSE_MANAGE', 'RESOURCE_MANAGE')")
+    public ResponseEntity<Warehouse> createWarehouse(@RequestBody Warehouse warehouse) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(warehouseService.createWarehouse(warehouse));
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("@rbacService.hasAnyPermission(authentication.principal, 'WAREHOUSE_MANAGE', 'RESOURCE_MANAGE')")
+    public ResponseEntity<Warehouse> updateWarehouse(@PathVariable Long id, @RequestBody Warehouse warehouse) {
+        return ResponseEntity.ok(warehouseService.updateWarehouse(id, warehouse));
+    }
+
+    @PutMapping("/{id}/status")
+    @PreAuthorize("@rbacService.hasAnyPermission(authentication.principal, 'WAREHOUSE_MANAGE', 'RESOURCE_MANAGE')")
+    public ResponseEntity<Warehouse> updateStatus(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        return ResponseEntity.ok(warehouseService.updateWarehouseStatus(id, body.get("status")));
     }
 
     @GetMapping("/states")
