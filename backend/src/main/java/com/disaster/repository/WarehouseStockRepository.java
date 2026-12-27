@@ -27,13 +27,16 @@ public interface WarehouseStockRepository extends JpaRepository<WarehouseStock, 
     @Query("SELECT ws FROM WarehouseStock ws WHERE ws.warehouse.id = :warehouseId AND ws.resource.id = :resourceId")
     Optional<WarehouseStock> findByWarehouseIdAndResourceIdForUpdate(@Param("warehouseId") Long warehouseId, @Param("resourceId") Long resourceId);
 
+    @Query("SELECT ws FROM WarehouseStock ws JOIN FETCH ws.warehouse w JOIN FETCH ws.resource r")
+    List<WarehouseStock> findAllWithWarehouseAndResource();
+
     @Query("SELECT ws FROM WarehouseStock ws JOIN FETCH ws.warehouse w JOIN FETCH ws.resource r WHERE " +
            "(:resourceId IS NULL OR r.id = :resourceId) AND " +
            "(:warehouseId IS NULL OR w.id = :warehouseId) AND " +
-           "(:state IS NULL OR LOWER(w.state) = LOWER(:state)) AND " +
-           "(:city IS NULL OR LOWER(w.city) = LOWER(:city)) AND " +
-           "(:category IS NULL OR LOWER(r.category) = LOWER(:category)) AND " +
-           "(:query IS NULL OR LOWER(r.name) LIKE LOWER(CONCAT('%', :query, '%')) OR LOWER(w.name) LIKE LOWER(CONCAT('%', :query, '%')))")
+           "(:state IS NULL OR LOWER(w.state) = LOWER(CAST(:state AS string))) AND " +
+           "(:city IS NULL OR LOWER(w.city) = LOWER(CAST(:city AS string))) AND " +
+           "(:category IS NULL OR LOWER(r.category) = LOWER(CAST(:category AS string))) AND " +
+           "(:query IS NULL OR LOWER(r.name) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) OR LOWER(w.name) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')))")
     List<WarehouseStock> searchStock(@Param("resourceId") Long resourceId,
                                      @Param("warehouseId") Long warehouseId,
                                      @Param("state") String state,
@@ -45,10 +48,10 @@ public interface WarehouseStockRepository extends JpaRepository<WarehouseStock, 
     @Query("SELECT ws FROM WarehouseStock ws WHERE " +
            "(:resourceId IS NULL OR ws.resource.id = :resourceId) AND " +
            "(:warehouseId IS NULL OR ws.warehouse.id = :warehouseId) AND " +
-           "(:state IS NULL OR LOWER(ws.warehouse.state) = LOWER(:state)) AND " +
-           "(:city IS NULL OR LOWER(ws.warehouse.city) = LOWER(:city)) AND " +
-           "(:category IS NULL OR LOWER(ws.resource.category) = LOWER(:category)) AND " +
-           "(:query IS NULL OR LOWER(ws.resource.name) LIKE LOWER(CONCAT('%', :query, '%')) OR LOWER(ws.warehouse.name) LIKE LOWER(CONCAT('%', :query, '%'))) " +
+           "(:state IS NULL OR LOWER(ws.warehouse.state) = LOWER(CAST(:state AS string))) AND " +
+           "(:city IS NULL OR LOWER(ws.warehouse.city) = LOWER(CAST(:city AS string))) AND " +
+           "(:category IS NULL OR LOWER(ws.resource.category) = LOWER(CAST(:category AS string))) AND " +
+           "(:query IS NULL OR LOWER(ws.resource.name) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) OR LOWER(ws.warehouse.name) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%'))) " +
            "ORDER BY ws.id ASC")
     Page<WarehouseStock> searchStockPaged(@Param("resourceId") Long resourceId,
                                           @Param("warehouseId") Long warehouseId,

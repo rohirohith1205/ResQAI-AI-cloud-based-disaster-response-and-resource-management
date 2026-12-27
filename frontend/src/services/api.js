@@ -466,7 +466,12 @@ export const caseStudyApi = {
   update: (id, data) => api.put(`/case-studies/${id}`, data),
   delete: (id) => api.delete(`/case-studies/${id}`),
   search: (params) => api.get('/case-studies/search', { params }),
-  getComparison: (params) => api.get('/case-studies/comparison', { params })
+  getComparison: (params) => api.get('/case-studies/comparison', { params }),
+  getResolved: (params) => api.get('/case-studies/resolved', { params }),
+  getResolvedDetail: (disasterId) => api.get(`/case-studies/resolved/${disasterId}`),
+  updateResolved: (disasterId, data) => api.put(`/case-studies/resolved/${disasterId}`, data),
+  setResolvedPublished: (disasterId, published) => api.put(`/case-studies/resolved/${disasterId}/publish`, { published }),
+  exportResolvedPdf: (disasterId) => api.get(`/case-studies/resolved/${disasterId}/pdf`, { responseType: 'blob' })
 }
 
 export const adminApi = {

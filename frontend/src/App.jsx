@@ -20,7 +20,6 @@ const DroneMonitoring = lazy(() => import("./pages/DroneMonitoring"))
 const HospitalManagement = lazy(() => import("./pages/HospitalManagement"))
 const ShelterManagement = lazy(() => import("./pages/ShelterManagement"))
 const VolunteerManagement = lazy(() => import("./pages/VolunteerManagement"))
-const NGOCoordination = lazy(() => import("./pages/NGOCoordination"))
 const ResourceManagement = lazy(() => import("./pages/ResourceManagement"))
 const NotificationCenter = lazy(() => import("./pages/NotificationCenter"))
 const AuditLogPage = lazy(() => import("./pages/AuditLogPage"))
@@ -29,7 +28,8 @@ const UserManagement = lazy(() => import("./pages/UserManagement"))
 const RescueTeamManagement = lazy(() => import("./pages/RescueTeamManagement"))
 const FireDepartment = lazy(() => import("./pages/FireDepartment"))
 const RouteOptimization = lazy(() => import("./pages/RouteOptimization"))
-const CaseStudyAnalysis = lazy(() => import("./pages/CaseStudyAnalysis"))
+const DisasterCaseStudies = lazy(() => import("./pages/DisasterCaseStudies"))
+const DisasterCaseStudyDetail = lazy(() => import("./pages/DisasterCaseStudyDetail"))
 const AdminControlCenter = lazy(() => import("./pages/AdminControlCenter"))
 const EmergencyOperationsCenter = lazy(() => import("./pages/EmergencyOperationsCenter"))
 const UserProfile = lazy(() => import("./pages/UserProfile"))
@@ -106,12 +106,12 @@ export default function App() {
       <Route path="/notifications" element={<ProtectedRoute permission="NOTIFICATION_VIEW">{lazyPage(<NotificationCenter />)}</ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute permission="PROFILE_VIEW">{lazyPage(<UserProfile />)}</ProtectedRoute>} />
       <Route path="/route-optimization" element={<ProtectedRoute permission="ROUTE_VIEW">{lazyPage(<RouteOptimization />)}</ProtectedRoute>} />
-      <Route path="/case-studies" element={<ProtectedRoute permission="CASE_STUDY_VIEW">{lazyPage(<CaseStudyAnalysis />)}</ProtectedRoute>} />
+      <Route path="/case-studies" element={<ProtectedRoute permission="CASE_STUDY_VIEW">{lazyPage(<DisasterCaseStudies />)}</ProtectedRoute>} />
+      <Route path="/case-studies/:disasterId" element={<ProtectedRoute permission="CASE_STUDY_VIEW">{lazyPage(<DisasterCaseStudyDetail />)}</ProtectedRoute>} />
       <Route path="/drones" element={<ProtectedRoute permission="DRONE_MANAGE">{lazyPage(<DroneMonitoring />)}</ProtectedRoute>} />
       <Route path="/hospitals" element={<ProtectedRoute permission="HOSPITAL_MANAGE">{lazyPage(<HospitalManagement />)}</ProtectedRoute>} />
       <Route path="/shelters" element={<ProtectedRoute permission="SHELTER_MANAGE">{lazyPage(<ShelterManagement />)}</ProtectedRoute>} />
       <Route path="/volunteers" element={<ProtectedRoute permission="VOLUNTEER_MANAGE">{lazyPage(<VolunteerManagement />)}</ProtectedRoute>} />
-      <Route path="/ngo-coordination" element={<ProtectedRoute permission="VOLUNTEER_VIEW">{lazyPage(<NGOCoordination />)}</ProtectedRoute>} />
       <Route path="/resources" element={<ProtectedRoute permission="RESOURCE_VIEW">{lazyPage(<ResourceManagement />)}</ProtectedRoute>} />
       <Route path="/users" element={<ProtectedRoute permission="USER_MANAGE">{lazyPage(<UserManagement />)}</ProtectedRoute>} />
       <Route path="/rescue-teams" element={<ProtectedRoute permission="RESCUE_TEAM_MANAGE">{lazyPage(<RescueTeamManagement />)}</ProtectedRoute>} />

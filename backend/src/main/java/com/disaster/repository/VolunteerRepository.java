@@ -21,10 +21,10 @@ public interface VolunteerRepository extends JpaRepository<Volunteer, Long> {
     List<Volunteer> findAllWithAssignedDisaster();
 
     @Query("SELECT v FROM Volunteer v WHERE " +
-           "(:search IS NULL OR LOWER(v.name) LIKE LOWER(CONCAT('%', :search, '%')) " +
-           " OR LOWER(v.volunteerId) LIKE LOWER(CONCAT('%', :search, '%')) " +
-           " OR LOWER(v.email) LIKE LOWER(CONCAT('%', :search, '%'))) AND " +
-           "(:specialization IS NULL OR LOWER(v.specialization) = LOWER(:specialization)) AND " +
+           "(:search IS NULL OR LOWER(v.name) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%')) " +
+           " OR LOWER(v.volunteerId) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%')) " +
+           " OR LOWER(v.email) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%'))) AND " +
+           "(:specialization IS NULL OR LOWER(v.specialization) = LOWER(CAST(:specialization AS string))) AND " +
            "(:available IS NULL OR v.available = :available) " +
            "ORDER BY v.id ASC")
     Page<Volunteer> searchPaged(@Param("search") String search,

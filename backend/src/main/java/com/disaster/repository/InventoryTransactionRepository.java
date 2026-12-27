@@ -33,7 +33,7 @@ public interface InventoryTransactionRepository extends JpaRepository<InventoryT
     @Query("SELECT t FROM InventoryTransaction t WHERE " +
            "(:warehouseId IS NULL OR t.warehouse.id = :warehouseId) AND " +
            "(:resourceId IS NULL OR t.resource.id = :resourceId) AND " +
-           "(:transactionType IS NULL OR LOWER(t.transactionType) = LOWER(:transactionType)) " +
+           "(:transactionType IS NULL OR LOWER(t.transactionType) = LOWER(CAST(:transactionType AS string))) " +
            "ORDER BY t.createdAt DESC")
     Page<InventoryTransaction> searchPaged(@Param("warehouseId") Long warehouseId,
                                            @Param("resourceId") Long resourceId,

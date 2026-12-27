@@ -16,7 +16,7 @@ const secondary = [
   { path: "/shelters", label: "Shelter Management", icon: "⌂" },
   { path: "/fire-department", label: "Fire Department", icon: "∆" },
   { path: "/volunteers", label: "Volunteer Management", icon: "○" },
-  { path: "/ngo-coordination", label: "NGO Coordination", icon: "∞" },
+  { path: "/case-studies", label: "Disaster Case Studies", icon: "◫" },
   { path: "/notifications", label: "Alerts", icon: "!" },
   { path: "/analytics", label: "Analytics", icon: "▥" },
   { path: "/users", label: "User Management", icon: "♙" },
@@ -31,6 +31,7 @@ export default function Sidebar({ pendingCount = 0 }) {
 
   const isActive = (path) => {
     if (path === "/disasters" && location.pathname.startsWith("/disasters")) return true
+    if (path === "/case-studies" && location.pathname.startsWith("/case-studies")) return true
     return location.pathname === path
   }
 

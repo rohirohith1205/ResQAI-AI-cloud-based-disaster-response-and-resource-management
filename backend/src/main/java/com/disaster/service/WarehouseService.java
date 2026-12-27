@@ -146,7 +146,7 @@ public class WarehouseService {
         long total = warehouses.size();
         long active = warehouses.stream().filter(w -> "ACTIVE".equalsIgnoreCase(w.getStatus())).count();
 
-        List<WarehouseStock> allStock = warehouseStockRepository.searchStock(null, null, null, null, null, null);
+        List<WarehouseStock> allStock = warehouseStockRepository.findAllWithWarehouseAndResource();
         Set<Long> lowStockWhIds = new HashSet<>();
         for (WarehouseStock s : allStock) {
             if (s.isLowStock() && s.getWarehouse() != null) {
@@ -204,7 +204,7 @@ public class WarehouseService {
     @Transactional(readOnly = true)
     public ResourceInventoryStatsDTO getInventoryStats() {
         List<ResourceCatalog> catalog = resourceCatalogRepository.findAll();
-        List<WarehouseStock> allStock = warehouseStockRepository.searchStock(null, null, null, null, null, null);
+        List<WarehouseStock> allStock = warehouseStockRepository.findAllWithWarehouseAndResource();
         long totalWarehouses = warehouseRepository.count();
 
         Map<Long, ResourceInventoryStatsDTO.ResourceSummaryDTO> summaryMap = new LinkedHashMap<>();
@@ -334,7 +334,7 @@ public class WarehouseService {
         WarehouseManagerDashboardDTO dashboard = new WarehouseManagerDashboardDTO();
         List<Warehouse> warehouses = warehouseRepository.findAll();
         List<ResourceCatalog> catalog = resourceCatalogRepository.findAll();
-        List<WarehouseStock> allStock = warehouseStockRepository.searchStock(null, null, null, null, null, null);
+        List<WarehouseStock> allStock = warehouseStockRepository.findAllWithWarehouseAndResource();
 
         dashboard.setTotalWarehouses(warehouses.size());
         dashboard.setTotalResources(catalog.size());
