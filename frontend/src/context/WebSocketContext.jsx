@@ -51,8 +51,17 @@ export function WebSocketProvider({ children }) {
 
     setStatus('connecting');
 
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const ws = new WebSocket(`${protocol}//${window.location.host}/ws/live`);
+    const wsUrl = (() => {
+      if (import.meta.env.VITE_WS_URL) return import.meta.env.VITE_WS_URL;
+      const apiBase = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL;
+      if (apiBase && /^https?:\/\//i.test(apiBase)) {
+        const origin = apiBase.replace(/\/api\/?$/, '').replace(/\/+$/, '');
+        return `${origin.replace(/^http/i, 'ws')}/ws/live`;
+      }
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      return `${protocol}//${window.location.host}/ws/live`;
+    })();
+    const ws = new WebSocket(wsUrl);
     wsRef.current = ws;
 
     ws.onopen = () => {

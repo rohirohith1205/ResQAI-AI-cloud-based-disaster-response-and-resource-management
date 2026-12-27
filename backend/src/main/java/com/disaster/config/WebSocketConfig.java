@@ -35,8 +35,12 @@ public class WebSocketConfig implements WebSocketConfigurer {
 
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
+        String[] origins = java.util.Arrays.stream(allowedOrigins.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .toArray(String[]::new);
         registry.addHandler(new LiveWebSocketHandler(), "/ws/live")
-                .setAllowedOrigins(allowedOrigins.split(","));
+                .setAllowedOrigins(origins);
     }
 
     public class LiveWebSocketHandler extends TextWebSocketHandler {
