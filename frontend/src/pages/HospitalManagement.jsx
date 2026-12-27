@@ -211,8 +211,6 @@ export default function HospitalManagement() {
 
   // Summary Stat cards
   const totalBeds = useMemo(() => hospitals.reduce((sum, h) => sum + (h.availableBeds || 0), 0), [hospitals])
-  const totalIcuBeds = useMemo(() => hospitals.reduce((sum, h) => sum + (h.icuBeds || 0), 0), [hospitals])
-  const totalDoctors = useMemo(() => hospitals.reduce((sum, h) => sum + (h.doctorsAvailable || 0), 0), [hospitals])
 
   const summaryCards = [
     {
@@ -226,18 +224,6 @@ export default function HospitalManagement() {
       value: totalBeds,
       label: 'Total Available Beds',
       color: 'success.main'
-    },
-    {
-      icon: <HealingIcon />,
-      value: totalIcuBeds,
-      label: 'ICU Beds',
-      color: 'warning.main'
-    },
-    {
-      icon: <PersonIcon />,
-      value: totalDoctors,
-      label: 'Available Doctors',
-      color: 'info.main'
     }
   ]
 
@@ -365,7 +351,6 @@ export default function HospitalManagement() {
                 >
                   <MenuItem value="ALL">All Statuses</MenuItem>
                   <MenuItem value="HAS_BEDS">Has Available Beds (&gt;0)</MenuItem>
-                  <MenuItem value="ICU_AVAILABLE">ICU Available (&gt;0)</MenuItem>
                   <MenuItem value="FULL">No Beds (Full / Critical)</MenuItem>
                 </Select>
               </FormControl>
@@ -406,8 +391,6 @@ export default function HospitalManagement() {
                       <TableCell sx={{ py: 1, px: 1.25, fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>Hospital Name</TableCell>
                       <TableCell sx={{ py: 1, px: 1.25, fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>Location / Address</TableCell>
                       <TableCell align="center" sx={{ py: 1, px: 1.25, fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>Available Beds</TableCell>
-                      <TableCell align="center" sx={{ py: 1, px: 1.25, fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>ICU Beds</TableCell>
-                      <TableCell align="center" sx={{ py: 1, px: 1.25, fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>Doctors</TableCell>
                       <TableCell align="center" sx={{ py: 1, px: 1.25, fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>Blood Bank</TableCell>
                       <TableCell sx={{ py: 1, px: 1.25, fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>Emergency Contact</TableCell>
                       <TableCell align="right" sx={{ py: 1, px: 1.25, fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>Actions</TableCell>
@@ -416,7 +399,6 @@ export default function HospitalManagement() {
                   <TableBody>
                     {paginatedHospitals.map((hospital) => {
                       const hasBeds = hospital.availableBeds > 0
-                      const hasIcu = hospital.icuBeds > 0
                       const bedColor = hospital.availableBeds > 10 ? 'success' : hospital.availableBeds > 0 ? 'warning' : 'error'
 
                       return (
@@ -435,22 +417,6 @@ export default function HospitalManagement() {
                               size="small"
                               color={bedColor}
                               variant={hasBeds ? 'filled' : 'outlined'}
-                            />
-                          </TableCell>
-                          <TableCell align="center" sx={{ py: 0.75, px: 1.25 }}>
-                            <Chip
-                              label={hospital.icuBeds}
-                              size="small"
-                              color={hasIcu ? 'secondary' : 'default'}
-                              variant={hasIcu ? 'filled' : 'outlined'}
-                            />
-                          </TableCell>
-                          <TableCell align="center" sx={{ py: 0.75, px: 1.25 }}>
-                            <Chip
-                              icon={<MedicalServicesIcon sx={{ '&&': { fontSize: 16 } }} />}
-                              label={hospital.doctorsAvailable}
-                              size="small"
-                              variant="outlined"
                             />
                           </TableCell>
                           <TableCell align="center" sx={{ py: 0.75, px: 1.25 }}>
@@ -550,18 +516,6 @@ export default function HospitalManagement() {
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography variant="caption" color="text.secondary">ICU Beds</Typography>
-                  <Typography variant="body1" fontWeight={600} color="secondary.main">
-                    {selectedHospital.icuBeds} Beds
-                  </Typography>
-                </Box>
-                <Box>
-                  <Typography variant="caption" color="text.secondary">Medical Staff</Typography>
-                  <Typography variant="body1" fontWeight={500}>
-                    {selectedHospital.doctorsAvailable} Available Doctors
-                  </Typography>
-                </Box>
-                <Box>
                   <Typography variant="caption" color="text.secondary">Coordinates</Typography>
                   <Typography variant="body2" color="text.secondary">
                     {selectedHospital.latitude?.toFixed(4)}, {selectedHospital.longitude?.toFixed(4)}
@@ -621,27 +575,6 @@ export default function HospitalManagement() {
                     required
                     value={form.availableBeds}
                     onChange={e => setForm({ ...form, availableBeds: parseInt(e.target.value, 10) || 0 })}
-                  />
-                </Box>
-                <Box>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    label="ICU Beds"
-                    type="number"
-                    required
-                    value={form.icuBeds}
-                    onChange={e => setForm({ ...form, icuBeds: parseInt(e.target.value, 10) || 0 })}
-                  />
-                </Box>
-                <Box>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    label="Doctors Available"
-                    type="number"
-                    value={form.doctorsAvailable}
-                    onChange={e => setForm({ ...form, doctorsAvailable: parseInt(e.target.value, 10) || 0 })}
                   />
                 </Box>
                 <Box>

@@ -341,39 +341,11 @@ export default function AdvancedAnalytics() {
         {/* Hospital Operations Analytics Section */}
         <SectionCard
           title="Hospital Operations Analytics"
-          subtitle="Hospital bed pressure, ICU occupancy, emergency readiness scores, and blood inventory"
+          subtitle="Emergency readiness scores across hospitals"
           icon={LocalHospitalIcon}
           sx={{ mb: 1.5, height: 'auto', alignSelf: 'start' }}
         >
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 1 }}>
-            <ChartCard title="Hospital Bed Utilization" subtitle="Occupied / total capacity by facility (green ≤60% · amber ≤85% · red >85%)">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={bedChartData} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 9.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={44} axisLine={false} tickLine={false} />
-                  <YAxis unit="%" domain={[0, 100]} tick={tickStyle} axisLine={false} tickLine={false} width={38} />
-                  <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${v}%`} />
-                  <Bar dataKey="value" name="Utilization" radius={[4, 4, 0, 0]}>
-                    {bedChartData.map((e, i) => <Cell key={i} fill={utilColor(e.value)} />)}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </ChartCard>
-
-            <ChartCard title="ICU Occupancy Pressure" subtitle="Critical care ICU pressure across key hospitals">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={icuChartData} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 9.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={44} axisLine={false} tickLine={false} />
-                  <YAxis unit="%" domain={[0, 100]} tick={tickStyle} axisLine={false} tickLine={false} width={38} />
-                  <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${v}%`} />
-                  <Bar dataKey="value" name="ICU Occupancy" radius={[4, 4, 0, 0]}>
-                    {icuChartData.map((e, i) => <Cell key={i} fill={utilColor(e.value)} />)}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </ChartCard>
-
+          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr', gap: 1 }}>
             <ChartCard title="Emergency Capacity Score" subtitle="Overall facility readiness score">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={hospitalCapacityChartData} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
@@ -385,44 +357,6 @@ export default function AdvancedAnalytics() {
                     {hospitalCapacityChartData.map((h, i) => <Cell key={i} fill={levelColor(h.level)} />)}
                   </Bar>
                 </BarChart>
-              </ResponsiveContainer>
-            </ChartCard>
-
-            <ChartCard title="Blood Stock Inventory" subtitle="Units available by blood group (red = low stock)">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={bloodChartData} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: theme.palette.text.secondary }} axisLine={false} tickLine={false} />
-                  <YAxis tick={tickStyle} axisLine={false} tickLine={false} width={36} />
-                  <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${v} units`} />
-                  <Bar dataKey="units" name="Units" radius={[4, 4, 0, 0]}>
-                    {bloodChartData.map((e, i) => <Cell key={i} fill={e.fill} />)}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </ChartCard>
-
-            <ChartCard title="Doctor Availability" subtitle="Aggregate medical staffing across facilities" height={190}>
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie data={doctorPie} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={62} label>
-                    {doctorPie.map((e, i) => <Cell key={i} fill={e.fill} />)}
-                  </Pie>
-                  <Legend wrapperStyle={{ fontSize: 11, paddingTop: 4 }} />
-                  <Tooltip contentStyle={tooltipStyle} />
-                </PieChart>
-              </ResponsiveContainer>
-            </ChartCard>
-
-            <ChartCard title="Ambulance Fleet Status" subtitle="Emergency response fleet composition" height={190}>
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie data={ambulancePie} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={62} label>
-                    {ambulancePie.map((e, i) => <Cell key={i} fill={e.fill} />)}
-                  </Pie>
-                  <Legend wrapperStyle={{ fontSize: 11, paddingTop: 4 }} />
-                  <Tooltip contentStyle={tooltipStyle} />
-                </PieChart>
               </ResponsiveContainer>
             </ChartCard>
           </Box>
@@ -533,35 +467,6 @@ export default function AdvancedAnalytics() {
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>
-          </Box>
-        </SectionCard>
-
-        {/* Performance Metrics & Rates */}
-        <SectionCard title="Performance & Utilization Overview" icon={SpeedIcon} sx={{ mb: 1.5, height: 'auto', alignSelf: 'start' }}>
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: '1fr 1fr 1fr', md: 'repeat(6, 1fr)' }, gap: 1.25 }}>
-            {metrics.map((m, i) => (
-              <Box key={i} sx={{ p: 1.25, bgcolor: theme.palette.action.hover, borderRadius: 1.5 }}>
-                <Typography variant="caption" color="text.secondary" display="block">{m.label}</Typography>
-                <Typography variant="h5" fontWeight={700} sx={{ fontSize: '1.25rem' }}>{m.value}</Typography>
-              </Box>
-            ))}
-          </Box>
-
-          <Typography variant="subtitle1" fontWeight={700} sx={{ mt: 2, mb: 1.25 }}>Utilization Rates</Typography>
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 1.25 }}>
-            {utilizationMetrics.map((um, i) => (
-              <Box key={i} sx={{ mb: 0.5 }}>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
-                  <Typography variant="body2">{um.label}</Typography>
-                  <Typography variant="body2" fontWeight={700}>{um.value}%</Typography>
-                </Box>
-                <LinearProgress variant="determinate" value={um.value} sx={{
-                  height: 8, borderRadius: 4,
-                  backgroundColor: theme.palette.action.hover,
-                  '& .MuiLinearProgress-bar': { backgroundColor: um.color, borderRadius: 4 }
-                }} />
-              </Box>
-            ))}
           </Box>
         </SectionCard>
 
