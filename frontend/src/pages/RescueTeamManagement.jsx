@@ -155,13 +155,8 @@ function capabilityMatch(team, disaster) {
   return terms.some(term => capabilities.includes(term))
 }
 
-function teamAvailable(team, availability) {
-  const status = String(team?.status || "").toUpperCase()
-  const isAvail = status === "AVAILABLE"
-  const isStandby = status === "STANDING_BY"
-  if (!isAvail && !isStandby) return false
-  const details = availability.find(item => String(item.teamId) === String(team.id))
-  return isAvail && (details ? (details.deployable || details.availableMembers > 0 || (team.memberCount && team.memberCount > 0)) : true)
+function teamAvailable(team) {
+  return String(team?.status || "").toUpperCase() === "AVAILABLE"
 }
 
 function apiRows(result) {
@@ -666,7 +661,8 @@ export default function RescueTeamManagement() {
     if (!activeDisaster) return "Select an incident."
     if (!hasCoordinates(activeDisaster)) return "The selected incident needs valid coordinates before route planning."
     if (!currentTeam) return "Select a nearby rescue team."
-    if (!currentTeam.available && !includeUnavailable) return "The selected team is not available. Enable the admin override to continue."
+    const isTeamAvailable = String(currentTeam.status || "").toUpperCase() === "AVAILABLE"
+    if (!isTeamAvailable && !includeUnavailable) return "The selected team is not available. Enable the admin override to continue."
     if (!selectedVehicle) return "Select an available vehicle belonging to the selected team."
     if (!routeSegments.length) return "Wait for a valid route before confirming this assignment."
     if ((checkedMandatory.length || missingMandatoryStock.length) && !criticalEquipmentAcknowledged) return "Acknowledge the missing mandatory equipment before continuing."
@@ -725,7 +721,7 @@ export default function RescueTeamManagement() {
         vehicleId: selectedVehicle.id,
         priority: activeDisaster.severity || "HIGH",
         instructions: missionInstructions.trim() || null,
-        overrideUnavailable: !currentTeam.available && includeUnavailable,
+        overrideUnavailable: String(currentTeam.status || "").toUpperCase() !== "AVAILABLE" && includeUnavailable,
         dispatchPlan: JSON.stringify(dispatchPlan)
       })
       setCreatedMission(response.data)
@@ -900,7 +896,7 @@ export default function RescueTeamManagement() {
           </div>
           {activeDisaster && !hasCoordinates(activeDisaster) && <div className="rescue-inline-warning">This incident has no valid coordinates. Ask an administrator to correct its location before dispatch.</div>}
           {nearbyPointCount === 0 && activeDisaster && hasCoordinates(activeDisaster) && <div className="empty-state">No rescue teams with valid coordinates are available for nearby ranking.</div>}
-          {unavailableNearbyCount > 0 && <label className="rescue-override"><input type="checkbox" checked={includeUnavailable} onChange={event => setIncludeUnavailable(event.target.checked)} /> Include unavailable nearby teams ({unavailableNearbyCount}) (admin override)</label>}
+          {unavailableNearbyCount > 0 && <label className="rescue-override"><input type="checkbox" checked={includeUnavailable} onChange={event => setIncludeUnavailable(event.target.checked)} /> Include unavailable / standby nearby teams ({unavailableNearbyCount}) (admin override)</label>}
           {displayedOperationalTeams.map((team, index) => {
             const isSelected = String(selectedTeamId) === String(team.id)
             const teamEquipment = equipment.filter(item => String(item.teamId) === String(team.id))

@@ -520,7 +520,9 @@ public class DisasterService {
         disaster.setPriority(request.getPriority() != null ? request.getPriority() : DisasterPriority.MEDIUM);
         disaster.setSource("PUBLIC");
         disaster.setReportId(generateReportId());
-        disaster.setReporterName(request.getReporterName());
+        String normalizedReporterName = request.getReporterName() != null && !request.getReporterName().isBlank()
+                ? request.getReporterName().trim() : null;
+        disaster.setReporterName(normalizedReporterName);
         disaster.setReporterMobile(request.getReporterMobile());
         disaster.setReporterEmail(request.getReporterEmail());
 

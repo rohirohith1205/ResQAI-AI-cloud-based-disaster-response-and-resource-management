@@ -83,14 +83,17 @@ export default function AdvancedAnalytics() {
   // Platform Disasters Data
   const monthlyData = analytics?.disastersByMonth ? Object.entries(analytics.disastersByMonth).map(([month, count]) => ({ month, count })) : []
   const typeData = analytics?.disastersByType ? Object.entries(analytics.disastersByType).map(([name, value]) => ({ name, value })) : []
-  const severityData = analytics?.disastersBySeverity ? Object.entries(analytics.disastersBySeverity).map(([name, count]) => ({ name, count })) : []
   const statusData = analytics?.disastersByStatus ? Object.entries(analytics.disastersByStatus).map(([name, value]) => ({ name, value })) : []
+
+  const truncateAxisLabel = (label) => (typeof label === 'string' && label.length > 14 ? `${label.slice(0, 13)}…` : label)
+  const chartMargin = { top: 12, right: 18, left: 8, bottom: 8 }
+  const tooltipWrapperStyle = { zIndex: 1200, maxWidth: 320, whiteSpace: 'normal', wordBreak: 'break-word' }
 
   // Hospital Chart Data
   const bedChartData = useMemo(() => {
     if (!hospitalData?.hospitals) return []
     return hospitalData.hospitals.slice(0, 12).map(h => ({
-      name: h.name.length > 15 ? h.name.slice(0, 13) + '..' : h.name,
+      name: h.name,
       value: Math.round(h.bedUtilizationPercent || 0)
     }))
   }, [hospitalData])
@@ -98,7 +101,7 @@ export default function AdvancedAnalytics() {
   const icuChartData = useMemo(() => {
     if (!hospitalData?.hospitals) return []
     return hospitalData.hospitals.slice(0, 12).map(h => ({
-      name: h.name.length > 15 ? h.name.slice(0, 13) + '..' : h.name,
+      name: h.name,
       value: Math.round(h.icuOccupancyPercent || 0)
     }))
   }, [hospitalData])
@@ -106,7 +109,7 @@ export default function AdvancedAnalytics() {
   const hospitalCapacityChartData = useMemo(() => {
     if (!hospitalData?.hospitals) return []
     return hospitalData.hospitals.slice(0, 12).map(h => ({
-      name: h.name.length > 15 ? h.name.slice(0, 13) + '..' : h.name,
+      name: h.name,
       value: Math.round(h.emergencyCapacityScore || 0),
       level: h.emergencyCapacityLevel
     }))
@@ -155,7 +158,7 @@ export default function AdvancedAnalytics() {
   const shelterOccupancyChart = useMemo(() => {
     if (!shelterData?.shelters) return []
     return shelterData.shelters.slice(0, 12).map(s => ({
-      name: s.name.length > 15 ? s.name.slice(0, 13) + '..' : s.name,
+      name: s.name,
       value: Math.round(s.occupancyPercent || 0)
     }))
   }, [shelterData])
@@ -173,7 +176,7 @@ export default function AdvancedAnalytics() {
   const shelterReadinessChart = useMemo(() => {
     if (!shelterData?.shelters) return []
     return shelterData.shelters.slice(0, 12).map(s => ({
-      name: s.name.length > 15 ? s.name.slice(0, 13) + '..' : s.name,
+      name: s.name,
       value: Math.round(s.readinessScore || 0),
       level: s.readinessLevel
     }))
@@ -182,7 +185,7 @@ export default function AdvancedAnalytics() {
   const shelterFoodChart = useMemo(() => {
     if (!shelterData?.shelters) return []
     return shelterData.shelters.slice(0, 12).map(s => ({
-      name: s.name.length > 15 ? s.name.slice(0, 13) + '..' : s.name,
+      name: s.name,
       value: Math.round((s.foodDaysRemaining || 0) * 10) / 10,
       status: s.foodStatus
     }))
@@ -191,7 +194,7 @@ export default function AdvancedAnalytics() {
   const shelterWaterChart = useMemo(() => {
     if (!shelterData?.shelters) return []
     return shelterData.shelters.slice(0, 12).map(s => ({
-      name: s.name.length > 15 ? s.name.slice(0, 13) + '..' : s.name,
+      name: s.name,
       value: Math.round((s.waterDaysRemaining || 0) * 10) / 10,
       status: s.waterStatus
     }))
@@ -210,7 +213,7 @@ export default function AdvancedAnalytics() {
   const shelterForecastChart = useMemo(() => {
     if (!shelterData?.shelters) return []
     return shelterData.shelters.slice(0, 12).map(s => ({
-      name: s.name.length > 15 ? s.name.slice(0, 13) + '..' : s.name,
+      name: s.name,
       arrivals: s.dailyArrivals || 0,
       departures: s.dailyDepartures || 0
     }))
@@ -276,15 +279,15 @@ export default function AdvancedAnalytics() {
           icon={WavesIcon}
           sx={{ mb: 1.5, height: 'auto', alignSelf: 'start' }}
         >
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 1 }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 1.5 }}>
             {monthlyData.length > 0 && (
-              <ChartCard title="Monthly Disasters" subtitle="Incident frequency over time">
+              <ChartCard title="Monthly Disasters" subtitle="Incident frequency over time" height={250}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={monthlyData} margin={{ top: 8, right: 14, left: -16, bottom: 4 }}>
+                  <LineChart data={monthlyData} margin={chartMargin}>
                     <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                    <XAxis dataKey="month" tick={tickStyle} axisLine={false} tickLine={false} />
-                    <YAxis tick={tickStyle} axisLine={false} tickLine={false} width={36} />
-                    <Tooltip contentStyle={tooltipStyle} cursor={{ fill: theme.palette.action.hover }} />
+                    <XAxis dataKey="month" tick={tickStyle} tickMargin={6} axisLine={false} tickLine={false} />
+                    <YAxis tick={tickStyle} tickMargin={8} allowDecimals={false} axisLine={false} tickLine={false} width={44} />
+                    <Tooltip contentStyle={tooltipStyle} wrapperStyle={tooltipWrapperStyle} cursor={{ fill: theme.palette.action.hover }} />
                     <Legend wrapperStyle={{ fontSize: 11, paddingTop: 4 }} />
                     <Line type="monotone" dataKey="count" stroke={theme.palette.primary.main} strokeWidth={2} dot={{ r: 3 }} />
                   </LineChart>
@@ -293,43 +296,32 @@ export default function AdvancedAnalytics() {
             )}
 
             {typeData.length > 0 && (
-              <ChartCard title="Disasters by Type" subtitle="Distribution across hazard categories">
+              <ChartCard title="Disasters by Type" subtitle="Distribution across hazard categories" height={250}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={typeData} margin={{ top: 8, right: 14, left: -16, bottom: 4 }}>
+                  <BarChart data={typeData} margin={chartMargin}>
                     <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                    <XAxis dataKey="name" tick={tickStyle} axisLine={false} tickLine={false} />
-                    <YAxis tick={tickStyle} axisLine={false} tickLine={false} width={36} />
-                    <Tooltip contentStyle={tooltipStyle} cursor={{ fill: theme.palette.action.hover }} />
+                    <XAxis dataKey="name" tick={tickStyle} tickMargin={6} axisLine={false} tickLine={false} />
+                    <YAxis tick={tickStyle} tickMargin={8} allowDecimals={false} axisLine={false} tickLine={false} width={44} />
+                    <Tooltip contentStyle={tooltipStyle} wrapperStyle={tooltipWrapperStyle} cursor={{ fill: theme.palette.action.hover }} />
                     <Bar dataKey="value" fill={theme.palette.accent?.main || '#00b0ff'} radius={[4, 4, 0, 0]} maxBarSize={48} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
             )}
 
-            {severityData.length > 0 && (
-              <ChartCard title="Severity Trends" subtitle="Breakdown by incident severity level">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={severityData} margin={{ top: 8, right: 14, left: -16, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                    <XAxis dataKey="name" tick={tickStyle} axisLine={false} tickLine={false} />
-                    <YAxis tick={tickStyle} axisLine={false} tickLine={false} width={36} />
-                    <Tooltip contentStyle={tooltipStyle} cursor={{ fill: theme.palette.action.hover }} />
-                    <Bar dataKey="count" radius={[4, 4, 0, 0]}>
-                      {severityData.map((_, idx) => <Cell key={idx} fill={COLORS[idx % COLORS.length]} />)}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </ChartCard>
-            )}
-
             {statusData.length > 0 && (
-              <ChartCard title="Status Distribution" subtitle="Active, in-progress, and resolved incidents" height={190}>
+              <ChartCard
+                title="Status Distribution"
+                subtitle="Active, in-progress, and resolved incidents"
+                height={220}
+                sx={{ gridColumn: { xs: 'span 1', md: 'span 2' } }}
+              >
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
-                    <Pie data={statusData} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={62} label>
+                    <Pie data={statusData} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={68} label>
                       {statusData.map((_, idx) => <Cell key={idx} fill={COLORS[idx % COLORS.length]} />)}
                     </Pie>
-                    <Tooltip contentStyle={tooltipStyle} />
+                    <Tooltip contentStyle={tooltipStyle} wrapperStyle={tooltipWrapperStyle} />
                     <Legend wrapperStyle={{ fontSize: 11, paddingTop: 4 }} />
                   </PieChart>
                 </ResponsiveContainer>
@@ -345,15 +337,15 @@ export default function AdvancedAnalytics() {
           icon={LocalHospitalIcon}
           sx={{ mb: 1.5, height: 'auto', alignSelf: 'start' }}
         >
-          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr', gap: 1 }}>
-            <ChartCard title="Emergency Capacity Score" subtitle="Overall facility readiness score">
+          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr', gap: 1.5 }}>
+            <ChartCard title="Emergency Capacity Score" subtitle="Overall facility readiness score" height={260}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={hospitalCapacityChartData} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
+                <BarChart data={hospitalCapacityChartData} margin={chartMargin}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 9.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={44} axisLine={false} tickLine={false} />
-                  <YAxis unit="%" domain={[0, 100]} tick={tickStyle} axisLine={false} tickLine={false} width={38} />
-                  <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${v}%`} />
-                  <Bar dataKey="value" name="Readiness Score" radius={[4, 4, 0, 0]}>
+                  <XAxis dataKey="name" tickFormatter={truncateAxisLabel} tick={{ fontSize: 10.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={56} tickMargin={6} axisLine={false} tickLine={false} />
+                  <YAxis unit="%" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={tickStyle} tickMargin={8} axisLine={false} tickLine={false} width={48} />
+                  <Tooltip contentStyle={tooltipStyle} wrapperStyle={tooltipWrapperStyle} formatter={(v) => `${v}%`} />
+                  <Bar dataKey="value" name="Readiness Score" radius={[4, 4, 0, 0]} maxBarSize={48}>
                     {hospitalCapacityChartData.map((h, i) => <Cell key={i} fill={levelColor(h.level)} />)}
                   </Bar>
                 </BarChart>
@@ -369,81 +361,81 @@ export default function AdvancedAnalytics() {
           icon={NightShelterIcon}
           sx={{ mb: 1.5, height: 'auto', alignSelf: 'start' }}
         >
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 1 }}>
-            <ChartCard title="Shelter Occupancy Distribution" subtitle="Live occupancy % by facility (green ≤60% · amber ≤85% · red >85%)">
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 1.5 }}>
+            <ChartCard title="Shelter Occupancy Distribution" subtitle="Live occupancy % by facility (green ≤60% · amber ≤85% · red >85%)" height={260}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={shelterOccupancyChart} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
+                <BarChart data={shelterOccupancyChart} margin={chartMargin}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 9.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={44} axisLine={false} tickLine={false} />
-                  <YAxis unit="%" domain={[0, 100]} tick={tickStyle} axisLine={false} tickLine={false} width={38} />
-                  <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${v}%`} />
-                  <Bar dataKey="value" name="Occupancy %" radius={[4, 4, 0, 0]}>
+                  <XAxis dataKey="name" tickFormatter={truncateAxisLabel} tick={{ fontSize: 10.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={56} tickMargin={6} axisLine={false} tickLine={false} />
+                  <YAxis unit="%" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={tickStyle} tickMargin={8} axisLine={false} tickLine={false} width={48} />
+                  <Tooltip contentStyle={tooltipStyle} wrapperStyle={tooltipWrapperStyle} formatter={(v) => `${v}%`} />
+                  <Bar dataKey="value" name="Occupancy %" radius={[4, 4, 0, 0]} maxBarSize={44}>
                     {shelterOccupancyChart.map((e, i) => <Cell key={i} fill={utilColor(e.value)} />)}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>
 
-            <ChartCard title="Total Capacity Utilization" subtitle="Aggregate occupied vs available shelter space" height={190}>
+            <ChartCard title="Total Capacity Utilization" subtitle="Aggregate occupied vs available shelter space" height={260}>
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
-                  <Pie data={shelterCapacityPie} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={62} label>
+                  <Pie data={shelterCapacityPie} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={72} label>
                     {shelterCapacityPie.map((e, i) => <Cell key={i} fill={e.fill} />)}
                   </Pie>
                   <Legend wrapperStyle={{ fontSize: 11, paddingTop: 4 }} />
-                  <Tooltip contentStyle={tooltipStyle} />
+                  <Tooltip contentStyle={tooltipStyle} wrapperStyle={tooltipWrapperStyle} />
                 </PieChart>
               </ResponsiveContainer>
             </ChartCard>
 
-            <ChartCard title="Shelter Readiness Score" subtitle="Composite readiness score by shelter facility">
+            <ChartCard title="Shelter Readiness Score" subtitle="Composite readiness score by shelter facility" height={260}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={shelterReadinessChart} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
+                <BarChart data={shelterReadinessChart} margin={chartMargin}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 9.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={44} axisLine={false} tickLine={false} />
-                  <YAxis unit="%" domain={[0, 100]} tick={tickStyle} axisLine={false} tickLine={false} width={38} />
-                  <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${v}%`} />
-                  <Bar dataKey="value" name="Readiness" radius={[4, 4, 0, 0]}>
+                  <XAxis dataKey="name" tickFormatter={truncateAxisLabel} tick={{ fontSize: 10.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={56} tickMargin={6} axisLine={false} tickLine={false} />
+                  <YAxis unit="%" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={tickStyle} tickMargin={8} axisLine={false} tickLine={false} width={48} />
+                  <Tooltip contentStyle={tooltipStyle} wrapperStyle={tooltipWrapperStyle} formatter={(v) => `${v}%`} />
+                  <Bar dataKey="value" name="Readiness" radius={[4, 4, 0, 0]} maxBarSize={44}>
                     {shelterReadinessChart.map((e, i) => <Cell key={i} fill={levelColor(e.level)} />)}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>
 
-            <ChartCard title="Power & Utility Posture" subtitle="Electrical grid and backup generator readiness" height={190}>
+            <ChartCard title="Power & Utility Posture" subtitle="Electrical grid and backup generator readiness" height={260}>
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
-                  <Pie data={shelterPowerPie} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={62} label>
+                  <Pie data={shelterPowerPie} dataKey="value" nameKey="name" cx="50%" cy="46%" outerRadius={72} label>
                     {shelterPowerPie.map((e, i) => <Cell key={i} fill={e.fill} />)}
                   </Pie>
                   <Legend wrapperStyle={{ fontSize: 11, paddingTop: 4 }} />
-                  <Tooltip contentStyle={tooltipStyle} />
+                  <Tooltip contentStyle={tooltipStyle} wrapperStyle={tooltipWrapperStyle} />
                 </PieChart>
               </ResponsiveContainer>
             </ChartCard>
 
-            <ChartCard title="Food Stock Reserves" subtitle="Estimated days of food remaining by shelter">
+            <ChartCard title="Food Stock Reserves" subtitle="Estimated days of food remaining by shelter" height={260}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={shelterFoodChart} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
+                <BarChart data={shelterFoodChart} margin={chartMargin}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 9.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={44} axisLine={false} tickLine={false} />
-                  <YAxis unit="d" tick={tickStyle} axisLine={false} tickLine={false} width={36} />
-                  <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${v} days`} />
-                  <Bar dataKey="value" name="Days remaining" radius={[4, 4, 0, 0]}>
+                  <XAxis dataKey="name" tickFormatter={truncateAxisLabel} tick={{ fontSize: 10.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={56} tickMargin={6} axisLine={false} tickLine={false} />
+                  <YAxis unit="d" tick={tickStyle} tickMargin={8} axisLine={false} tickLine={false} width={46} />
+                  <Tooltip contentStyle={tooltipStyle} wrapperStyle={tooltipWrapperStyle} formatter={(v) => `${v} days`} />
+                  <Bar dataKey="value" name="Days remaining" radius={[4, 4, 0, 0]} maxBarSize={44}>
                     {shelterFoodChart.map((e, i) => <Cell key={i} fill={supplyColor(e.status)} />)}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>
 
-            <ChartCard title="Water Supply Reserves" subtitle="Estimated days of potable water remaining by shelter">
+            <ChartCard title="Water Supply Reserves" subtitle="Estimated days of potable water remaining by shelter" height={260}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={shelterWaterChart} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
+                <BarChart data={shelterWaterChart} margin={chartMargin}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 9.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={44} axisLine={false} tickLine={false} />
-                  <YAxis unit="d" tick={tickStyle} axisLine={false} tickLine={false} width={36} />
-                  <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${v} days`} />
-                  <Bar dataKey="value" name="Days remaining" radius={[4, 4, 0, 0]}>
+                  <XAxis dataKey="name" tickFormatter={truncateAxisLabel} tick={{ fontSize: 10.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={56} tickMargin={6} axisLine={false} tickLine={false} />
+                  <YAxis unit="d" tick={tickStyle} tickMargin={8} axisLine={false} tickLine={false} width={46} />
+                  <Tooltip contentStyle={tooltipStyle} wrapperStyle={tooltipWrapperStyle} formatter={(v) => `${v} days`} />
+                  <Bar dataKey="value" name="Days remaining" radius={[4, 4, 0, 0]} maxBarSize={44}>
                     {shelterWaterChart.map((e, i) => <Cell key={i} fill={supplyColor(e.status)} />)}
                   </Bar>
                 </BarChart>
@@ -453,17 +445,18 @@ export default function AdvancedAnalytics() {
             <ChartCard
               title="Shelter Inflow Forecast"
               subtitle="Projected daily arrivals vs departures by facility"
+              height={260}
               sx={{ gridColumn: { xs: 'span 1', md: 'span 2' } }}
             >
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={shelterForecastChart} margin={{ top: 8, right: 10, left: -14, bottom: 4 }}>
+                <BarChart data={shelterForecastChart} margin={chartMargin}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 9.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={44} axisLine={false} tickLine={false} />
-                  <YAxis tick={tickStyle} axisLine={false} tickLine={false} width={36} />
-                  <Tooltip contentStyle={tooltipStyle} />
+                  <XAxis dataKey="name" tickFormatter={truncateAxisLabel} tick={{ fontSize: 10.5, fill: theme.palette.text.secondary }} interval={0} angle={-25} textAnchor="end" height={56} tickMargin={6} axisLine={false} tickLine={false} />
+                  <YAxis tick={tickStyle} tickMargin={8} allowDecimals={false} axisLine={false} tickLine={false} width={44} />
+                  <Tooltip contentStyle={tooltipStyle} wrapperStyle={tooltipWrapperStyle} />
                   <Legend wrapperStyle={{ fontSize: 11, paddingTop: 4 }} />
-                  <Bar dataKey="arrivals" name="Daily arrivals" fill="#2e7d32" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="departures" name="Daily departures" fill="#ef6c00" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="arrivals" name="Daily arrivals" fill="#2e7d32" radius={[4, 4, 0, 0]} maxBarSize={36} />
+                  <Bar dataKey="departures" name="Daily departures" fill="#ef6c00" radius={[4, 4, 0, 0]} maxBarSize={36} />
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>

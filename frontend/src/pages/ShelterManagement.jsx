@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import Sidebar from '../components/Sidebar'
 import MapView from '../components/MapView'
+import LocationPickerMap, { hasValidCoordinates } from '../components/LocationPickerMap'
 import Footer from '../components/Footer'
 import PageHeader from '../components/PageHeader'
 import StatCard from '../components/StatCard'
@@ -48,8 +49,8 @@ const emptyForm = {
   medicalKits: 10,
   powerAvailable: true,
   contact: '',
-  latitude: 20.5937,
-  longitude: 78.9629,
+  latitude: '',
+  longitude: '',
   address: ''
 }
 
@@ -106,6 +107,7 @@ export default function ShelterManagement() {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [form, setForm] = useState(emptyForm)
   const [editingId, setEditingId] = useState(null)
+  const [locationError, setLocationError] = useState('')
 
   // Pagination
   const [page, setPage] = useState(0)
@@ -235,10 +237,11 @@ export default function ShelterManagement() {
       medicalKits: s.medicalKits ?? (s.totalMedicalKits || 10),
       powerAvailable: s.powerAvailable ?? true,
       contact: s.contact || '',
-      latitude: s.latitude || 20.5937,
-      longitude: s.longitude || 78.9629,
+      latitude: hasValidCoordinates(s.latitude, s.longitude) ? Number(s.latitude).toFixed(6) : '',
+      longitude: hasValidCoordinates(s.latitude, s.longitude) ? Number(s.longitude).toFixed(6) : '',
       address: s.address || ''
     })
+    setLocationError('')
     setEditingId(s.id)
     setDialogOpen(true)
   }
@@ -256,12 +259,25 @@ export default function ShelterManagement() {
 
   const handleFormSubmit = async (e) => {
     e.preventDefault()
+    if (!form.address.trim() || !hasValidCoordinates(form.latitude, form.longitude)) {
+      const msg = 'Please select a valid facility location on the map or via address search.'
+      setLocationError(msg)
+      toast.error(msg)
+      return
+    }
+    setLocationError('')
+    const payload = {
+      ...form,
+      address: form.address.trim(),
+      latitude: Number(form.latitude),
+      longitude: Number(form.longitude),
+    }
     try {
       if (editingId) {
-        await shelterApi.update(editingId, form)
+        await shelterApi.update(editingId, payload)
         toast.success('Shelter updated successfully')
       } else {
-        await shelterApi.create(form)
+        await shelterApi.create(payload)
         toast.success('Shelter added successfully')
       }
       setDialogOpen(false)
@@ -350,6 +366,7 @@ export default function ShelterManagement() {
               startIcon={<AddIcon />}
               onClick={() => {
                 setForm(emptyForm)
+                setLocationError('')
                 setEditingId(null)
                 setDialogOpen(true)
               }}
@@ -917,7 +934,7 @@ export default function ShelterManagement() {
         </Dialog>
 
         {/* Add / Edit Shelter Modal */}
-        <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="sm" fullWidth>
+        <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="md" fullWidth>
           <DialogTitle>{editingId ? 'Edit Shelter' : 'Add Shelter'}</DialogTitle>
           <Box component="form" onSubmit={handleFormSubmit}>
             <DialogContent dividers>
@@ -1012,37 +1029,16 @@ export default function ShelterManagement() {
                     onChange={e => setForm({ ...form, medicalKits: parseInt(e.target.value, 10) || 0 })}
                   />
                 </Box>
-                <Box sx={{ gridColumn: { xs: 'span 1', sm: 'span 2' } }}>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    label="Address"
-                    value={form.address}
-                    onChange={e => setForm({ ...form, address: e.target.value })}
-                  />
-                </Box>
-                <Box>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    label="Latitude"
-                    type="number"
-                    inputProps={{ step: 'any' }}
-                    value={form.latitude}
-                    onChange={e => setForm({ ...form, latitude: parseFloat(e.target.value) || 0 })}
-                  />
-                </Box>
-                <Box>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    label="Longitude"
-                    type="number"
-                    inputProps={{ step: 'any' }}
-                    value={form.longitude}
-                    onChange={e => setForm({ ...form, longitude: parseFloat(e.target.value) || 0 })}
-                  />
-                </Box>
+                <LocationPickerMap
+                  address={form.address}
+                  latitude={form.latitude}
+                  longitude={form.longitude}
+                  error={locationError}
+                  onChange={(updates) => {
+                    setForm(prev => ({ ...prev, ...updates }))
+                    setLocationError('')
+                  }}
+                />
               </Box>
             </DialogContent>
             <DialogActions>

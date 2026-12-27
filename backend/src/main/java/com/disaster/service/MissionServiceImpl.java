@@ -493,17 +493,44 @@ public class MissionServiceImpl implements MissionService {
     public RescueMissionDTO reportArrival(Long id, LocalDateTime arrivedAt, String actor) {
         RescueMission mission = findMission(id);
         requireAssignedOperation(mission);
-        if (mission.getStatus() != MissionStatus.EN_ROUTE_TO_DESTINATION) throw new IllegalArgumentException("Operation is not en route to its destination");
+        if (mission.getStatus() != MissionStatus.EN_ROUTE_TO_DESTINATION
+                && !(mission.getStatus() == MissionStatus.IN_PROGRESS
+                && (mission.getDestinationHospital() != null || mission.getDestinationShelter() != null))) {
+            throw new IllegalArgumentException("Operation is not en route to its destination");
+        }
         if (arrivedAt == null || arrivedAt.isAfter(LocalDateTime.now().plusMinutes(5))) {
             throw new IllegalArgumentException("Enter a valid actual arrival time");
         }
+        LocalDateTime now = LocalDateTime.now();
         mission.setArrivalReportedAt(arrivedAt);
         mission.setArrivalReportedBy(actor);
-        mission.setStatus(MissionStatus.ARRIVAL_REPORTED);
+        mission.setStatus(MissionStatus.COMPLETED);
+        mission.setCompletedAt(now);
+        mission.setEndTime(now);
+        RescueTeam team = mission.getTeam();
+        if (team != null) {
+            team.setStatus("AVAILABLE");
+            team.setReturnedAt(now);
+            team.setAssignedDisaster(null);
+            teamRepository.save(team);
+        }
+        if (mission.getVehicle() != null) {
+            mission.getVehicle().setStatus(VehicleStatus.AVAILABLE);
+            mission.getVehicle().setAssignedMission(null);
+            mission.getVehicle().setReturnedAt(now);
+            vehicleRepository.save(mission.getVehicle());
+        }
         mission = missionRepository.save(mission);
-        recordEvent(mission, MissionEventType.ARRIVAL_REPORTED, "Arrival reported for " + arrivedAt.truncatedTo(ChronoUnit.MINUTES), actor);
-        notifyDestinationManagers(mission, "Arrival awaiting confirmation",
-                "Operation " + mission.getMissionCode() + " reported arrival at ");
+        if (mission.getDisaster() != null && mission.getDisaster().getStatus() != DisasterStatus.RESOLVED) {
+            StatusUpdateRequest statusUpdate = new StatusUpdateRequest();
+            statusUpdate.setStatus(DisasterStatus.RESOLVED);
+            statusUpdate.setComment("Rescue operation " + mission.getMissionCode() + " resolved upon arrival");
+            disasterService.updateStatus(mission.getDisaster().getId(), statusUpdate, actor);
+        }
+        recordEvent(mission, MissionEventType.ARRIVAL_REPORTED, "Arrival reported for " + arrivedAt.truncatedTo(ChronoUnit.MINUTES) + "; operation resolved", actor);
+        notifyDestinationManagers(mission, "Arrival reported & operation resolved",
+                "Operation " + mission.getMissionCode() + " arrived and was resolved at ");
+        notifyRescueManagers("Operation resolved", "Operation " + mission.getMissionCode() + " is resolved.");
         webSocketConfig.broadcastUpdate("MISSION_STATUS", RescueMissionDTO.fromEntity(mission));
         return RescueMissionDTO.fromEntity(mission);
     }

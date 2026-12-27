@@ -68,11 +68,12 @@ function storedLegPoints(route) {
 }
 
 function StatusChip({ status }) {
-  const color = status === 'COMPLETED' || status === 'ARRIVAL_CONFIRMED' ? 'success'
+  const color = status === 'COMPLETED' || status === 'RESOLVED' || status === 'ARRIVAL_CONFIRMED' ? 'success'
     : status === 'CANCELLED' ? 'default'
       : status === 'ARRIVAL_REPORTED' ? 'warning'
         : status === 'EN_ROUTE_TO_DESTINATION' || status === 'IN_PROGRESS' ? 'info' : 'primary'
-  return <Chip size="small" label={(status || 'UNKNOWN').replaceAll('_', ' ')} color={color} variant={status === 'PENDING' ? 'outlined' : 'filled'} />
+  const label = status === 'COMPLETED' ? 'RESOLVED' : (status || 'UNKNOWN').replaceAll('_', ' ')
+  return <Chip size="small" label={label} color={color} variant={status === 'PENDING' ? 'outlined' : 'filled'} />
 }
 
 function Metric({ label, value, accent }) {
@@ -269,6 +270,11 @@ export default function RescueManagerDashboard() {
     : selectedOperation?.destinationType === 'SHELTER'
       ? shelters.find(item => String(item.id) === String(selectedOperation.destinationId))
       : null
+  const activeFacility = destinationFacility || (destinationId ? facilityRows.find(item => String(item.id) === String(destinationId)) : null)
+  const activeFacilityType = destinationFacility ? selectedOperation?.destinationType : destinationType
+  const isAcknowledged = Boolean(selectedOperation?.acknowledgedAt)
+  const isBeforeRescueStart = isAcknowledged && ['PENDING', 'ASSIGNED'].includes(selectedOperation?.status)
+  const isRescueStarted = ['IN_PROGRESS', 'EN_ROUTE_TO_DESTINATION', 'ARRIVAL_REPORTED', 'ARRIVAL_CONFIRMED', 'COMPLETED'].includes(selectedOperation?.status)
   const [teamIncidentPoints, setTeamIncidentPoints] = useState([])
   const [incidentFacilityPoints, setIncidentFacilityPoints] = useState([])
   const [routeMapLoading, setRouteMapLoading] = useState(false)
@@ -276,11 +282,11 @@ export default function RescueManagerDashboard() {
 
   useEffect(() => {
     let cancelled = false
-    setTeamIncidentPoints(storedTeamIncidentPoints)
-    setIncidentFacilityPoints(storedIncidentFacilityPoints)
     setRouteMapError('')
 
-    if (!selectedOperation?.destinationId || !destinationFacility) {
+    if (!selectedOperation || !isAcknowledged) {
+      setTeamIncidentPoints([])
+      setIncidentFacilityPoints([])
       setRouteMapLoading(false)
       return () => { cancelled = true }
     }
@@ -292,53 +298,97 @@ export default function RescueManagerDashboard() {
       longitude: Number(liveLocation?.longitude ?? team?.longitude)
     }
     const incidentPoint = { latitude: Number(selectedOperation.disasterLatitude), longitude: Number(selectedOperation.disasterLongitude) }
-    const facilityPoint = { latitude: Number(destinationFacility.latitude), longitude: Number(destinationFacility.longitude) }
     const validPoint = point => Number.isFinite(point.latitude) && Number.isFinite(point.longitude)
       && Math.abs(point.latitude) <= 90 && Math.abs(point.longitude) <= 180
       && !(point.latitude === 0 && point.longitude === 0)
-    const missingLegs = []
 
-    if (storedTeamIncidentPoints.length < 2 && validPoint(teamOrigin) && validPoint(incidentPoint)) {
-      missingLegs.push({ key: 'team', start: teamOrigin, end: incidentPoint })
-    }
-    if (storedIncidentFacilityPoints.length < 2 && validPoint(incidentPoint) && validPoint(facilityPoint)) {
-      missingLegs.push({ key: 'facility', start: incidentPoint, end: facilityPoint })
-    }
-    if (!missingLegs.length) {
-      setRouteMapLoading(false)
+    if (isBeforeRescueStart) {
+      setIncidentFacilityPoints([])
+      if (storedTeamIncidentPoints.length >= 2) {
+        setTeamIncidentPoints(storedTeamIncidentPoints)
+        setRouteMapLoading(false)
+        return () => { cancelled = true }
+      }
+      setTeamIncidentPoints([])
+      if (!validPoint(teamOrigin) || !validPoint(incidentPoint)) {
+        setRouteMapLoading(false)
+        return () => { cancelled = true }
+      }
+      setRouteMapLoading(true)
+      routeApi.calculate({
+        start: teamOrigin,
+        end: incidentPoint,
+        mode: 'fastest',
+        profile: 'driving-car',
+        emergencyMode: true,
+        avoidRoadClosures: true,
+        alternativesCount: 0
+      }).then(response => {
+        if (cancelled) return
+        const points = routePoints(response.data)
+        if (points.length < 2) {
+          setRouteMapError('The routing service returned no geometry for the team-to-incident route.')
+          return
+        }
+        setTeamIncidentPoints(points)
+      }).catch(() => {
+        if (!cancelled) setRouteMapError('Could not calculate the team-to-incident route.')
+      }).finally(() => { if (!cancelled) setRouteMapLoading(false) })
       return () => { cancelled = true }
     }
 
-    setRouteMapLoading(true)
-    Promise.allSettled(missingLegs.map(leg => routeApi.calculate({
-      start: leg.start,
-      end: leg.end,
-      mode: 'fastest',
-      profile: 'driving-car',
-      emergencyMode: true,
-      avoidRoadClosures: true,
-      alternativesCount: 0
-    }))).then(results => {
-      if (cancelled) return
-      results.forEach((result, index) => {
-        const leg = missingLegs[index]
-        if (result.status !== 'fulfilled') {
-          setRouteMapError('A saved route leg was unavailable and could not be recalculated.')
-          return
-        }
-        const points = routePoints(result.value.data)
+    if (isRescueStarted) {
+      setTeamIncidentPoints([])
+      const calculatedLeg = routeData?.legs?.at(-1)?.geometry
+      if (Array.isArray(calculatedLeg) && calculatedLeg.length >= 2) {
+        setIncidentFacilityPoints(calculatedLeg)
+        setRouteMapLoading(false)
+        return () => { cancelled = true }
+      }
+      if (selectedOperation?.destinationId && storedIncidentFacilityPoints.length >= 2) {
+        setIncidentFacilityPoints(storedIncidentFacilityPoints)
+        setRouteMapLoading(false)
+        return () => { cancelled = true }
+      }
+      setIncidentFacilityPoints([])
+      if (!activeFacility) {
+        setRouteMapLoading(false)
+        return () => { cancelled = true }
+      }
+      const facilityPoint = { latitude: Number(activeFacility.latitude), longitude: Number(activeFacility.longitude) }
+      if (!validPoint(incidentPoint) || !validPoint(facilityPoint)) {
+        setRouteMapLoading(false)
+        return () => { cancelled = true }
+      }
+      setRouteMapLoading(true)
+      routeApi.calculate({
+        start: incidentPoint,
+        end: facilityPoint,
+        mode: 'fastest',
+        profile: 'driving-car',
+        emergencyMode: true,
+        avoidRoadClosures: true,
+        alternativesCount: 0
+      }).then(response => {
+        if (cancelled) return
+        const points = routePoints(response.data)
         if (points.length < 2) {
-          setRouteMapError('The routing service returned no geometry for a route leg.')
+          setRouteMapError('The routing service returned no geometry for the incident-to-destination route.')
           return
         }
-        if (leg.key === 'team') setTeamIncidentPoints(points)
-        else setIncidentFacilityPoints(points)
-      })
-    }).finally(() => { if (!cancelled) setRouteMapLoading(false) })
+        setIncidentFacilityPoints(points)
+      }).catch(() => {
+        if (!cancelled) setRouteMapError('Could not calculate the incident-to-destination route.')
+      }).finally(() => { if (!cancelled) setRouteMapLoading(false) })
+      return () => { cancelled = true }
+    }
+
     return () => { cancelled = true }
-  }, [selectedOperation?.id, selectedOperation?.destinationId, selectedOperation?.destinationType,
+  }, [selectedOperation?.id, selectedOperation?.status, selectedOperation?.acknowledgedAt,
+    selectedOperation?.destinationId, selectedOperation?.destinationType,
     selectedOperation?.disasterLatitude, selectedOperation?.disasterLongitude, selectedOperation?.teamId,
-    destinationFacility, teamDetail, teams, teamLocations, storedTeamIncidentPoints, storedIncidentFacilityPoints])
+    isAcknowledged, isBeforeRescueStart, isRescueStarted,
+    activeFacility, teamDetail, teams, teamLocations, storedTeamIncidentPoints, storedIncidentFacilityPoints, routeData])
 
   const handleOpen = operation => navigate(`/rescue-manager/operations/${operation.id}`)
 
@@ -542,29 +592,39 @@ export default function RescueManagerDashboard() {
               {selectedOperation.instructions && <Alert severity="info" sx={{ mt: 1.5 }}>{selectedOperation.instructions}</Alert>}
             </Paper>
             <Paper variant="outlined" sx={{ p: 2, borderRadius: 1 }}>
-              <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>Confirmed Route Plan</Typography>
-              {!selectedOperation.destinationId || !destinationFacility ? <Alert severity="info">Care unit not assigned</Alert> : <>
-                {routeMapLoading && <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>Loading confirmed route legs…</Typography>}
-                {routeMapError && <Alert severity="warning" sx={{ mb: 1 }}>{routeMapError}</Alert>}
-                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', xl: '1fr 1fr' }, gap: 1.5 }}>
-                  <Paper variant="outlined" sx={{ p: 1.25, borderRadius: 1 }}>
-                    <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1 }}>Rescue Team → Incident</Typography>
-                    {teamIncidentPoints.length > 1 ? <MapView
-                      locations={mapLocations.filter(item => (item.entityType === 'RESCUE_TEAM' && String(item.entityId) === String(selectedOperation.teamId)) || (item.entityType === 'INCIDENT' && String(item.entityId) === String(selectedOperation.disasterId)))}
-                      routes={[{ points: teamIncidentPoints, color: '#15806d', weight: 5 }]} fitToRoutes height="300px" />
-                      : <Typography variant="body2" color="text.secondary">Team-to-incident route unavailable.</Typography>}
-                    {teamIncidentPlan?.distanceKm != null && <Typography variant="caption" color="text.secondary">{Number(teamIncidentPlan.distanceKm).toFixed(1)} km · {Math.round(teamIncidentPlan.etaMinutes || 0)} min</Typography>}
-                  </Paper>
-                  <Paper variant="outlined" sx={{ p: 1.25, borderRadius: 1 }}>
-                    <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1 }}>Incident → {destinationFacility.name}</Typography>
-                    {incidentFacilityPoints.length > 1 ? <MapView
-                      locations={mapLocations.filter(item => (item.entityType === 'INCIDENT' && String(item.entityId) === String(selectedOperation.disasterId)) || (item.entityType === selectedOperation.destinationType && String(item.entityId) === String(selectedOperation.destinationId)))}
-                      routes={[{ points: incidentFacilityPoints, color: '#dc7a3d', weight: 5 }]} fitToRoutes height="300px" />
-                      : <Typography variant="body2" color="text.secondary">Incident-to-destination route unavailable.</Typography>}
-                    {incidentFacilityPlan?.distanceKm != null && <Typography variant="caption" color="text.secondary">{Number(incidentFacilityPlan.distanceKm).toFixed(1)} km · {Math.round(incidentFacilityPlan.etaMinutes || 0)} min</Typography>}
-                  </Paper>
-                </Box>
-              </>}
+              <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>Operation Route Map</Typography>
+              {routeMapLoading && <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>Calculating road route…</Typography>}
+              {routeMapError && <Alert severity="warning" sx={{ mb: 1 }}>{routeMapError}</Alert>}
+              {!isAcknowledged ? (
+                <Alert severity="info">Acknowledge this operation to display the route from the assigned rescue team to the incident location.</Alert>
+              ) : isBeforeRescueStart ? (
+                <Paper variant="outlined" sx={{ p: 1.25, borderRadius: 1 }}>
+                  <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1 }}>Rescue Team → Incident</Typography>
+                  <MapView
+                    key={`team-inc-${selectedOperation.id}`}
+                    locations={mapLocations.filter(item => (item.entityType === 'RESCUE_TEAM' && String(item.entityId) === String(selectedOperation.teamId)) || (item.entityType === 'INCIDENT' && String(item.entityId) === String(selectedOperation.disasterId)))}
+                    routes={teamIncidentPoints.length > 1 ? [{ key: `team-inc-${selectedOperation.id}`, points: teamIncidentPoints, color: '#15806d', weight: 5, selected: true }] : []}
+                    fitToRoutes
+                    height="340px"
+                  />
+                  {teamIncidentPlan?.distanceKm != null && <Typography variant="caption" color="text.secondary">{Number(teamIncidentPlan.distanceKm).toFixed(1)} km · {Math.round(teamIncidentPlan.etaMinutes || 0)} min</Typography>}
+                </Paper>
+              ) : (
+                <Paper variant="outlined" sx={{ p: 1.25, borderRadius: 1 }}>
+                  <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1 }}>
+                    Incident → {activeFacility ? activeFacility.name : 'Selected Destination'}
+                  </Typography>
+                  {!activeFacility && <Alert severity="info" sx={{ mb: 1 }}>Select a hospital or shelter destination to display the route from the incident to the destination.</Alert>}
+                  <MapView
+                    key={`inc-dest-${selectedOperation.id}-${activeFacility?.id || 'none'}`}
+                    locations={mapLocations.filter(item => (item.entityType === 'INCIDENT' && String(item.entityId) === String(selectedOperation.disasterId)) || (activeFacility && item.entityType === activeFacilityType && String(item.entityId) === String(activeFacility.id)))}
+                    routes={incidentFacilityPoints.length > 1 ? [{ key: `inc-dest-${selectedOperation.id}-${activeFacility?.id || 'none'}`, points: incidentFacilityPoints, color: '#dc7a3d', weight: 5, selected: true }] : []}
+                    fitToRoutes
+                    height="340px"
+                  />
+                  {incidentFacilityPlan?.distanceKm != null && <Typography variant="caption" color="text.secondary">{Number(incidentFacilityPlan.distanceKm).toFixed(1)} km · {Math.round(incidentFacilityPlan.etaMinutes || 0)} min</Typography>}
+                </Paper>
+              )}
             </Paper>
             <Paper variant="outlined" sx={{ p: 2, borderRadius: 1 }}>
               <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>Activity Timeline</Typography>
@@ -578,7 +638,7 @@ export default function RescueManagerDashboard() {
               <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>Operation Actions</Typography>
               <Stack spacing={1}>
                 {!selectedOperation.acknowledgedAt && <Button variant="contained" onClick={() => acknowledge(selectedOperation)} disabled={busyId === selectedOperation.id}>Acknowledge Assignment</Button>}
-                {selectedOperation.acknowledgedAt && ['PENDING', 'ASSIGNED'].includes(selectedOperation.status) && <Button variant="contained" onClick={() => updateOperation(selectedOperation, () => missionApi.startRescue(selectedOperation.id))}>Start Rescue</Button>}
+                {selectedOperation.acknowledgedAt && ['PENDING', 'ASSIGNED'].includes(selectedOperation.status) && <Button variant="contained" onClick={() => updateOperation(selectedOperation, () => missionApi.startRescue(selectedOperation.id))}>Started Rescue</Button>}
                 {selectedOperation.status === 'IN_PROGRESS' && <>
                   <FormControl size="small"><InputLabel>Destination type</InputLabel><Select label="Destination type" value={destinationType} onChange={event => { setDestinationType(event.target.value); setDestinationId(''); setRouteData(null) }}><MenuItem value="HOSPITAL">Hospital</MenuItem><MenuItem value="SHELTER">Shelter</MenuItem></Select></FormControl>
                   <FormControl size="small"><InputLabel>Select destination</InputLabel><Select label="Select destination" value={destinationId} onChange={event => { setDestinationId(event.target.value); setRouteData(null) }}><MenuItem value="">Choose a facility</MenuItem>{facilityRows.map(facility => <MenuItem key={facility.id} value={String(facility.id)}>{facility.name} · {facility.address || facility.location || 'Address unavailable'}</MenuItem>)}</Select></FormControl>
@@ -587,10 +647,10 @@ export default function RescueManagerDashboard() {
                   {routeData && <Button variant="contained" onClick={saveDestination}>Save destination and route</Button>}
                 </>}
                 {selectedOperation.status === 'IN_PROGRESS' && selectedOperation.destinationId && <Button variant="contained" onClick={() => updateOperation(selectedOperation, () => missionApi.markEnRoute(selectedOperation.id))}>En Route to Destination</Button>}
-                {selectedOperation.status === 'EN_ROUTE_TO_DESTINATION' && <Button variant="contained" onClick={() => setArrivalDialog(true)}>Report Arrival</Button>}
+                {(selectedOperation.status === 'EN_ROUTE_TO_DESTINATION' || (selectedOperation.status === 'IN_PROGRESS' && selectedOperation.destinationId)) && <Button variant="contained" color="success" onClick={() => setArrivalDialog(true)}>Report Arrival</Button>}
                 {selectedOperation.status === 'ARRIVAL_REPORTED' && <Alert severity="info">Arrival reported {timeText(selectedOperation.arrivalReportedAt)}. Awaiting destination confirmation.</Alert>}
                 {selectedOperation.status === 'ARRIVAL_CONFIRMED' && <Button variant="contained" color="success" onClick={() => updateOperation(selectedOperation, () => missionApi.completeOperation(selectedOperation.id))}>Mark Operation Completed</Button>}
-                {selectedOperation.status === 'COMPLETED' && <Alert severity="success">Operation completed and incident resolved.</Alert>}
+                {selectedOperation.status === 'COMPLETED' && <Alert severity="success">Operation resolved and incident marked as resolved.</Alert>}
                 <Typography variant="caption" color="text.secondary">Assignment acknowledgement and facility arrival confirmation are recorded independently.</Typography>
               </Stack>
             </Paper>

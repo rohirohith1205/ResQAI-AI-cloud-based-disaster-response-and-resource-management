@@ -18,7 +18,6 @@ import java.util.List;
  */
 public class PublicDisasterReportRequest {
 
-    @NotBlank(message = "Reporter name is required")
     @Size(max = 100)
     private String reporterName;
 

@@ -25,13 +25,14 @@ export default function DisasterDetail() {
   const [note, setNote] = useState("")
   const [showSeverityModal, setShowSeverityModal] = useState(false)
   const [newSeverity, setNewSeverity] = useState("CRITICAL")
+  const [previewPhoto, setPreviewPhoto] = useState(null)
 
   useEffect(() => {
     async function loadIncident() {
       setLoading(true)
       try {
         const [dRes, hRes, sRes] = await Promise.allSettled([
-          disasterApi.getById(id || 1),
+          disasterApi.getDetail(id || 1),
           hospitalApi.getAll(),
           shelterApi.getAll()
         ])
@@ -57,8 +58,9 @@ export default function DisasterDetail() {
   const handleVerifyReport = async () => {
     try {
       if (disaster) {
+        const { attachments, timeline, comments, assignments, ...baseFields } = disaster
         await disasterApi.update(disaster.id, {
-          ...disaster,
+          ...baseFields,
           status: "VERIFIED"
         })
         setDisaster(prev => ({ ...prev, status: "VERIFIED" }))
@@ -74,8 +76,9 @@ export default function DisasterDetail() {
   const handleUpdateSeverity = async () => {
     try {
       if (disaster) {
+        const { attachments, timeline, comments, assignments, ...baseFields } = disaster
         await disasterApi.update(disaster.id, {
-          ...disaster,
+          ...baseFields,
           severity: newSeverity
         })
         setDisaster(prev => ({ ...prev, severity: newSeverity }))
@@ -121,8 +124,9 @@ export default function DisasterDetail() {
     if (window.confirm("Are you sure you want to reject this emergency report?")) {
       try {
         if (disaster) {
+          const { attachments, timeline, comments, assignments, ...baseFields } = disaster
           await disasterApi.update(disaster.id, {
-            ...disaster,
+            ...baseFields,
             status: "RESOLVED"
           })
         }
@@ -215,11 +219,69 @@ export default function DisasterDetail() {
               “{inc.description || "Active emergency requiring immediate field response and resource coordination."}”
             </blockquote>
 
-            <div className="photo-strip">
-              <div>PHOTO 1</div>
-              <div>PHOTO 2</div>
-              <div>＋ 2 more</div>
-            </div>
+            {Array.isArray(inc.attachments) && inc.attachments.length > 0 ? (
+              <div className="photo-strip" style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 14 }}>
+                {inc.attachments.map((att, idx) => {
+                  const isImage = att.category === "IMAGE"
+                    || att.mimeType?.startsWith("image/")
+                    || att.dataUrl?.startsWith("data:image/")
+                  if (isImage && att.dataUrl) {
+                    return (
+                      <button
+                        key={att.id || idx}
+                        type="button"
+                        onClick={() => setPreviewPhoto(att)}
+                        style={{
+                          padding: 0,
+                          border: "1px solid #d5dfea",
+                          borderRadius: 8,
+                          overflow: "hidden",
+                          width: 132,
+                          height: 96,
+                          background: "#f8fafc",
+                          cursor: "pointer"
+                        }}
+                        title={att.filename || `Photo ${idx + 1}`}
+                      >
+                        <img
+                          src={att.dataUrl}
+                          alt={att.filename || `Disaster photo ${idx + 1}`}
+                          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                        />
+                      </button>
+                    )
+                  }
+                  if (att.dataUrl) {
+                    return (
+                      <a
+                        key={att.id || idx}
+                        href={att.dataUrl}
+                        download={att.filename || `attachment-${idx + 1}`}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          padding: "8px 12px",
+                          border: "1px solid #d5dfea",
+                          borderRadius: 8,
+                          background: "#f8fafc",
+                          color: "#17365d",
+                          fontSize: 12,
+                          fontWeight: 600,
+                          textDecoration: "none"
+                        }}
+                      >
+                        {att.filename || `${att.category || "FILE"} ${idx + 1}`}
+                      </a>
+                    )
+                  }
+                  return null
+                })}
+              </div>
+            ) : (
+              <div style={{ marginTop: 12, fontSize: 12, color: "#667085" }}>
+                No photos or attachments uploaded for this report.
+              </div>
+            )}
           </section>
 
           <section className="card">
@@ -346,6 +408,47 @@ export default function DisasterDetail() {
           </div>
         </aside>
       </div>
+
+      {/* Photo Preview Modal */}
+      {previewPhoto && (
+        <div
+          onClick={() => setPreviewPhoto(null)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(10,25,41,.8)",
+            display: "grid",
+            placeItems: "center",
+            zIndex: 9999,
+            padding: 20,
+            backdropFilter: "blur(4px)"
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: "white",
+              borderRadius: 10,
+              padding: 16,
+              maxWidth: "90vw",
+              maxHeight: "90vh",
+              display: "flex",
+              flexDirection: "column",
+              gap: 10
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+              <strong style={{ fontSize: 14, color: "#172033" }}>{previewPhoto.filename || "Disaster Photo"}</strong>
+              <button type="button" className="btn secondary" onClick={() => setPreviewPhoto(null)}>Close</button>
+            </div>
+            <img
+              src={previewPhoto.dataUrl}
+              alt={previewPhoto.filename || "Disaster photo"}
+              style={{ maxWidth: "82vw", maxHeight: "76vh", objectFit: "contain", borderRadius: 6 }}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Update Severity Modal */}
       {showSeverityModal && (

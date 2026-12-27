@@ -50,13 +50,13 @@ const GENDERS = ['Female', 'Male', 'Prefer not to say']
 const emptyVolunteerForm = {
   volunteerId: '',
   name: '',
-  age: 30,
-  gender: 'Female',
-  specialization: 'First Aid',
-  skills: 'First Aid, Basic Life Support',
-  experience: 'Intermediate',
-  availability: 'Available',
-  status: 'Active',
+  age: '',
+  gender: '',
+  specialization: '',
+  skills: '',
+  experience: '',
+  availability: '',
+  status: '',
   email: '',
   phone: ''
 }
@@ -248,12 +248,37 @@ export default function VolunteerManagement() {
       toast.error('Volunteer name is required')
       return
     }
+    const ageNum = Number(form.age)
+    if (form.age === '' || !Number.isFinite(ageNum) || ageNum < 18 || ageNum > 80) {
+      toast.error('Please enter a valid age between 18 and 80')
+      return
+    }
+    if (!form.gender) {
+      toast.error('Please select a gender')
+      return
+    }
+    if (!form.experience) {
+      toast.error('Please select an experience level')
+      return
+    }
+    if (!form.specialization) {
+      toast.error('Please select a specialization')
+      return
+    }
+    if (!form.availability) {
+      toast.error('Please select availability')
+      return
+    }
+    if (!form.status) {
+      toast.error('Please select a status')
+      return
+    }
 
     const skillsArray = form.skills.split(',').map(s => s.trim()).filter(Boolean)
     const payload = {
       volunteerId: form.volunteerId.trim(),
       name: form.name.trim(),
-      age: Number(form.age) || 30,
+      age: ageNum,
       gender: form.gender,
       specialization: form.specialization,
       skills: skillsArray,
@@ -734,9 +759,9 @@ export default function VolunteerManagement() {
                     label="Volunteer ID"
                     required
                     value={form.volunteerId}
-                    onChange={e => setForm({ ...form, volunteerId: e.target.value })}
-                    disabled={!!editingVolunteer}
-                    helperText={editingVolunteer ? 'ID cannot be modified' : 'Auto-generated ID'}
+                    disabled
+                    InputProps={{ readOnly: true }}
+                    helperText={editingVolunteer ? 'ID cannot be modified' : 'Auto-generated ID (read-only)'}
                   />
                 </Grid>
                 <Grid item xs={12} sm={8}>
@@ -745,6 +770,7 @@ export default function VolunteerManagement() {
                     size="small"
                     label="Full Name"
                     required
+                    placeholder="Enter full name"
                     value={form.name}
                     onChange={e => setForm({ ...form, name: e.target.value })}
                   />
@@ -757,13 +783,14 @@ export default function VolunteerManagement() {
                     label="Age"
                     type="number"
                     required
+                    placeholder="e.g. 28"
                     inputProps={{ min: 18, max: 80 }}
                     value={form.age}
                     onChange={e => setForm({ ...form, age: e.target.value })}
                   />
                 </Grid>
                 <Grid item xs={6} sm={4}>
-                  <FormControl fullWidth size="small">
+                  <FormControl fullWidth size="small" required>
                     <InputLabel id="gender-label">Gender</InputLabel>
                     <Select
                       labelId="gender-label"
@@ -778,7 +805,7 @@ export default function VolunteerManagement() {
                   </FormControl>
                 </Grid>
                 <Grid item xs={12} sm={4}>
-                  <FormControl fullWidth size="small">
+                  <FormControl fullWidth size="small" required>
                     <InputLabel id="exp-label">Experience</InputLabel>
                     <Select
                       labelId="exp-label"
@@ -794,7 +821,7 @@ export default function VolunteerManagement() {
                 </Grid>
 
                 <Grid item xs={12}>
-                  <FormControl fullWidth size="small">
+                  <FormControl fullWidth size="small" required>
                     <InputLabel id="spec-label">Specialization</InputLabel>
                     <Select
                       labelId="spec-label"
@@ -822,7 +849,7 @@ export default function VolunteerManagement() {
                 </Grid>
 
                 <Grid item xs={6}>
-                  <FormControl fullWidth size="small">
+                  <FormControl fullWidth size="small" required>
                     <InputLabel id="avail-label">Availability</InputLabel>
                     <Select
                       labelId="avail-label"
@@ -836,7 +863,7 @@ export default function VolunteerManagement() {
                   </FormControl>
                 </Grid>
                 <Grid item xs={6}>
-                  <FormControl fullWidth size="small">
+                  <FormControl fullWidth size="small" required>
                     <InputLabel id="status-label">Status</InputLabel>
                     <Select
                       labelId="status-label"
@@ -856,6 +883,7 @@ export default function VolunteerManagement() {
                     size="small"
                     label="Email Address"
                     type="email"
+                    placeholder="e.g. name@example.com"
                     value={form.email}
                     onChange={e => setForm({ ...form, email: e.target.value })}
                   />
@@ -865,6 +893,7 @@ export default function VolunteerManagement() {
                     fullWidth
                     size="small"
                     label="Phone Number"
+                    placeholder="e.g. +91 9876543210"
                     value={form.phone}
                     onChange={e => setForm({ ...form, phone: e.target.value })}
                   />

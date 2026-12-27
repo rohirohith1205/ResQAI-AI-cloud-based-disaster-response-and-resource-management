@@ -45,13 +45,19 @@ function FitBounds({ bounds, enabled }) {
   return null
 }
 
-function MapUpdater({ center, zoom }) {
+const DEFAULT_CENTER = [20.5937, 78.9629]
+
+function MapUpdater({ center, zoom, disabled }) {
   const map = useMap()
+  const lastView = useRef('')
+  const lat = Array.isArray(center) ? Number(center[0]) : NaN
+  const lng = Array.isArray(center) ? Number(center[1]) : NaN
+  const viewKey = Number.isFinite(lat) && Number.isFinite(lng) ? `${lat}:${lng}:${zoom ?? ''}` : ''
   useEffect(() => {
-    if (center && Array.isArray(center) && center.length === 2 && !isNaN(center[0]) && !isNaN(center[1])) {
-      map.setView(center, zoom || map.getZoom(), { animate: true })
-    }
-  }, [center, zoom, map])
+    if (disabled || !viewKey || viewKey === lastView.current) return
+    lastView.current = viewKey
+    map.setView([lat, lng], zoom || map.getZoom(), { animate: true })
+  }, [disabled, viewKey, lat, lng, zoom, map])
   return null
 }
 
@@ -80,7 +86,7 @@ function InvalidateMapSize() {
  *    rendered as coloured route polylines (optionally highlight one).
  *  - `fitToRoutes`: auto-zoom the map to fit markers + routes.
  */
-export default function MapView({ locations = [], center = [20.5937, 78.9629], zoom = 5, height = '400px', mapType = 'street', routes = [], fitToRoutes = false }) {
+export default function MapView({ locations = [], center = DEFAULT_CENTER, zoom = 5, height = '400px', mapType = 'street', routes = [], fitToRoutes = false }) {
   const tileUrl = mapType === 'satellite'
     ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
     : mapType === 'terrain'
@@ -108,14 +114,14 @@ export default function MapView({ locations = [], center = [20.5937, 78.9629], z
 
   return (
     <div style={{ height, width: '100%', borderRadius: '12px', overflow: 'hidden' }}>
-      <MapContainer center={center} zoom={zoom} style={{ height: '100%', width: '100%' }} key={mapType}>
+      <MapContainer center={center} zoom={zoom} scrollWheelZoom={true} zoomControl={true} style={{ height: '100%', width: '100%' }} key={mapType}>
         <InvalidateMapSize />
-        <MapUpdater center={center} zoom={zoom} />
+        <MapUpdater center={center} zoom={zoom} disabled={Boolean(fitToRoutes && bounds)} />
         <TileLayer url={tileUrl} attribution={attribution} />
         <FitBounds bounds={bounds} enabled={fitToRoutes} />
         {routes.map((route, ri) => (
           <Polyline
-            key={ri}
+            key={route.key || `${ri}-${(route.points || []).length}`}
             positions={(route.points || []).map(([lat, lng]) => [Number(lat), Number(lng)])}
             pathOptions={{
               color: route.color || '#1976d2',
