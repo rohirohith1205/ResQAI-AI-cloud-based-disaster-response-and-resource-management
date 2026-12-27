@@ -61,6 +61,7 @@ class RouteOptimizationModuleTest {
     private RouteOptimizationService haversineService() {
         RouteOptimizationService service = new RouteOptimizationService(
                 orsProvider(unconfiguredClient()),
+                new OsrmRouteProvider(),
                 new GoogleMapsDirectionsProvider(),
                 new MapboxDirectionsProvider(),
                 haversineProvider(),
